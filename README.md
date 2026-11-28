@@ -184,6 +184,65 @@ Tier 3 CI outputs are retained as GitHub Actions artifacts rather than being com
 7. Interpret findings in context and rerun after remediation.
 8. State what was not evaluated. In particular, Tier 3 evidence for `dev-documentation` is not evidence for `github-repository-investigator`.
 
+## Roadmap
+
+This checklist tracks completed work and the remaining steps toward a broader, repeatable skill-evaluation workflow.
+
+### Tier 1 — Validation and quality
+
+- [x] Run static-only validation for both skills.
+- [x] Run LLM-assisted rubric evaluation for both skills.
+- [x] Review quality scores, validator findings, warnings, and rubric feedback.
+- [x] Preserve the JSON and HTML reports for reproducibility.
+
+### Tier 2 — Deduplication and similarity
+
+- [x] Generate a description-level skill catalog.
+- [x] Evaluate both skills against the description-level catalog.
+- [x] Generate a full-body skill catalog.
+- [x] Evaluate both skills against the full-body catalog.
+- [x] Review duplicate-content findings in `github-repository-investigator`.
+- [x] Remediate repeated README sections and the duplicated introduction.
+- [x] Rerun Tier 2 after remediation and verify clean results.
+- [x] Preserve reports and catalogs for both comparison modes.
+
+### Tier 3 — Runtime task evaluation
+
+- [x] Define and validate the 12-case `dev-documentation` evaluation dataset.
+- [x] Complete a one-case runtime smoke test.
+- [x] Execute the full 12-case Tier 3 evaluation in CI.
+- [x] Capture paired with-skill and baseline results.
+- [x] Review task outcomes, Pass@1, Skill Lift, and execution failures.
+- [ ] Fix the Tier 3 sandbox environment so `pytest` is available for DD-003.
+- [ ] Rerun the affected case and then rerun the full benchmark to produce a clean comparable result.
+- [ ] Investigate why the current run shows 0 percentage-point Skill Lift.
+- [ ] Refine the skill and/or evaluation cases based on evidence, then rerun to test whether changes improve outcomes.
+- [ ] Define and populate a representative Tier 3 dataset for `github-repository-investigator`.
+- [ ] Evaluate `github-repository-investigator` at Tier 3 once its dataset is ready.
+
+**Current interpretation:** the full `dev-documentation` benchmark executed, but the measured Pass@1 was 91.7% both with and without the skill. The experiment therefore has runtime evidence, but has not yet demonstrated that the skill improves agent performance.
+
+### Evaluation CI pipeline
+
+- [x] Inspect NVIDIA SkillEvaluator managed all-tier CI onboarding and preview.
+- [x] Implement a custom GitHub Actions workflow scoped to the repository's skills and evaluation configuration.
+- [x] Configure Tier 1 as the required static validation gate.
+- [x] Configure Tier 2 and Tier 3 as advisory jobs.
+- [x] Restrict model-backed jobs to same-repository pull requests and manual dispatch.
+- [x] Avoid exposing repository secrets to fork pull requests.
+- [x] Configure report/artifact retention for evaluation runs.
+- [x] Verify the workflow through actual GitHub Actions runs.
+- [x] Preserve the full Tier 3 run as a GitHub Actions artifact and document its results.
+- [ ] Revisit which Tier 2 and Tier 3 findings should become merge-blocking gates as the evaluation matures.
+- [ ] Extend Tier 3 CI coverage to `github-repository-investigator` after its dataset is ready.
+
+### Longer-term direction
+
+- [ ] Expand the evaluation datasets with representative tasks and meaningful negative/non-trigger cases.
+- [ ] Repeat runtime evaluations across controlled skill/model/harness versions to assess result stability.
+- [ ] Establish a documented process for comparing baseline and with-skill performance across revisions.
+- [ ] Define evidence-based acceptance criteria for deciding when a skill is ready for wider use.
+
 ## References
 
 - [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)
