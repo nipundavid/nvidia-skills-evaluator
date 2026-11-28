@@ -1,0 +1,65 @@
+name: Skill Evaluation - dev-documentation
+
+on:
+  pull_request:
+    paths:
+      - "skills/dev-documentation/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/dev-documentation-evaluation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "skills/dev-documentation/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/dev-documentation-evaluation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-documentation-evaluation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tier1:
+    name: Tier 1 - static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install project dependencies
+        run: uv sync --locked
+
+      - name: Run Tier 1 (static-only)
+        run: |
+          mkdir -p artifacts/tier1
+          uv run skillevaluator tier1 ./skills/dev-documentation \
+            --no-llm \
+            -o artifacts/tier1
+
+      - name: Upload Tier 1 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-documentation-tier1-${{ github.run_id }}
+          path: artifacts/tier1/
+          if-no-files-found: warn
+          retention-days: 14
