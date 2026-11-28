@@ -6,6 +6,81 @@ This is an experiment and evidence repository—not a fork or reimplementation o
 
 > **Evidence snapshot: 28 November 2026.** Tier 1 and Tier 2 have been run locally for both skills. A full 12-case Tier 3 CI evaluation has completed for `dev-documentation`. The Tier 3 run completed technically, but it did **not** demonstrate incremental skill lift: both arms had a 91.7% Pass@1 rate and the reported Skill Lift was 0 percentage points. One case failed in both arms because `pytest` was unavailable inside the isolated agent sandbox. See the [evaluation pipeline report](docs/evaluation-pipeline.md).
 
+## Background and objectives
+
+### Why evaluate agent skills?
+
+AI agent skills provide a way to extend the capabilities of coding agents and other AI assistants through reusable instructions, workflows, scripts, and supporting resources.
+
+A skill can look well-written and follow the expected structure, but that does not necessarily mean it will work reliably when an agent uses it.
+
+For example:
+
+- Instructions may be ambiguous, incomplete, or difficult for an agent to discover.
+- A skill may contain duplicated or conflicting guidance.
+- Its description may overlap with other skills, creating ambiguity during skill selection.
+- It may pass structural and quality checks but fail when an agent attempts a real task.
+- Its effectiveness may vary depending on the model, agent harness, available tools, and execution environment.
+
+This raises a fundamental question:
+
+**How do we move from simply checking whether a skill is well-written to measuring whether it actually helps an AI agent perform better?**
+
+This repository explores that question using [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), a multi-tier framework for evaluating AI agent skills across quality, security, compatibility, semantic overlap, and runtime effectiveness.
+
+### What does this project do?
+
+This project uses NVIDIA SkillEvaluator to evaluate two purpose-built agent skills:
+
+| Skill | What it does |
+|---|---|
+| `dev-documentation` | Generates repository-grounded technical documentation using source code, configuration, and project structure. It covers setup guides, architecture, workflows, code walkthroughs, interfaces, testing, and troubleshooting. |
+| `github-repository-investigator` | Investigates GitHub repositories using commits, diffs, file changes, dependencies, branches, pull requests, CI evidence, and repository history. |
+
+The two skills have different responsibilities: one produces technical documentation, while the other investigates repository evidence.
+
+The experiment evaluates them across three dimensions:
+
+1. **Quality and safety:** Are the skills structurally sound, discoverable, reliable, and compliant with configured checks?
+2. **Redundancy and overlap:** Do they contain unnecessary repetition internally, or overlap with other skills?
+3. **Runtime effectiveness:** Can an AI agent use the skills to complete representative tasks, and do the skills improve its outcomes compared with a baseline?
+
+### What powers the evaluation?
+
+The repository combines several technologies and evaluation components:
+
+| Component | Technology / Tool | Purpose |
+|---|---|---|
+| Evaluation framework | NVIDIA SkillEvaluator 1.2.1 | Orchestrates the three evaluation tiers and generates evaluation reports. |
+| Static validation | SkillEvaluator validators and configured security/code scanners | Checks skill structure, quality, security, scripts, dependencies, and compatibility. |
+| LLM-assisted evaluation | OpenAI (`gpt-5.4-mini`) | Performs rubric-based assessment and assists with contextual evaluation. |
+| Semantic analysis | Embeddings and similarity analysis | Identifies repeated content within a skill and semantic overlap across skills. |
+| Runtime evaluation | Tier 3 agent evaluation harness | Executes representative tasks with and without the skill and compares outcomes. |
+| Agent execution | Codex runtime | Runs the agent being evaluated in the recorded Tier 3 experiment. |
+| Execution isolation | Docker / Harbor sandbox | Provides an isolated environment for runtime task execution. |
+| Automation | GitHub Actions | Runs the evaluation pipeline and preserves reports as workflow artifacts. |
+
+Not every component is used in every tier. The exact configuration and execution behavior are documented in the [Getting Started guide](GETTING_STARTED.md) and [Evaluation Pipeline report](docs/evaluation-pipeline.md).
+
+### What are we trying to achieve?
+
+The broader objective is to move from subjective skill reviews to **repeatable, evidence-driven evaluation of AI agent skills**.
+
+We want to understand not just whether a skill passes a validator, but whether it is clear, maintainable, non-redundant, compatible with an agent harness, and effective when used to perform real work.
+
+Ultimately, the project aims to establish an evaluation workflow that can:
+
+- Detect quality and safety issues early.
+- Identify redundant instructions before they accumulate.
+- Evaluate skills against representative task datasets.
+- Compare agent performance with and without a skill.
+- Preserve reproducible reports and evaluation evidence.
+- Integrate evaluation into CI so changes to skills can be assessed continuously.
+
+An important distinction: **passing an evaluation does not automatically mean a skill improves agent performance.** That requires runtime evidence and a meaningful comparison against a baseline.
+
+This repository documents the experiments, configurations, findings, remediation steps, and CI implementation used to investigate that distinction.
+
 ## Start here
 
 | If you want to… | Read |
