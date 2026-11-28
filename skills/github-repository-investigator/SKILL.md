@@ -1,6 +1,6 @@
 ---
 name: github-repository-investigator
-description: Use when investigating GitHub commits, file changes, dependencies, or repository history. Do NOT use for general coding help or GitHub write actions.
+description: Use when investigating GitHub commits, file changes, dependencies, or repository history. Do not use for general coding help or GitHub write actions.
 metadata:
   author: Nipun David
   tags:
