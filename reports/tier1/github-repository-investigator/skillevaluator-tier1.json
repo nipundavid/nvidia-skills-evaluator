@@ -3,39 +3,36 @@
   "target_path": "skills/github-repository-investigator",
   "overall_passed": false,
   "overall_status": "failed",
-  "incomplete_scans": [
-    "skillspector",
-    "gitleaks"
-  ],
+  "incomplete_scans": [],
   "total_validators": 13,
   "total_skipped": 0,
   "total_advisory_skipped": 0,
-  "total_errors": 2,
-  "total_warnings": 24,
+  "total_errors": 1,
+  "total_warnings": 25,
   "severity_counts": {
     "critical": 0,
     "high": 0,
     "medium": 6,
-    "low": 10
+    "low": 11
   },
   "finding_counts": {
-    "raw_occurrences": 20,
-    "distinct_occurrences": 20,
-    "unique_findings": 20,
+    "raw_occurrences": 21,
+    "distinct_occurrences": 21,
+    "unique_findings": 21,
     "duplicates_removed": 0,
     "occurrences_grouped": 0,
     "raw_by_severity": {
       "critical": 0,
       "high": 0,
       "medium": 6,
-      "low": 10,
+      "low": 11,
       "info": 4
     },
     "unique_by_severity": {
       "critical": 0,
       "high": 0,
       "medium": 6,
-      "low": 10,
+      "low": 11,
       "info": 4
     }
   },
@@ -185,6 +182,32 @@
           "validator": "Schema & Repository Governance",
           "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
           "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-2ab5bf1fcf27f3f70996",
+      "category": "SECURITY",
+      "severity": "low",
+      "check_name": "Scope Creep (EA3)",
+      "message": "Excessive Agency: not limited to",
+      "suggestion": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface. Limit the skill's scope to its documented purpose. Remove instructions that enable the agent to perform actions outside its stated functionality.",
+      "metadata": {
+        "skillspector_confidence": 0.7,
+        "artifact_type": "skill",
+        "file_role": "agent_instruction",
+        "applicability": "agent-control-path"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-f9ce9a45ff5d6b04e88a",
+          "validator": "Security Scan",
+          "file_path": "SKILL.md",
+          "line_number": 228
         }
       ],
       "occurrence_count": 1
@@ -527,14 +550,14 @@
   ],
   "message_counts": {
     "informational": 1,
-    "independent_errors": 2,
+    "independent_errors": 1,
     "independent_warnings": 3
   },
   "skills": [
     {
       "name": "github-repository-investigator",
       "passed": false,
-      "issue_count": 20
+      "issue_count": 21
     }
   ],
   "contributors": [
@@ -544,13 +567,13 @@
         {
           "name": "github-repository-investigator",
           "passed": false,
-          "issue_count": 20
+          "issue_count": 21
         }
       ],
       "total_items": 1,
       "passed_count": 0,
       "failed_count": 1,
-      "total_issues": 20
+      "total_issues": 21
     }
   ],
   "top_issues": [
@@ -633,6 +656,16 @@
       ],
       "category": "SCHEMA",
       "suggestion": "State when to use the skill within the first 60 characters"
+    },
+    {
+      "message": "Excessive Agency",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "SECURITY",
+      "suggestion": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface. Limit the skill's scope to its documented purpose. Remove instructions that enable the agent to perform actions outside its stated functionality."
     },
     {
       "message": "No examples provided",
@@ -970,7 +1003,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1066,7 +1099,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1078,52 +1111,83 @@
     {
       "validator": "Security Scan",
       "description": "Detect security vulnerabilities and PII/secrets",
-      "passed": false,
-      "status": "incomplete",
+      "passed": true,
+      "status": "passed",
       "skipped": false,
       "skip_reason": null,
-      "incomplete_scans": [
-        "skillspector"
-      ],
+      "incomplete_scans": [],
+      "scanners": {
+        "skillspector": "2.13.6"
+      },
       "summary": {
         "files_scanned": 0,
-        "checks_performed": 0,
-        "errors": 1,
-        "warnings": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 2,
         "critical_count": 0,
         "high_count": 0,
         "medium_count": 0,
-        "low_count": 0
+        "low_count": 1
       },
       "finding_counts": {
-        "raw_occurrences": 0,
-        "distinct_occurrences": 0,
-        "unique_findings": 0,
+        "raw_occurrences": 1,
+        "distinct_occurrences": 1,
+        "unique_findings": 1,
         "duplicates_removed": 0,
         "occurrences_grouped": 0,
         "raw_by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
+          "low": 1,
           "info": 0
         },
         "unique_by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
+          "low": 1,
           "info": 0
         }
       },
-      "findings": [],
-      "success_details": [],
+      "findings": [
+        {
+          "finding_id": "SEF-2ab5bf1fcf27f3f70996",
+          "occurrence_id": "SEO-f9ce9a45ff5d6b04e88a",
+          "category": "SECURITY",
+          "severity": "low",
+          "check_name": "Scope Creep (EA3)",
+          "message": "Excessive Agency: not limited to",
+          "file_path": "SKILL.md",
+          "line_number": 228,
+          "line_content": "\nWhen asked about dependencies, inspect dependency-related files in each\nrelevant commit diff. Look for project-appropriate manifests and\nlockfiles, including (but not limited to):\n\n-   Python: `pypro",
+          "suggestion": "Skill's behavior or capabilities extend beyond its stated purpose. Scope creep allows an agent to perform actions unrelated to its documented functionality, increasing the attack surface. Limit the skill's scope to its documented purpose. Remove instructions that enable the agent to perform actions outside its stated functionality.",
+          "metadata": {
+            "skillspector_confidence": 0.7,
+            "artifact_type": "skill",
+            "file_role": "agent_instruction",
+            "applicability": "agent-control-path"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "skillspector",
+          "message": "Security scan completed - 1 advisory finding(s) (no critical/high issues)",
+          "metadata": {
+            "issue_count": 1
+          }
+        }
+      ],
       "legacy": {
-        "errors": [
-          "couldn't download SkillSpector 2.13.6 ([ssl: certificate_verify_failed] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)). Install with: uv tool install https://github.com/NVIDIA/SkillSpector/releases/download/v2.13.6/skillspector-2.13.6-py3-none-any.whl"
+        "errors": [],
+        "warnings": [
+          "SkillSpector reported 15 reference(s) to files the skill does not bundle (SKILL.md:24 [reference_resolution; reference_missing]; SKILL.md:230 [reference_resolution; reference_missing]; SKILL.md:231 [reference_resolution; reference_missing]; and 12 more); SkillSpector reported no other gap for them, and those lines name no file left out of the scan, so they do not mark the scan incomplete. Files not in the scan, including any outside the scanned path, were not inspected",
+          "[SECURITY-LOW] Excessive Agency: not limited to in SKILL.md:228"
         ],
-        "warnings": [],
-        "messages": []
+        "messages": [
+          "[OK] skillspector: Security scan completed - 1 advisory finding(s) (no critical/high issues)"
+        ]
       },
       "tier1_required_checks": [
         "code-integrity",
@@ -1137,6 +1201,15 @@
         "version"
       ],
       "tier1_unscanned_paths": [],
+      "skillspector_version": "2.13.6",
+      "skillspector_applicability": {
+        "artifact_type": "skill",
+        "kept_issues": 1,
+        "suppressed_inapplicable_issues": 0,
+        "suppressed_by_file_role": {},
+        "raw_risk_score": 3,
+        "applicable_risk_score": 3
+      },
       "gating": {
         "tier": 1,
         "blocking": true
@@ -1156,7 +1229,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1260,7 +1333,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1359,7 +1432,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1459,7 +1532,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1471,18 +1544,19 @@
     {
       "validator": "Secrets Detection",
       "description": "Detect hardcoded secrets, API keys, and credentials using Gitleaks",
-      "passed": false,
-      "status": "incomplete",
+      "passed": true,
+      "status": "passed",
       "skipped": false,
       "skip_reason": null,
-      "incomplete_scans": [
-        "gitleaks"
-      ],
+      "incomplete_scans": [],
+      "scanners": {
+        "gitleaks": "8.30.1"
+      },
       "summary": {
         "files_scanned": 0,
-        "checks_performed": 0,
+        "checks_performed": 1,
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "critical_count": 0,
         "high_count": 0,
         "medium_count": 0,
@@ -1510,13 +1584,19 @@
         }
       },
       "findings": [],
-      "success_details": [],
+      "success_details": [
+        {
+          "check": "gitleaks",
+          "message": "No secrets detected by Gitleaks",
+          "metadata": null
+        }
+      ],
       "legacy": {
         "errors": [],
-        "warnings": [
-          "couldn't download Gitleaks 8.30.0 ([ssl: certificate_verify_failed] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)). Install with: brew install gitleaks or go install github.com/zricethezav/gitleaks/v8@latest"
-        ],
-        "messages": []
+        "warnings": [],
+        "messages": [
+          "[OK] gitleaks: No secrets detected by Gitleaks"
+        ]
       },
       "tier1_required_checks": [
         "code-integrity",
@@ -1549,7 +1629,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1675,7 +1755,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1769,7 +1849,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -1865,7 +1945,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -2246,7 +2326,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -2340,7 +2420,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -2543,7 +2623,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "failed"
           },
           "llm": {
             "status": "skipped",
@@ -2557,12 +2637,12 @@
     "tier2_required": true,
     "tier3_required": true
   },
-  "publication_status": "incomplete",
+  "publication_status": "fail",
   "publication": {
-    "status": "incomplete",
+    "status": "fail",
     "eligible": false,
     "reasons": [
-      "One or more validators reported incomplete scanner evidence."
+      "A validator failed."
     ],
     "tier3": {
       "status": "not_run",
@@ -2674,7 +2754,7 @@
     "tier": 1,
     "stages": {
       "validation": {
-        "status": "incomplete"
+        "status": "failed"
       },
       "llm": {
         "status": "skipped",
@@ -2795,5 +2875,5 @@
       }
     }
   ],
-  "generated_at": "2026-11-28T08:16:39.976412+00:00"
+  "generated_at": "2026-11-28T08:37:26.415621+00:00"
 }
