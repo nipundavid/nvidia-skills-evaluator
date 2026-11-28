@@ -238,6 +238,14 @@ A green workflow summary on a main push must not be interpreted as a fresh Tier 
 
 The environment variable `SKILLEVALUATOR_RESULTS_DIR=artifacts/tier3/results` is configured in the Tier 3 job and was observed to place the run output under that directory.
 
+
+### Hosted reports
+
+The current evaluation reports are published at the
+[SkillEvaluator Report Dashboard](https://nvidia-skills-evaluator.nipun19david.workers.dev/).
+
+The hosted copy is separate from GitHub Actions artifacts and is not subject to their 14-day retention period. The dashboard must be redeployed when reports are refreshed.
+
 ## 9. Path filters and future scope
 
 The workflow path filters include both skill directories, `pyproject.toml`, `uv.lock`, and the workflow YAML itself.

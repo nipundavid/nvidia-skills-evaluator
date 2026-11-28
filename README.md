@@ -109,6 +109,21 @@ These skills have different purposes. One produces documentation; the other inve
 
 **Do not conflate the measurements.** A validator pass is not a quality score; a static quality score is not a rubric score; a Tier 2 similarity finding is not automatically harmful duplication; and a Tier 3 run completing is not evidence of positive skill lift.
 
+## Published Evaluation Reports
+
+The evaluation reports are hosted separately from GitHub Actions artifacts.
+
+**[Open the SkillEvaluator Report Dashboard](https://nvidia-skills-evaluator.nipun19david.workers.dev/)**
+
+| Tier | Report |
+|---|---|
+| Tier 1 — Validation | [View Tier 1 report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier1/report) |
+| Tier 2 — Deduplication and similarity | [View Tier 2 Deduplication report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/dev-documentation/report) , [View Tier 2 similarity report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/catalog/similarity)|
+| Tier 3 — Live agent evaluation | [View Tier 3 report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier3/report) |
+
+The dashboard currently contains the published report bundle for the recorded evaluation run. GitHub Actions artifacts are retained separately for 14 days.
+
+
 ## Current evidence at a glance
 
 | Evidence | `dev-documentation` | `github-repository-investigator` |
