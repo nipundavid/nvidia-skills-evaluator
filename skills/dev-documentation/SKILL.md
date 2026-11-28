@@ -376,3 +376,5 @@ Action: Trace the payment service entry point, downstream calls, persistence, re
 User: “Explain how this project works,” without providing repository access.
 
 Action: Ask for the project folder or relevant source/configuration files. Do not infer architecture or commands from the project name.
+
+<!-- Testing GitHub branch protection -->
