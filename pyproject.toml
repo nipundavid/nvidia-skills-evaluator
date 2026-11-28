@@ -1,0 +1,13 @@
+[project]
+name = "nvidia-skills-evaluator"
+version = "0.1.0"
+description = "Evaluation framework for agent skills using NVIDIA SkillEvaluator"
+requires-python = ">=3.13"
+dependencies = [
+    "skillevaluator[all]==1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]

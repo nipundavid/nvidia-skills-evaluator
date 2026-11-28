@@ -100,3 +100,37 @@ def test_cases(golden_dataset):
         return cases
 
     return load
+
+@pytest.fixture
+def repository_path():
+    """
+    Resolves a repository fixture path from the golden dataset.
+
+    Usage:
+        path = repository_path("fixtures/sample-python-api/")
+    """
+
+    def resolve(fixture: str | None) -> Path | None:
+
+        # Some test cases deliberately have no repository.
+        if fixture is None:
+            return None
+
+        # Resolve the path relative to the evaluator project root.
+        path = (PROJECT_ROOT / fixture).resolve()
+
+        # Prevent paths from escaping the project directory.
+        if not path.is_relative_to(PROJECT_ROOT):
+            raise ValueError(
+                f"Repository fixture path is outside project root: {fixture}"
+            )
+
+        # Make sure the repository actually exists.
+        if not path.is_dir():
+            raise FileNotFoundError(
+                f"Repository fixture not found: {path}"
+            )
+
+        return path
+
+    return resolve

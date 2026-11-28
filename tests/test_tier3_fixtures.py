@@ -41,3 +41,24 @@ def test_github_investigator_test_cases(test_cases):
 
     assert len(cases) == 4
     assert cases[0]["id"] == "GRI-001"
+
+def test_resolve_sample_repository(test_cases, repository_path):
+    # Get the first dev-documentation test case.
+    cases = test_cases("dev-documentation")
+    case = cases[0]
+
+    # Resolve the repository path specified in the JSON.
+    path = repository_path(case["fixture"])
+
+    assert path is not None
+    assert path.is_dir()
+    assert (path / "app" / "main.py").is_file()
+
+def test_resolve_missing_repository(test_cases, repository_path):
+    # DD-003 deliberately has no repository fixture.
+    cases = test_cases("dev-documentation")
+    case = cases[2]
+
+    path = repository_path(case["fixture"])
+
+    assert path is None
