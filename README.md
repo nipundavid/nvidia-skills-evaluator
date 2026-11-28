@@ -4,7 +4,7 @@ An evidence-driven experiment repository for evaluating agent skills with **NVID
 
 This repository records the skills under test, evaluation setup, commands, reports, issues encountered, and remediation. The goal is not simply to publish scores; it is to understand what each evaluation tier measures, what it misses, and how to make evaluation repeatable.
 
-> **Project status (28 November 2026):** Tier 1 has been run for both skills, with and without LLM-assisted analysis. Tier 2 description-level and full-body evaluations have been completed for both skills. A full-body scan exposed an additional duplicate introduction in `github-repository-investigator`; it was consolidated and the rerun passed with zero findings. Tier 3 task-execution evaluation remains outstanding.
+> **Project status (28 November 2026):** Tier 1 has been run for both skills, with and without LLM-assisted analysis. Tier 2 description-level and full-body evaluations have been completed for both skills. A full-body scan exposed an additional duplicate introduction in `github-repository-investigator`; it was consolidated and the rerun passed with zero findings. For `dev-documentation`, Tier 3 dataset validation has passed and a one-case smoke test has completed. A full Tier 3 benchmark remains outstanding.
 
 ## Contents
 
@@ -12,6 +12,7 @@ This repository records the skills under test, evaluation setup, commands, repor
 - [Skills under evaluation](#skills-under-evaluation)
 - [Evaluation model](#evaluation-model)
 - [Environment and configuration](#environment-and-configuration)
+- [User guide](USER_GUIDE.md)
 - [Tier 1 -- Static quality and LLM-assisted review](#tier-1----static-quality-and-llm-assisted-review)
 - [Tier 2 -- Semantic redundancy and skill overlap](#tier-2----semantic-redundancy-and-skill-overlap)
 - [Experiment results](#experiment-results)
@@ -52,7 +53,7 @@ The experiment uses three tiers. Each tier answers a different question.
 |---|---|---|---|
 | **Tier 1** | Is the skill structurally sound, discoverable, safe enough under configured checks, and compatible with supported harnesses? | Static validators, quality dimensions, and optional LLM rubric/security review. | Run for both skills. |
 | **Tier 2** | Does the skill contain redundant content, or overlap semantically with other skills? | Intra-skill deduplication and catalog-based inter-skill similarity. | Run for both skills in description-level and full-body modes; remediation verified. |
-| **Tier 3** | Does the skill actually perform representative tasks to an acceptable standard? | Runtime/task execution evidence, task outcomes, and evaluation results. | Not yet completed. |
+| **Tier 3** | Does the skill actually perform representative tasks to an acceptable standard? | Runtime/task execution evidence, task outcomes, and evaluation results. | `dev-documentation`: dataset validation passed and one-case smoke test completed; full benchmark outstanding. `github-repository-investigator`: dataset not yet populated. |
 
 ### What the tiers do not establish
 
@@ -379,7 +380,7 @@ The reports identify missing recognized built-in Tier 1 publication evidence and
 | Tier 1 with LLM | Passed; 89.1 rubric score | Passed; 84.5 rubric score |
 | Tier 2 description-level | Passed; no findings | Passed after README remediation; no findings |
 | Tier 2 full-body | Passed; no findings | Passed after package README introduction fix; no findings |
-| Tier 3 task execution | Not run | Not run |
+| Tier 3 task execution | Dataset validation passed and one-case smoke test completed; full benchmark outstanding | Dataset not yet populated |
 
 ### Report locations
 
@@ -486,7 +487,7 @@ Do not reuse an output directory if doing so would overwrite evidence from an ea
 - Full-body comparison examines more content than description-level comparison, but findings still require human interpretation. Similarity does not automatically mean harmful duplication.
 - LLM rubric and contextual security findings are model-assisted judgements and require human interpretation.
 - The exact NVIDIA provider failure cause, exact scanner versions, Python patch version, and embedding model identifier are not captured in the current report metadata.
-- Tier 3 task-performance evidence and a CI evaluation pipeline have not yet been completed.
+- A full Tier 3 benchmark and a verified CI evaluation pipeline have not yet been completed.
 - A successful evaluation does not prove that a skill is safe or effective in every model, agent harness, repository, or user scenario.
 
 ## Roadmap
@@ -502,18 +503,22 @@ Do not reuse an output directory if doing so would overwrite evidence from an ea
 
 ### Tier 3
 
-- [ ] Define representative tasks for each skill.
-- [ ] Define task-level success criteria and scoring rubrics before execution.
-- [ ] Run tasks in a controlled harness and capture tool calls, outputs, failures, and completion evidence.
+- [x] Validate the `dev-documentation` native evaluation dataset.
+- [x] Complete a one-case runtime smoke test for `dev-documentation`.
+- [ ] Run the full `dev-documentation` dataset.
+- [ ] Define/complete representative tasks for `github-repository-investigator`.
+- [ ] Run tasks in a controlled runtime and capture tool calls, outputs, failures, and completion evidence.
 - [ ] Compare results across runs and document limitations.
 
 ### Evaluation CI pipeline
 
-- [ ] Establish a reproducible evaluation command/configuration.
-- [ ] Run Tier 1 and Tier 2 when a skill changes.
-- [ ] Retain JSON/HTML artifacts and compare results against the previous baseline.
-- [ ] Define which findings block a merge and which are advisory.
-- [ ] Add Tier 3 execution when the task harness and test set are stable.
+- [x] Inspect NVIDIA SkillEvaluator managed all-tier CI onboarding and preview.
+- [x] Confirm that the managed all-tier setup selects the `skills` collection, which currently contains both skills.
+- [ ] Add a custom GitHub Actions workflow scoped only to `skills/dev-documentation`.
+- [ ] Run Tier 1, Tier 2, and Tier 3 through the workflow with appropriate credentials and runtime configuration.
+- [ ] Verify the workflow through an actual GitHub Actions run.
+- [ ] Retain evaluation artifacts and define which findings block a merge and which are advisory.
+- [ ] Add `github-repository-investigator` after its Tier 3 dataset is ready.
 
 ---
 
