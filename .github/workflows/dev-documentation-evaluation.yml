@@ -63,3 +63,49 @@ jobs:
           path: artifacts/tier1/
           if-no-files-found: warn
           retention-days: 14
+
+  tier2:
+    name: Tier 2 - semantic deduplication (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+
+    env:
+      SKILL_EVAL_LLM_PROVIDER: openai
+      SKILL_EVAL_LLM_MODEL: gpt-5.4-mini
+      SKILL_EVAL_EMBEDDING_PROVIDER: openai
+      SKILL_EVAL_EMBEDDING_MODEL: text-embedding-3-small
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install project dependencies
+        run: uv sync --locked
+
+      - name: Run Tier 2
+        run: |
+          mkdir -p artifacts/tier2
+          uv run skillevaluator tier2 ./skills/dev-documentation \
+            -o artifacts/tier2
+
+      - name: Upload Tier 2 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-documentation-tier2-${{ github.run_id }}
+          path: artifacts/tier2/
+          if-no-files-found: warn
+          retention-days: 14
