@@ -1,6 +1,6 @@
-# GitHub Repository Investigator
+# Package Overview
 
-A read-only skill for investigating GitHub repository history and implementation through the connected GitHub MCP server.
+This directory contains the installable skill package, its supporting reference material, and reusable report templates.
 
 ## Contents
 
