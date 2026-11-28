@@ -109,7 +109,10 @@ jobs:
     name: Tier 3 - live agent evaluation (advisory)
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: |
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      github.event_name == 'workflow_dispatch'
     env:
       SKILL_EVAL_LLM_PROVIDER: openai
       SKILL_EVAL_LLM_MODEL: gpt-5.4-mini
