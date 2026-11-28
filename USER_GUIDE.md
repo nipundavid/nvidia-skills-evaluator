@@ -1,78 +1,110 @@
 # NVIDIA SkillEvaluator — User Guide
 
-This guide explains how to evaluate the skills in this repository with the pinned NVIDIA SkillEvaluator CLI (`1.2.1`). NVIDIA SkillEvaluator is the evaluation engine; this repository does not reimplement it or add a custom harness.
+This guide explains the evaluation concepts and commands used in this repository. The evaluator is NVIDIA SkillEvaluator **1.2.1**. This repository does not reimplement the evaluator or add a custom evaluation harness.
 
-## 1. Skills and readiness
+- New setup? Start with [Getting Started](GETTING_STARTED.md).
+- Interested in CI behavior and the actual full Tier 3 run? See [Evaluation Pipeline](docs/evaluation-pipeline.md).
+- Proposing a change? See [Contributing](CONTRIBUTING.md).
 
-| Skill | Purpose | Current Tier 3 readiness |
+## 1. Skills and evaluation scope
+
+| Skill | Purpose | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---:|---:|---:|
+| `dev-documentation` | Repository-grounded developer documentation | Evaluated | Evaluated | Evaluated with 12-case dataset |
+| `github-repository-investigator` | Read-only GitHub repository investigation | Evaluated | Evaluated; also used as catalog comparison reference | Not evaluated; dataset not populated |
+
+This is an intentionally asymmetric scope. Do not describe both skills as having completed all three tiers.
+
+## 2. The three tiers
+
+### Tier 1 — Validation and quality evidence
+
+Tier 1 asks whether a skill passes configured structural, quality, security, and compatibility checks.
+
+The recorded static quality model uses four weighted dimensions:
+
+| Dimension | Weight |
+|---|---:|
+| Correctness | 35% |
+| Discoverability | 25% |
+| Reliability | 25% |
+| Efficiency | 15% |
+
+\[
+Q = 0.35C + 0.25D + 0.25R + 0.15E
+\]
+
+The static quality score, validator pass/fail status, and LLM rubric score are distinct outputs. A run can pass while emitting warnings. Warnings should be inspected by severity and content rather than treated as failures automatically.
+
+With a provider configured, the CLI may enable LLM checks by default. Use `--no-llm` to guarantee static-only behavior and `--llm` to request model-assisted checks explicitly.
+
+### Tier 2 — Context deduplication and catalog similarity
+
+Tier 2 asks two different questions:
+
+1. **Context Deduplication:** does one skill contain repeated or semantically redundant content across its collected files?
+2. **Similarity Check:** does a target skill overlap with other skills represented in a catalog?
+
+Catalog modes:
+
+| Mode | Compared content | Interpretation |
 |---|---|---|
-| `dev-documentation` | Produces repository-grounded developer documentation | Dataset validation passed; one-case smoke test completed; full benchmark outstanding |
-| `github-repository-investigator` | Performs read-only GitHub repository investigations | Tier 3 dataset is not yet populated |
+| Description-level | Skill descriptions | Lightweight comparison of declared purpose and routing language. |
+| Full-body | Full skill bodies/content included by the evaluator | Deeper comparison of detailed instructions and workflows. |
 
-## 2. Evaluation architecture
+Full-body is not a separate tier or a third validator. It is a content mode for the catalog-based Similarity Check. A similarity finding is a candidate for human review—not proof of harmful duplication. Shared safety rules or common procedures can be intentional.
 
-```mermaid
-flowchart TD
-    A[Skill directory] --> B[SKILL.md]
-    A --> C[evals/evals.json]
-    C --> D[Referenced fixture files]
-    B --> E[SkillEvaluator CLI]
-    C --> E
-    D --> E
-    E --> F[Tier 1: Static and optional LLM review]
-    E --> G[Tier 2: Deduplication and catalog similarity]
-    E --> H[Tier 3: Agent task execution]
-    F --> I[Reports]
-    G --> I
-    H --> I
-    J[Agent runtime and model] --> H
-    K[Judge provider and model] --> H
-```
+The experiment used `0.8` for intra-skill deduplication and `0.75` for inter-skill similarity.
 
-| Tier | Question | Evidence |
-|---|---|---|
-| Tier 1 | Is the skill structurally valid and of acceptable quality? | Static validators, quality dimensions, optional LLM rubric/security review |
-| Tier 2 | Is content redundant within a skill or similar across skills? | Context deduplication and catalog similarity |
-| Tier 3 | Can an agent perform representative tasks using the skill? | Agent execution, task outcomes, judged results |
+When evaluating a skill against a catalog containing itself, the evaluator excludes the target's own catalog entry from the inter-skill comparison. In this repository, the catalog contains both skills.
 
-### Tier 3 execution flow
+### Tier 3 — Live agent evaluation
 
-```mermaid
-flowchart LR
-    A[Skill + evaluation cases] --> B[Agent runtime]
-    B --> C[Agent output and execution trace]
-    C --> D[Judge / rubric]
-    E[Expected outcomes and assertions] --> D
-    D --> F[Per-case results]
-    F --> G[Aggregate report]
-```
+Tier 3 asks whether an agent completes representative tasks and whether enabling the skill changes outcomes.
 
-Tier 3 is a paired evaluation: the skill-enabled run is compared with a baseline run without the skill. A one-case smoke test checks runtime wiring; it is not a full benchmark.
+The evaluation is paired:
+- **With-skill arm:** agent receives the skill.
+- **Baseline arm:** agent runs without the skill.
 
-## 3. Prerequisites and setup
+The dataset defines tasks and expected outcomes; the agent runtime performs them; the judge/rubric assesses results. The two arms must be interpreted together. A skill can have zero or negative measured lift even when both arms perform well.
 
-Required for the current setup:
+## 3. Dataset, golden cases, rubric, and assertions
 
-- Python 3.13 or later.
-- `uv`.
-- Docker for the Harbor/Docker Tier 3 runtime.
-- Judge-provider credentials.
-- A supported, authenticated agent runtime for Tier 3.
+These terms are related but not interchangeable:
 
-The project pins SkillEvaluator `1.2.1` in `pyproject.toml`.
+- **Evaluation dataset:** the collection of test cases in `skills/<skill-name>/evals/evals.json`.
+- **Golden case:** one representative task/example in that dataset, with its expected outcome and evaluation signals.
+- **Rubric:** the criteria used to judge the agent's response or execution; it defines what good performance looks like.
+- **Assertions:** explicit checks or expectations attached to a case. They are concrete signals, but they are not necessarily the entire rubric.
 
-Install and verify:
+In short: the dataset supplies test cases; the rubric defines quality criteria; assertions provide case-specific checks. A rubric is not itself a golden dataset.
+
+A useful dataset covers distinct realistic tasks, positive triggers, negative/non-trigger boundaries, incomplete-information cases, and relevant fixture references. Avoid near-duplicate prompts.
+
+### Current `dev-documentation` dataset
+
+- 12 cases: DD-001 through DD-012.
+- 11 positive trigger cases.
+- 1 negative/non-trigger case (DD-011).
+- Expected outcomes, expected behaviors, and assertions are represented in the cases.
+- Fixtures are stored under `skills/dev-documentation/evals/files/`.
+
+Dataset validation checks schema and references. It does not execute the agent.
+
+The `github-repository-investigator` dataset is not populated for Tier 3 in this experiment.
+
+## 4. Environment and configuration
+
+The project pins SkillEvaluator `1.2.1`. The recorded local environment is macOS with Python 3.13 and `uv`.
+
+Verify:
 
 ```bash
-uv sync
+uv sync --locked
 uv run skillevaluator --version
 ```
 
-The expected CLI version is `1.2.1`.
-
-### Judge provider configuration
-
-The recorded experiment uses OpenAI:
+OpenAI judge/provider configuration used for successful model-backed runs:
 
 ```bash
 export SKILL_EVAL_LLM_PROVIDER=openai
@@ -80,54 +112,35 @@ export OPENAI_API_KEY="YOUR_OPENAI_API_KEY"
 export SKILL_EVAL_LLM_MODEL=gpt-5.4-mini
 ```
 
-Replace the placeholder locally. Never commit credentials or include them in reports.
+Never commit credentials.
 
-**Agent model and judge model are separate.** `--agent-model` selects the agent model; the evaluator provider environment configures the judge. One does not configure the other.
+**Agent model and judge model are separate.** The provider environment configures SkillEvaluator's model-backed judge path; `--agent-model` selects the evaluated agent. Tier 3 also needs a supported, authenticated agent runtime and a working sandbox (Docker/Harbor in the recorded setup).
 
-Check the Harbor runtime:
-
-```bash
-uv run skillevaluator tier3 doctor --backend harbor
-```
-
-Confirm Docker, provider configuration, agent runtime installation/authentication, and model availability before a full run.
-
-## 4. Tier 1 — Static quality and LLM-assisted review
+## 5. Tier 1 commands
 
 Static-only:
 
 ```bash
-uv run skillevaluator tier1 ./skills/dev-documentation --no-llm \
+uv run skillevaluator tier1 ./skills/dev-documentation \
+  --no-llm \
   -o reports/tier1/dev-documentation
 ```
 
 LLM-assisted:
 
 ```bash
-uv run skillevaluator tier1 ./skills/dev-documentation --llm \
+uv run skillevaluator tier1 ./skills/dev-documentation \
+  --llm \
   -o reports/tier1/dev-documentation/with-llm
 ```
 
-Replace the skill path to evaluate `github-repository-investigator`.
+Repeat for `./skills/github-repository-investigator` when evaluating that skill. Keep output directories separate. Inspect JSON findings and severities; do not compare warning totals alone.
 
-**Nuance:** when a provider is configured, CLI defaults may enable LLM checks. Use `--no-llm` to guarantee static-only evaluation and `--llm` to explicitly request model-assisted checks. Keep output directories separate to preserve evidence.
-
-The static quality score, validator pass/fail status, and LLM rubric score are different measurements. A passing validator can still emit warnings. Model-generated rubric findings require human interpretation and do not prove correctness or security.
-
-## 5. Tier 2 — Redundancy and similarity
-
-Tier 2 includes:
-
-1. **Context Deduplication:** finds repeated or semantically redundant content within one skill.
-2. **Similarity Check:** compares a skill with other entries in a catalog.
-
-Description-level comparison uses skill descriptions. Full-body comparison uses more of the skill content. Full-body is a comparison mode, not a separate tier.
+## 6. Tier 2 commands
 
 ### Build a description-level catalog
 
 ```bash
-mkdir -p reports/tier2/catalog
-
 uv run skillevaluator tier2 similarity-check ./skills \
   --type skill \
   --save-catalog reports/tier2/skill-catalog.json \
@@ -135,7 +148,7 @@ uv run skillevaluator tier2 similarity-check ./skills \
   -o reports/tier2/catalog
 ```
 
-Evaluate a skill:
+Evaluate `dev-documentation`:
 
 ```bash
 uv run skillevaluator tier2 ./skills/dev-documentation \
@@ -150,8 +163,6 @@ uv run skillevaluator tier2 ./skills/dev-documentation \
 Keep this separate from the description-level catalog:
 
 ```bash
-mkdir -p reports/tier2/full-body-catalog
-
 uv run skillevaluator tier2 similarity-check ./skills \
   --type skill \
   --full-body \
@@ -160,7 +171,7 @@ uv run skillevaluator tier2 similarity-check ./skills \
   -o reports/tier2/full-body-catalog
 ```
 
-Evaluate against it:
+Evaluate `dev-documentation` against it:
 
 ```bash
 uv run skillevaluator tier2 ./skills/dev-documentation \
@@ -171,23 +182,23 @@ uv run skillevaluator tier2 ./skills/dev-documentation \
   -o reports/tier2/dev-documentation-full-body
 ```
 
-Repeat the per-skill evaluation for `github-repository-investigator` when needed.
+To evaluate the investigator skill locally, change the target path to `./skills/github-repository-investigator`. The CI workflow's Tier 2 target remains `dev-documentation` only.
 
-**Interpreting findings:** similarity is a candidate for human review, not automatic proof of harmful duplication. Shared safety instructions may be intentional. Inspect passages, remediate only genuine duplication, rerun the same mode, and preserve baseline and remediation reports separately.
+### Recorded Tier 2 outcomes
 
-## 6. Tier 3 — Task execution
+Both skills passed description-level and full-body Tier 2 evaluations after remediation. The full-body context-deduplication runs recorded 35 chunks for `dev-documentation` and 42 for `github-repository-investigator`; both reported zero findings after remediation.
 
-Tier 3 requires native evaluation cases, referenced fixture files (when needed), an agent runtime/model, and a judge provider/model.
+The investigator skill had two rounds of repeated README/introduction content identified and fixed. The remediation was verified with reruns. See the root README's experiment history and committed reports for the detailed evidence.
 
-### Validate the dataset
+## 7. Tier 3 commands
+
+Validate the dataset:
 
 ```bash
 uv run skillevaluator tier3 validate skills/dev-documentation --strict
 ```
 
-Validation checks dataset structure and references. It does not execute the agent.
-
-### One-case smoke test
+Run a one-case smoke test:
 
 ```bash
 uv run skillevaluator tier3 evaluate skills/dev-documentation \
@@ -196,11 +207,7 @@ uv run skillevaluator tier3 evaluate skills/dev-documentation \
   --agent-runtime-preflight
 ```
 
-This is a runtime smoke test only.
-
-### Full dataset run
-
-After preflight and smoke test succeed, run without `--max-cases`:
+Run all cases:
 
 ```bash
 uv run skillevaluator tier3 evaluate skills/dev-documentation \
@@ -208,75 +215,59 @@ uv run skillevaluator tier3 evaluate skills/dev-documentation \
   --agent-runtime-preflight
 ```
 
-The current Tier 3 setup is scoped to `skills/dev-documentation`. The `github-repository-investigator/evals/evals.json` dataset is not populated yet.
+The full command omits `--max-cases`. Tier 3 is slower and can incur model/runtime costs.
 
-## 7. Dataset, golden cases, rubric, and assertions
+## 8. Interpreting the full CI Tier 3 run
 
-These terms are related but distinct:
+The full CI run evaluated all 12 `dev-documentation` dataset cases, with one attempt per case in each arm.
 
-- **Evaluation/golden dataset:** the collection of test cases in `skills/<skill-name>/evals/evals.json`.
-- **Golden case:** one representative task example in that dataset.
-- **Rubric:** criteria used to judge the agent's response or execution; it defines what good performance looks like.
-- **Assertions:** explicit checks or expectations associated with a case. They are concrete signals, not necessarily the entire rubric.
+| Measure | With skill | Baseline (without skill) |
+|---|---:|---:|
+| Success rate | 92% | 92% |
+| Quality score | 0.92 | 0.95 |
+| Pass@1 | 91.7% | 91.7% |
 
-In short: the dataset supplies examples, the rubric supplies judging criteria, and assertions supply specific checks. A rubric is not itself a golden dataset.
+Reported Skill Lift: **0 percentage points**.
 
-Good datasets cover distinct realistic tasks, important negative boundaries, and fixture references where repository evidence is needed. Avoid many near-duplicate prompts.
+The run completed with 12 cases and 12 scored attempts per arm, with no execution failures or judge failures reported by the aggregate run. However, DD-003 failed in both arms because `pytest` was unavailable inside the isolated agent sandbox (`pytest: command not found` / `No module named pytest`). This is an environment/dependency issue observed in both arms, not evidence that the skill alone caused the failure. The sandbox environment needs to be corrected and the benchmark rerun if that case is expected to execute pytest.
 
-## 8. Reports and status interpretation
+The result demonstrates that the pipeline can run the dataset and produce paired evidence. It does **not** demonstrate that the skill improved outcomes. Other case-level expected-step misses are recorded in the detailed run artifact and should be reviewed before drawing stronger conclusions.
 
-- Tier 1 and Tier 2 support explicit output directories using `-o`.
-- Tier 3 creates run-specific result directories. A timestamped directory preserves an individual run; `latest` is a convenience pointer to the newest run.
-- Use timestamped directories for historical comparisons; later runs can move `latest`.
-- JSON is machine-readable evidence; HTML is convenient for human inspection.
-- Dataset validation is not task evaluation.
-- A tier's evaluation status is separate from publication eligibility. A Tier 3 run can complete while publication eligibility remains `Not assessed` because the separate publication assessment requires evidence across tiers.
-- A one-case smoke test must not be reported as a full benchmark.
+## 9. Reports and publication status
 
-## 9. CI/CD scope
+- JSON is machine-readable evidence.
+- HTML is useful for human inspection.
+- Tier 1 and Tier 2 reports are committed under `reports/`.
+- Tier 3 run outputs are uploaded as GitHub Actions artifacts.
+- Tier 3 timestamped result directories preserve an individual run; a `latest` pointer, where produced, is only a convenience pointer.
+- A tier's validator/evaluation status is distinct from publication readiness. A Tier 2 run can pass while publication status remains incomplete because recognized evidence from other tiers is missing.
+- A completed Tier 3 execution does not automatically imply positive lift or publication completeness.
 
-The initial intended CI scope is only:
+## 10. CI scope
 
-```text
-skills/dev-documentation
-```
+The current custom workflow evaluates only `dev-documentation` as the target skill.
 
-The NVIDIA managed all-tier preview selected the parent `skills` collection, which currently contains both skills. Do not assume the managed `--paths skills/dev-documentation` argument scopes selection to that nested skill. The intended initial setup is a custom GitHub Actions workflow explicitly targeting `skills/dev-documentation`.
+- Tier 1: `skills/dev-documentation` only.
+- Tier 2: catalog built from `./skills` (both skills); target evaluation is `dev-documentation` only.
+- Tier 3: `skills/dev-documentation` only.
+- `github-repository-investigator` is not a Tier 3 target.
 
-### Intended workflow
+See [Evaluation Pipeline](docs/evaluation-pipeline.md) for the exact event/job conditions, required versus advisory checks, secrets behavior, artifacts, and run IDs.
 
-```mermaid
-flowchart TD
-    A[Pull request or push to main] --> B[Filter changed paths]
-    B --> C[Run Tier 1]
-    C --> D[Run Tier 2]
-    D --> E[Run Tier 3]
-    E --> F[Upload evaluation artifacts]
-    C --> G[Required quality gate]
-    D --> H[Advisory result]
-    E --> I[Advisory result]
-```
-
-Tier 1 is intended as the quality gate. Tier 2 and Tier 3 should initially be advisory while datasets and runtime are stabilized.
-
-Store credentials in GitHub Actions Secrets, never workflow YAML. Tier 3 needs both judge credentials and a working authenticated agent runtime.
-
-**This is the intended design, not a claim that CI is active.** CI is active only after the workflow is committed and an actual GitHub Actions run has completed.
-
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Symptom | What to check |
 |---|---|
-| CLI version differs from pinned version | Run `uv sync`, then `uv run skillevaluator --version`. |
-| LLM checks run unexpectedly | Add `--no-llm` for static-only evaluation. |
-| Provider authentication/model error | Check `SKILL_EVAL_LLM_PROVIDER`, secret availability, and `SKILL_EVAL_LLM_MODEL`. Never print the key. |
-| Tier 3 preflight fails | Run `uv run skillevaluator tier3 doctor --backend harbor`; check Docker, agent runtime/authentication, agent model, and judge credentials. |
-| Dataset validation fails | Inspect case schema, unique IDs, and fixture paths. |
-| Publication says `Not assessed` | This is not necessarily task-evaluation failure; publication is a separate assessment. |
-| Timestamped result and `latest` both appear | Timestamped directory preserves that run; `latest` points to the newest run. |
-| Smoke test passes but benchmark is incomplete | Remove `--max-cases 1` to run the full dataset. |
-| Tier 2 reports overlap | Inspect the passages and determine whether repetition is intentional before editing. |
-| Managed CI preview includes both skills | It selected the parent `skills` collection; use an explicitly scoped custom workflow for one skill. |
+| CLI version differs | Run `uv sync --locked`, then `uv run skillevaluator --version`. |
+| LLM checks run unexpectedly | Add `--no-llm` for static-only Tier 1. |
+| Provider authentication/model error | Check provider, secret availability, and model name. Never print the key. |
+| Tier 3 preflight fails | Check Docker, Harbor runtime, agent installation/authentication, agent model, and judge credentials. |
+| Dataset validation fails | Check case schema, unique IDs, and fixture paths. |
+| `pytest` missing in sandbox | Install it in the Tier 3 sandbox image/environment; host-runner installation alone does not guarantee sandbox availability. |
+| Tier 2 reports overlap | Inspect the actual passages; decide whether repetition is harmful or intentional before editing. |
+| Tier 2 passed but publication incomplete | Treat validator status and publication readiness as separate results. |
+| Smoke test passes but benchmark is incomplete | Remove `--max-cases 1` and run the full dataset. |
+| Main push only runs Tier 1 | This is intentional in the current workflow; Tier 2/Tier 3 are restricted to same-repository PRs and manual dispatch. |
 
 CLI help:
 
@@ -285,35 +276,23 @@ uv run skillevaluator --help
 uv run skillevaluator tier1 --help
 uv run skillevaluator tier2 --help
 uv run skillevaluator tier3 --help
-uv run skillevaluator ci init --help
 ```
-
-## 11. Current status
-
-| Item | Status |
-|---|---|
-| SkillEvaluator pinned to 1.2.1 | Complete |
-| Tier 1 for both skills | Complete |
-| Tier 2 description-level and full-body for both skills | Complete |
-| `dev-documentation` Tier 3 dataset validation | Passed |
-| `dev-documentation` one-case smoke test | Completed |
-| `dev-documentation` full Tier 3 benchmark | Outstanding |
-| `github-repository-investigator` Tier 3 dataset | Not populated |
-| Custom CI workflow scoped to `dev-documentation` | Planned; not yet verified by GitHub Actions |
 
 ## 12. Reproducibility checklist
 
-Before comparing or publishing a run, record:
+Before comparing or publishing runs, record:
 
 - [ ] SkillEvaluator version.
-- [ ] Commit SHA / exact skill snapshot.
-- [ ] Tier and command.
+- [ ] Commit SHA and exact skill snapshot.
+- [ ] Tier and exact command.
 - [ ] Static-only or LLM-assisted mode.
-- [ ] Provider and effective model names (never credentials).
+- [ ] Provider and effective judge model (never credentials).
 - [ ] Tier 2 catalog mode and thresholds.
 - [ ] Tier 3 dataset version, agent model, judge model, and runtime.
-- [ ] Whether Tier 3 was a smoke test or full dataset.
+- [ ] Number of cases and attempts per arm.
+- [ ] Whether the run was a smoke test or full dataset.
 - [ ] JSON/HTML reports and run-specific output directory.
+- [ ] Failed cases and whether failures were environment-related.
 - [ ] Remediation and the rerun verifying it.
 
-Do not attribute score changes solely to a model change if the skill, dataset, thresholds, runtime, or evaluator version also changed.
+Do not attribute score changes solely to a model change if the skill, dataset, evaluator version, thresholds, or runtime also changed.
