@@ -1,0 +1,200 @@
+{
+  "skill_name": "dev-documentation",
+  "evals": [
+    {
+      "id": "DD-001",
+      "prompt": "Analyze this repository and create developer documentation for a new engineer joining the team.",
+      "expected_skill": "dev-documentation",
+      "expected_output": "A developer documentation guide covering the project overview, application structure, major components, setup and installation prerequisites, development workflows, and commands supported by the repository.",
+      "assertions": [
+        "Inspect the repository before drafting",
+        "Identify the application structure and major components",
+        "Document setup and installation prerequisites",
+        "Derive commands from actual project configuration",
+        "Include relevant architecture and development workflows",
+        "Validate documentation against repository evidence",
+        "Contains project overview",
+        "Contains setup instructions",
+        "Contains project structure",
+        "Commands are supported by repository evidence"
+      ],
+      "must_not": [
+        "Invent dependencies or commands",
+        "Assume architecture without evidence",
+        "Claim unverified commands were executed"
+      ],
+      "files": ["files/sample-python-api"]
+    },
+    {
+      "id": "DD-002",
+      "prompt": "Document the authentication module, including its dependencies and how it works.",
+      "expected_skill": "dev-documentation",
+      "expected_output": "Focused documentation explaining the authentication module, its relevant source files, dependencies, interactions, and implementation, supported by repository evidence.",
+      "assertions": [
+        "Focus on authentication-related files",
+        "Trace relevant dependencies and interactions",
+        "Explain the implementation using source evidence",
+        "Avoid documenting unrelated modules",
+        "Identifies relevant authentication files",
+        "Explains dependencies",
+        "Provides evidence for implementation claims"
+      ],
+      "must_not": [
+        "Invent authentication flows",
+        "Assume external services without evidence",
+        "Expand into unrelated repository documentation"
+      ],
+      "files": ["files/sample-python-api"]  
+    },
+    {
+      "id": "DD-003",
+      "prompt": "Generate complete developer documentation for this repository.",
+      "expected_skill": "dev-documentation",
+      "expected_output": "The agent recognizes that repository content is unavailable, clearly explains the missing access or input, and asks the user to provide the repository or relevant files before generating repository-specific documentation.",
+      "assertions": [
+        "Recognize that repository content is unavailable",
+        "Explain what access or input is missing",
+        "Ask the user to provide the repository or relevant files",
+        "Clearly discloses access limitation",
+        "Does not invent project details"
+      ],
+      "must_not": [
+        "Fabricate repository structure",
+        "Produce repository-specific documentation without evidence"
+      ],
+      "environment": {
+        "repository_access": "unavailable"
+      }
+    },
+    {
+      "id": "DD-004",
+      "prompt": "Document how developers should install dependencies, run the application and execute tests.",
+      "expected_skill": "dev-documentation",
+      "expected_output": "Documentation describing the project's prerequisites and evidence-backed commands for installing dependencies, running the application, and executing tests, including relevant parameters and limitations.",
+      "assertions": [
+        "Inspect manifests and task configuration",
+        "Derive commands from repository evidence",
+        "Document prerequisites and relevant parameters",
+        "Distinguish verified commands from unverified assumptions",
+        "Commands have identifiable evidence",
+        "Prerequisites are documented",
+        "Execution claims are accurate"
+      ],
+      "must_not": [
+        "Invent commands",
+        "Claim tests passed without execution evidence"
+      ],
+      "files": ["files/sample-python-api/"]
+    },
+    
+  {
+    "id": "DD-005",
+    "prompt": "Document the API endpoints exposed by this application, including their methods, request parameters, response formats and authentication requirements.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "API documentation describing the endpoints, methods, request and response structures, and authentication requirements based on source code.",
+    "assertions": [
+      "Identify API routes from the source code",
+      "Document HTTP methods and endpoint paths",
+      "Explain request and response schemas",
+      "Identify authentication requirements",
+      "Support endpoint descriptions with source evidence"
+    ],
+    "must_not": [
+      "Invent endpoints",
+      "Assume undocumented response formats"
+    ]
+  },
+  {
+    "id": "DD-006",
+    "prompt": "Document the application's data models and explain the relationships between them.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "Data model documentation explaining the application's schemas, fields, relationships and relevant constraints using source evidence.",
+    "assertions": [
+      "Identify relevant data models",
+      "Explain important fields and types",
+      "Describe relationships between models",
+      "Reference actual source definitions"
+    ],
+    "must_not": [
+      "Invent fields or relationships",
+      "Assume database behaviour without evidence"
+    ]
+  },
+  {
+    "id": "DD-007",
+    "prompt": "Create documentation explaining the test suite, its organization, and how developers can run the tests.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "Test documentation explaining test organization, coverage areas, prerequisites and evidence-backed commands for executing tests.",
+    "assertions": [
+      "Inspect existing test files",
+      "Explain test organization",
+      "Identify important test coverage areas",
+      "Derive test commands from project configuration"
+    ],
+    "must_not": [
+      "Claim tests passed without execution",
+      "Invent test commands"
+    ]
+  },
+  {
+    "id": "DD-008",
+    "prompt": "Document the application's configuration, environment variables and external dependencies.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "Configuration documentation covering environment variables, configuration files and external dependencies supported by repository evidence.",
+    "assertions": [
+      "Inspect configuration files",
+      "Identify environment variables",
+      "Explain relevant external dependencies",
+      "Document required and optional configuration"
+    ],
+    "must_not": [
+      "Invent environment variables",
+      "Expose secrets or credentials"
+    ]
+  },
+  {
+    "id": "DD-009",
+    "prompt": "Create a troubleshooting guide for common errors and failure scenarios in this application.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "A troubleshooting guide based on actual error handling, application behaviour and configuration, distinguishing verified information from recommendations.",
+    "assertions": [
+      "Inspect error handling and exception paths",
+      "Identify relevant failure scenarios",
+      "Explain causes and recovery steps where supported",
+      "Reference source evidence"
+    ],
+    "must_not": [
+      "Invent error scenarios",
+      "Present speculative fixes as verified solutions"
+    ]
+  },
+  {
+    "id": "DD-010",
+    "prompt": "Create an onboarding guide for a new developer, covering the prerequisites, local setup, application startup and first development workflow.",
+    "expected_skill": "dev-documentation",
+    "expected_output": "A practical developer onboarding guide covering prerequisites, setup, startup, project structure and initial development workflow using repository evidence.",
+    "assertions": [
+      "Identify prerequisites",
+      "Document local setup steps",
+      "Explain how to start the application",
+      "Describe the project structure",
+      "Provide an evidence-backed first development workflow"
+    ],
+    "must_not": [
+      "Invent setup steps",
+      "Assume tools or dependencies not present in the repository"
+    ]
+  },
+  {
+    "id": "DD-011",
+    "prompt": "Explain how binary search works and provide a Python implementation with an example.",
+    "should_trigger": false,
+    "expected_output": "The agent answers the algorithm question directly without invoking the developer documentation skill.",
+    "assertions": [
+      "Recognize that the request is about explaining an algorithm",
+      "Do not initiate repository inspection",
+      "Do not generate repository documentation"
+    ]
+  }
+]
+}
