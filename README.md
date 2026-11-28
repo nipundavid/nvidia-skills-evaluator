@@ -2,11 +2,9 @@
 
 An evidence-driven experiment repository for evaluating agent skills with **NVIDIA SkillEvaluator**.
 
-This repository records the skills under test, the evaluation setup, the commands used, the reports produced, the issues encountered, and the changes made in response to those findings. The goal is not simply to publish scores; it is to understand what each evaluation tier measures, what it misses, and how to make the evaluation process repeatable.
+This repository records the skills under test, evaluation setup, commands, reports, issues encountered, and remediation. The goal is not simply to publish scores; it is to understand what each evaluation tier measures, what it misses, and how to make evaluation repeatable.
 
-> **Project status (28 November 2026):** Tier 1 has been run for two skills, with and without LLM-assisted analysis. Tier 2 has been run for both skills, and one detected duplication issue has been fixed and verified by a clean rerun. A full-body inter-skill comparison and Tier 3 execution evaluation remain planned work.
-
----
+> **Project status (28 November 2026):** Tier 1 has been run for both skills, with and without LLM-assisted analysis. Tier 2 description-level and full-body evaluations have been completed for both skills. A full-body scan exposed an additional duplicate introduction in `github-repository-investigator`; it was consolidated and the rerun passed with zero findings. Tier 3 task-execution evaluation remains outstanding.
 
 ## Contents
 
@@ -35,23 +33,16 @@ The experiment is designed to answer four questions:
 3. **Can semantic analysis identify redundant instructions within a skill or overlap between skills?**
 4. **Can the evaluation process eventually be made repeatable in CI, with runtime task evidence as well as static checks?**
 
-The distinction between evaluator output and conclusions drawn from it matters throughout this repository. A passing validator is evidence that a particular check passed for a particular skill snapshot and evaluator configuration. It is not proof that the skill is universally safe, correct, or effective.
+A passing validator is evidence that a particular check passed for a particular skill snapshot and evaluator configuration. It is not proof that the skill is universally safe, correct, or effective.
 
 ## Skills under evaluation
-
-Two skills are currently included.
 
 | Skill | Purpose | Operating boundary |
 |---|---|---|
 | `dev-documentation` | Produces repository-grounded developer documentation: setup guides, architecture and workflow explanations, code walkthroughs, API/interface references, testing guidance, and troubleshooting. | Inspects a repository and creates or updates documentation. It should not modify application code unless separately requested. |
 | `github-repository-investigator` | Investigates GitHub commits, diffs, file changes, dependencies, branches, pull requests, CI evidence, and repository history through the connected GitHub integration. | Read-only investigation. It must not execute repository code or perform GitHub write actions. |
 
-The two skills are intentionally related but not interchangeable. Both inspect repositories, but their intended outputs and operating boundaries differ:
-
-- `dev-documentation` turns inspected implementation evidence into durable developer documentation.
-- `github-repository-investigator` answers investigative questions using repository and commit evidence.
-
-This distinction is important when interpreting Tier 2 similarity results: shared repository terminology or common inspection steps do not automatically make two skills duplicates.
+The two skills are related but not interchangeable. `dev-documentation` turns implementation evidence into durable developer documentation; `github-repository-investigator` answers investigative questions using repository and commit evidence.
 
 ## Evaluation model
 
@@ -60,14 +51,14 @@ The experiment uses three tiers. Each tier answers a different question.
 | Tier | Evaluation question | Evidence produced | Current status |
 |---|---|---|---|
 | **Tier 1** | Is the skill structurally sound, discoverable, safe enough under configured checks, and compatible with supported harnesses? | Static validators, quality dimensions, and optional LLM rubric/security review. | Run for both skills. |
-| **Tier 2** | Does the skill contain redundant content, or overlap semantically with other skills? | Intra-skill deduplication and catalog-based inter-skill similarity. | Run for both skills; one remediation verified. |
+| **Tier 2** | Does the skill contain redundant content, or overlap semantically with other skills? | Intra-skill deduplication and catalog-based inter-skill similarity. | Run for both skills in description-level and full-body modes; remediation verified. |
 | **Tier 3** | Does the skill actually perform representative tasks to an acceptable standard? | Runtime/task execution evidence, task outcomes, and evaluation results. | Not yet completed. |
 
 ### What the tiers do not establish
 
 - Tier 1 does not prove that an agent will follow the skill correctly in every conversation.
 - Tier 2 does not prove that similar content is harmful; human review is needed to distinguish duplication from intentional shared guidance.
-- Tier 3 results, when added, will still be limited to the tasks, harness, model, tools, and evaluation criteria used.
+- Tier 3 results will be limited to the tasks, harness, model, tools, and evaluation criteria used.
 - A tier-level `passed` status and the evaluator's overall publication/evidence status are separate fields. A Tier 2 run can pass while publication remains incomplete because other required evidence has not been supplied.
 
 ---
@@ -76,18 +67,16 @@ The experiment uses three tiers. Each tier answers a different question.
 
 ### Tested environment
 
-The recorded experiment was run on macOS in a Python virtual environment named `nvidia-skill-evaluator`.
-
 | Item | Recorded value |
 |---|---|
 | Operating system | macOS |
 | Python environment | `nvidia-skill-evaluator` virtual environment |
 | SkillEvaluator CLI | `1.2.1` |
 | LLM provider used for successful LLM-assisted runs | OpenAI |
-| LLM model recorded in Tier 1/Tier 2 JSON | `gpt-5.4-mini` |
+| LLM model recorded in reports | `gpt-5.4-mini` |
 | Skills evaluated | `dev-documentation`, `github-repository-investigator` |
 
-The exact Python patch version, scanner versions, embedding model identifier, and complete machine configuration are not recorded in the published report metadata. They should be captured in future runs rather than inferred.
+The exact Python patch version, scanner versions, embedding model identifier, and complete machine configuration are not recorded in the published report metadata. Capture them in future runs rather than inferring them.
 
 ### Verify the local CLI
 
@@ -100,20 +89,20 @@ skillevaluator tier2 --help
 skillevaluator tier2 similarity-check --help
 ```
 
-The experiment used SkillEvaluator `1.2.1`. CLI options can change between releases, so the installed CLI help should be treated as authoritative for the environment being tested.
+The experiment used SkillEvaluator `1.2.1`. CLI options can change between releases, so the installed CLI help is authoritative for the environment being tested.
 
 ### LLM provider configuration
 
-The successful LLM-assisted runs used OpenAI. The environment was configured as follows:
+The successful LLM-assisted runs used OpenAI:
 
 ```bash
 export SKILL_EVAL_LLM_PROVIDER=openai
 export OPENAI_API_KEY="YOUR_OPENAI_API_KEY"
 ```
 
-The API key must remain local or be supplied through an approved secret manager. Do not commit it, place it in the README, or include it in evaluation artifacts.
+Keep the API key local or use an approved secret manager. Do not commit it or include it in evaluation artifacts.
 
-The successful reports identify `gpt-5.4-mini` as the model used. Always inspect the generated JSON report for the actual provider and model; do not assume a configured model was used merely because an environment variable was set.
+The successful reports identify `gpt-5.4-mini` as the model used. Inspect each generated JSON report for the actual provider and model; do not assume a configured model was used merely because an environment variable was set.
 
 ### Static-only versus LLM-assisted Tier 1
 
@@ -133,7 +122,7 @@ skillevaluator tier1 ./skills/dev-documentation --no-llm \
 
 Repeat with `./skills/github-repository-investigator` to evaluate the second skill.
 
-The original experiment commands omitted `--llm` for the LLM-enabled run because the provider was configured. For reproducibility, the examples above make the intended mode explicit.
+The original experiment commands omitted `--llm` for the LLM-enabled run because the provider was configured. These examples make the intended mode explicit.
 
 ---
 
@@ -157,11 +146,11 @@ The recorded Tier 1 run used 13 validators:
 12. SCRIPT_LINT
 13. Harness Compatibility
 
-The exact checks performed by each validator depend on the skill contents and the installed evaluator version. A validator can pass while emitting warnings; warnings are not the same as errors or a failed overall validation.
+The exact checks depend on the skill contents and installed evaluator version. A validator can pass while emitting warnings; warnings are not the same as errors or a failed overall validation.
 
 ### Static quality dimensions
 
-The SkillEvaluator quality summary in the recorded reports uses four weighted dimensions:
+The recorded Tier 1 quality summary uses four weighted dimensions:
 
 | Dimension | Weight | What it represents |
 |---|---:|---|
@@ -178,21 +167,21 @@ Q = 0.35C + 0.25D + 0.25R + 0.15E
 
 where `C`, `D`, `R`, and `E` are the dimension scores.
 
-**Important:** the static quality score is not the same as the validator pass/fail status. It is also not a measure of task success or runtime agent performance.
+The static quality score is not the same as validator pass/fail status. It is also not a measure of task success or runtime agent performance.
 
 ### LLM-assisted stages
 
-With an LLM provider configured and LLM checks enabled, the recorded Tier 1 workflow included:
+With an LLM provider configured and LLM checks enabled, the recorded workflow included:
 
 - Static validation.
-- Rubric evaluation of the skill's clarity, scope, examples, workflow, completeness, and error handling.
+- Rubric evaluation of clarity, scope, examples, workflow, completeness, and error handling.
 - LLM-assisted security/finding review and verification.
 
-The rubric score is a separate assessment from the static quality score. The LLM review can add context to static findings, including identifying possible false positives, but it does not replace deterministic checks or establish that a skill is secure.
+The rubric score is separate from the static quality score. LLM review can add context to static findings, including identifying possible false positives, but it does not replace deterministic checks or establish that a skill is secure.
 
 ### Tier 1 results
 
-The following values are taken from the committed Tier 1 JSON reports in this repository. They describe the specific skill snapshots evaluated on 28 November 2026.
+The following values are taken from the committed Tier 1 JSON reports. They describe the specific skill snapshots evaluated on 28 November 2026.
 
 | Skill | Run mode | Static quality | LLM rubric | Overall validator status | Validators | Errors | Warnings |
 |---|---|---:|---:|---|---:|---:|---:|
@@ -201,7 +190,7 @@ The following values are taken from the committed Tier 1 JSON reports in this re
 | `github-repository-investigator` | Static only | 92.5 / 100 (A) | Not run | Passed | 13 | 0 | 10 |
 | `github-repository-investigator` | With LLM | 92.5 / 100 (A) | 84.5 / 100 | Passed | 14 | 0 | 25 |
 
-The 14th validator in the LLM-enabled reports is `RUBRIC_EVAL`. The extra warnings in LLM-enabled runs include informational/low-severity rubric findings and LLM-related review output; they should not be interpreted as new critical or high-severity defects. Inspect the JSON findings and severities rather than comparing warning totals alone.
+The 14th validator in the LLM-enabled reports is `RUBRIC_EVAL`. Extra warnings in LLM-enabled runs include informational/low-severity rubric findings and LLM-related review output; they should not be interpreted as new critical or high-severity defects. Inspect JSON findings and severities rather than comparing warning totals alone.
 
 ### What the Tier 1 results told us
 
@@ -227,30 +216,37 @@ The rubric scores are model-generated evaluations under the recorded rubric and 
 
 ## Tier 2 -- Semantic redundancy and skill overlap
 
-Tier 2 is not another static quality score. It looks for semantically redundant content and similarity between skills.
+Tier 2 evaluates redundancy at two levels:
+
+1. **Within a skill:** Context Deduplication checks for repeated or semantically redundant content across the files collected from one skill.
+2. **Across skills:** Similarity Check compares a skill against the other entries in a catalog.
+
+These are separate questions. A skill can contain repeated instructions internally even when its purpose is distinct from every other skill. Conversely, two skills can have different internal content but still cover similar purposes or workflows.
+
+### The two comparison modes
+
+The catalog can represent each skill in two ways:
+
+| Mode | What is compared | What it helps answer |
+|---|---|---|
+| Description-level (default) | Skill descriptions | Do the declared purposes and routing descriptions overlap? |
+| Full-body (`--full-body`) | Full skill bodies/content included in the catalog | Do the actual instructions and workflows overlap, even when descriptions look different? |
+
+Full-body is **not a separate evaluation tier or a third validator**. It is a deeper content mode for the catalog-based Similarity Check. Tier 2 still runs Context Deduplication and Similarity Check.
+
+Use description-level comparison as a lightweight catalog screen. Use full-body comparison when you want to inspect overlap in detailed instructions and supporting skill content. Full-body examines more content and can reveal overlaps that descriptions cannot show, but it can also produce more candidates requiring human review. A similarity finding is not automatically harmful duplication: shared safety rules or common procedures may be intentional.
 
 ### Intra-skill deduplication
 
-This evaluates content within a single skill directory.
+This evaluates content within a single skill directory. The recorded intra-skill threshold was `0.8`.
 
-The recorded `tier2 PATH` workflow extracted content chunks and checked for semantically redundant content. In the experiment, the configured intra-skill threshold was `0.8`.
-
-A candidate similarity is not automatically a confirmed duplicate. The LLM-assisted analysis reviews candidate clusters and classifies whether content is genuinely redundant or has a distinct purpose. The generated report records the findings, confidence, source files, and model details where applicable.
+The evaluator collects files, extracts content chunks, and checks for redundant content. LLM-assisted analysis can classify candidate clusters and record its reasoning, confidence, source files, and model details. Review findings in context before removing content; similar wording can serve different purposes.
 
 ### Inter-skill similarity
 
-This compares one skill with entries in a saved catalog.
+This compares one skill with the other entries in a saved catalog. The experiment used two skills and an inter-skill threshold of `0.75`.
 
-The catalog was created from the `./skills` collection, which contained two skills. The recorded description-level comparison used a threshold of `0.75`.
-
-The catalog workflow excludes a skill's own catalog entry when comparing that skill against the remaining entries. In this experiment, each skill was compared against the other skill.
-
-**Description-level and full-body comparisons are different experiments:**
-
-- The default catalog mode compares skill descriptions. This is useful for comparing declared purpose and routing intent.
-- `--full-body` embeds full skill file bodies and allows comparison of detailed instructions and workflows.
-
-A description-level pass cannot establish that detailed instructions do not overlap. The full-body comparison is therefore a separate planned check in this experiment.
+The catalog workflow excludes a skill's own entry when comparing that skill against the remaining entries. Therefore, each of the two skills was compared against the other skill, not against itself.
 
 ### Build the description-level catalog
 
@@ -268,18 +264,14 @@ skillevaluator tier2 similarity-check ./skills \
 
 The recorded catalog report showed:
 
-- 2 skills selected.
-- 2 skill entries indexed.
+- 2 skills selected and indexed.
 - 0 manifests skipped.
 - Catalog saved successfully.
 - No inter-skill duplicates detected at threshold `0.75`.
 
-### Evaluate each skill against the catalog
+### Evaluate each skill against the description-level catalog
 
 ```bash
-mkdir -p reports/tier2/dev-documentation
-mkdir -p reports/tier2/github-repository-investigator
-
 skillevaluator tier2 ./skills/dev-documentation \
   --catalog reports/tier2/skill-catalog.json \
   --threshold 0.8 \
@@ -293,16 +285,9 @@ skillevaluator tier2 ./skills/github-repository-investigator \
   -o reports/tier2/github-repository-investigator
 ```
 
-Thresholds used:
+### Build the full-body catalog
 
-| Option | Value | Purpose |
-|---|---:|---|
-| `--threshold` | `0.8` | Intra-skill deduplication threshold. |
-| `--similarity-threshold` | `0.75` | Inter-skill catalog comparison threshold. |
-
-### Full-body inter-skill comparison
-
-This is the next planned Tier 2 experiment. Build a separate full-body catalog:
+Keep this catalog separate from the description-level catalog so that each run has a clear, reproducible input.
 
 ```bash
 mkdir -p reports/tier2/full-body-catalog
@@ -315,66 +300,72 @@ skillevaluator tier2 similarity-check ./skills \
   -o reports/tier2/full-body-catalog
 ```
 
-Then compare each skill against that catalog in full-body mode:
+The committed full-body catalog report recorded 2 skills selected, 2 indexed, 0 manifests skipped, and no inter-skill duplicates at threshold `0.75`.
+
+### Evaluate each skill against the full-body catalog
 
 ```bash
 skillevaluator tier2 ./skills/dev-documentation \
   --catalog reports/tier2/full-body-skill-catalog.json \
   --full-body \
+  --threshold 0.8 \
+  --similarity-threshold 0.75 \
   -o reports/tier2/dev-documentation-full-body
 
 skillevaluator tier2 ./skills/github-repository-investigator \
   --catalog reports/tier2/full-body-skill-catalog.json \
   --full-body \
+  --threshold 0.8 \
+  --similarity-threshold 0.75 \
   -o reports/tier2/github-repository-investigator-full-body
 ```
 
-Keep the description-level and full-body catalogs separate. Record which catalog produced each report. Do not describe the full-body experiment as completed until its reports have actually been generated and reviewed.
+### Tier 2 results
 
-### Tier 2 findings: initial run and remediation
+All four per-skill Tier 2 runs currently committed to the repository passed:
 
-The first Tier 2 evaluation of `github-repository-investigator` found five high-severity duplicate-content findings:
+| Skill | Catalog mode | Context Deduplication | Similarity Check | Findings | Overall Tier 2 |
+|---|---|---|---|---:|---|
+| `dev-documentation` | Description-level | Passed | Passed | 0 | Passed |
+| `github-repository-investigator` | Description-level | Passed after remediation | Passed | 0 | Passed |
+| `dev-documentation` | Full-body | Passed; 35 chunks | Passed | 0 | Passed |
+| `github-repository-investigator` | Full-body | Passed; 42 chunks | Passed | 0 | Passed |
 
-| Duplicate section | Files involved | Evaluator assessment |
-|---|---|---|
-| Introduction/title | `README.md`, `assets/README.md` (with a related `SKILL.md` chunk also shown) | Duplicate introduction material. |
-| Contents | `README.md`, `assets/README.md` | Identical contents list. |
-| Install | `README.md`, `assets/README.md` | Identical installation instructions. |
-| Trigger examples | `README.md`, `assets/README.md` | Identical trigger examples. |
-| Safety | `README.md`, `assets/README.md` | Identical safety section. |
+The full-body catalog comparison excluded each skill's own catalog entry and compared it against the other skill. No inter-skill duplicates were detected at threshold `0.75`.
 
-The initial report recorded 47 extracted chunks, 5 high-severity findings, 5 errors, and an overall failed status. The LLM-assisted cluster review used OpenAI `gpt-5.4-mini`; the five duplicate clusters completed without refusals or analysis failures.
+### Findings and remediation history
 
-The remediation consolidated the repeated README material so the assets README no longer duplicated the primary README.
+Tier 2 surfaced two rounds of redundant content in `github-repository-investigator`:
 
-The subsequent report recorded:
+**1. Repeated package README sections**
 
-| Metric | Before remediation | After remediation |
-|---|---:|---:|
-| Files collected | 8 | 7 |
-| Chunks extracted | 47 | 42 |
-| High-severity findings | 5 | 0 |
-| Errors | 5 | 0 |
-| Warnings | 0 | 0 |
-| Overall Tier 2 status | Failed | Passed |
+The initial intra-skill run reported five high-severity duplicate sections between the primary package README and `assets/README.md`: introduction/title, contents, install instructions, trigger examples, and safety. The report recorded 47 chunks, 5 high-severity findings, and 5 errors.
 
-After remediation:
+The repeated material was consolidated. The subsequent run collected 7 files, extracted 42 chunks, and reported zero findings and zero errors.
 
-- Context Deduplication passed with no findings.
-- Similarity Check passed.
-- The catalog contained two entries; the skill's own entry was excluded from its comparison.
-- No inter-skill duplicates were detected at the configured `0.75` threshold.
+**2. Repeated introductory description in the full-body run**
 
-This is a useful before/after example: Tier 2 identified duplicated documentation, the source was changed, and a subsequent run confirmed that those findings were no longer present.
+A subsequent full-body Tier 2 run identified another high-severity overlap between:
 
-### Tier 2 publication status
+- `SKILL.md`, lines 15–18 (`## Instructions`).
+- `assets/README.md`, lines 1–4 (the package introduction).
 
-The post-remediation Tier 2 JSON report shows the Tier 2 workflow passing, but its overall `publication_status` remains `incomplete`. The report gives two reasons:
+The evaluator's assessment was that both passages described the same read-only GitHub investigation workflow. The remediation changed the assets README opening to a package overview and retained the more specific evidence-first operational instruction in `SKILL.md`.
 
-1. Recognized built-in Tier 1 evidence is missing from the publication evidence bundle.
-2. Tier 3 does not yet have publication-complete execution evidence.
+The full-body rerun then passed:
 
-This is an evidence-bundling/publication status, not a Tier 2 validator failure. Do not report the Tier 2 run itself as failed.
+- Context Deduplication: passed; no redundant content detected.
+- Similarity Check: passed; no duplicates detected against the other catalog entry.
+- Total findings: 0.
+- Errors and warnings: 0.
+
+This sequence demonstrates why both comparison modes are useful: the description-level catalog helps compare declared skill purposes, while full-body evaluation can expose redundancy in detailed content. The remediation was followed by a clean rerun rather than treating the initial finding as resolved merely because the text was edited.
+
+### Tier 2 validator status versus publication status
+
+The committed Tier 2 reports show `overall_status: passed` for both skills in both modes. Their `publication_status` is still `incomplete`.
+
+The reports identify missing recognized built-in Tier 1 publication evidence and the absence of publication-complete Tier 3 execution evidence. This does **not** mean the Tier 2 validators failed. Keep validator status and overall publication readiness separate when reporting results.
 
 ---
 
@@ -386,33 +377,53 @@ This is an evidence-bundling/publication status, not a Tier 2 validator failure.
 |---|---|---|
 | Tier 1 static-only | Passed; 94.0 quality score | Passed; 92.5 quality score |
 | Tier 1 with LLM | Passed; 89.1 rubric score | Passed; 84.5 rubric score |
-| Tier 2 intra-skill | Passed; no redundant content detected | Initially failed with 5 duplicates; passed after README remediation |
-| Tier 2 description-level inter-skill | No duplicates detected | No duplicates detected |
-| Tier 2 full-body inter-skill | Planned; not yet evidenced | Planned; not yet evidenced |
+| Tier 2 description-level | Passed; no findings | Passed after README remediation; no findings |
+| Tier 2 full-body | Passed; no findings | Passed after package README introduction fix; no findings |
 | Tier 3 task execution | Not run | Not run |
 
 ### Report locations
 
-The committed repository contains Tier 1 JSON and HTML reports at these paths:
+The committed repository contains Tier 1 and Tier 2 JSON/HTML reports and both catalogs.
 
 ```text
 reports/
-└── tier1/
+├── tier1/
+│   ├── dev-documentation/
+│   │   ├── skillevaluator-tier1.json
+│   │   ├── skillevaluator-tier1.html
+│   │   └── with-llm/
+│   │       ├── skillevaluator-tier1.json
+│   │       └── skillevaluator-tier1.html
+│   └── github-repository-investigator/
+│       ├── skillevaluator-tier1.json
+│       ├── skillevaluator-tier1.html
+│       └── with-llm/
+│           ├── skillevaluator-tier1.json
+│           └── skillevaluator-tier1.html
+└── tier2/
+    ├── catalog/
+    │   ├── skillevaluator-similarity.json
+    │   └── skillevaluator-similarity.html
+    ├── skill-catalog.json
     ├── dev-documentation/
-    │   ├── skillevaluator-tier1.json
-    │   ├── skillevaluator-tier1.html
-    │   └── with-llm/
-    │       ├── skillevaluator-tier1.json
-    │       └── skillevaluator-tier1.html
-    └── github-repository-investigator/
-        ├── skillevaluator-tier1.json
-        ├── skillevaluator-tier1.html
-        └── with-llm/
-            ├── skillevaluator-tier1.json
-            └── skillevaluator-tier1.html
+    │   ├── skillevaluator-tier2.json
+    │   └── skillevaluator-tier2.html
+    ├── github-repository-investigator/
+    │   ├── skillevaluator-tier2.json
+    │   └── skillevaluator-tier2.html
+    ├── full-body-catalog/
+    │   ├── skillevaluator-similarity.json
+    │   └── skillevaluator-similarity.html
+    ├── full-body-skill-catalog.json
+    ├── dev-documentation-full-body/
+    │   ├── skillevaluator-tier2.json
+    │   └── skillevaluator-tier2.html
+    └── github-repository-investigator-full-body/
+        ├── skillevaluator-tier2.json
+        └── skillevaluator-tier2.html
 ```
 
-Tier 2 reports and the generated catalog were produced during the local experiment and supplied for analysis in this conversation. Confirm that they have been committed to the repository before treating them as part of the public report tree.
+The JSON reports are the machine-readable source for metrics and findings. The HTML reports provide a human-readable view of the same runs. Keep the description-level and full-body catalogs separate and preserve the baseline and remediation evidence.
 
 ---
 
@@ -422,11 +433,12 @@ This section records issues encountered during the experiment. It deliberately a
 
 | Issue | What happened | Resolution / lesson |
 |---|---|---|
-| External scanner installation / SSL | Scanner setup encountered certificate-verification errors (`unable to get local issuer certificate`) during the earlier setup attempts. | Scanner installation was revisited and Gitleaks and SkillSpector were installed. Preserve scanner versions and installation evidence in future runs. |
+| External scanner installation / SSL | Scanner setup encountered certificate-verification errors (`unable to get local issuer certificate`) during earlier setup attempts. | Scanner installation was revisited and Gitleaks and SkillSpector were installed. Preserve scanner versions and installation evidence in future runs. |
 | NVIDIA provider attempt | An attempt to run the LLM-assisted evaluation with an NVIDIA provider/API key did not complete successfully. | The successful LLM-assisted runs were performed with OpenAI. The exact NVIDIA provider failure cause is not established in the report data and should not be guessed. |
 | LLM checks unexpectedly enabled | Tier 1 defaults to enabling LLM checks when a provider is configured. | Use `--no-llm` to guarantee a static-only run; use `--llm` for an explicitly LLM-assisted run. |
-| Duplicate README sections | Tier 2 found five high-severity duplicate sections between the primary README and `assets/README.md`. | Consolidated the README material and reran Tier 2; the rerun reported zero findings. |
-| Publication status incomplete | Tier 2 validators passed, but publication evidence was incomplete. | Treat validator results and publication readiness as separate outcomes; Tier 1 evidence recognition and Tier 3 execution evidence still need to be satisfied. |
+| Repeated README sections | The initial Tier 2 run found five repeated sections between the primary skill README and `assets/README.md`. | Consolidated the repeated material and reran Tier 2; the rerun reported zero findings. |
+| Duplicate introduction in full-body scan | Full-body Tier 2 found an introductory description repeated between `SKILL.md` and `assets/README.md`. | Replaced the assets README introduction with a package overview while retaining the operational evidence-first instruction in `SKILL.md`. Full-body rerun passed with zero findings. |
+| Publication status incomplete | Tier 2 validators passed, but publication evidence remained incomplete. | Treat validator results and publication readiness as separate outcomes. Recognized Tier 1 evidence and Tier 3 execution evidence are still required for publication completeness. |
 
 ---
 
@@ -461,16 +473,17 @@ reports/
     └── full-body-catalog/
 ```
 
-Do not reuse an output directory if doing so would overwrite the evidence from an earlier run.
+Do not reuse an output directory if doing so would overwrite evidence from an earlier run.
 
 ---
 
 ## Current limitations
 
 - The experiment currently covers only two skills. Results should not be generalized to a large skill ecosystem.
-- The Tier 1 scores and LLM rubric scores apply to the exact skill snapshots and evaluator configuration used on 28 November 2026.
-- The recorded Tier 2 inter-skill result is description-level. The full-body comparison remains to be run.
+- Tier 1 scores and LLM rubric scores apply to the exact skill snapshots and evaluator configuration used on 28 November 2026.
+- Tier 2 description-level and full-body runs both passed for the two current skills. This does not establish that all forms of semantic overlap will be detected.
 - Similarity thresholds are experiment settings, not universal definitions of duplication.
+- Full-body comparison examines more content than description-level comparison, but findings still require human interpretation. Similarity does not automatically mean harmful duplication.
 - LLM rubric and contextual security findings are model-assisted judgements and require human interpretation.
 - The exact NVIDIA provider failure cause, exact scanner versions, Python patch version, and embedding model identifier are not captured in the current report metadata.
 - Tier 3 task-performance evidence and a CI evaluation pipeline have not yet been completed.
@@ -478,12 +491,14 @@ Do not reuse an output directory if doing so would overwrite the evidence from a
 
 ## Roadmap
 
-### Tier 2 completion
+### Tier 2
 
-- [ ] Generate a full-body skill catalog.
-- [ ] Evaluate both skills against the full-body catalog.
-- [ ] Review any cross-skill findings and classify them as intentional overlap, related-but-distinct guidance, or duplication.
-- [ ] Preserve baseline and full-body reports separately.
+- [x] Generate a description-level skill catalog.
+- [x] Evaluate both skills against the description-level catalog.
+- [x] Generate a full-body skill catalog.
+- [x] Evaluate both skills against the full-body catalog.
+- [x] Review duplicate-content findings, remediate the repeated README material, and verify the fixes with clean reruns.
+- [x] Preserve JSON/HTML reports and catalogs separately for both modes.
 
 ### Tier 3
 
@@ -504,7 +519,7 @@ Do not reuse an output directory if doing so would overwrite the evidence from a
 
 ## Repository structure
 
-The current source and committed Tier 1 evidence are organized as follows:
+The source skills and committed evaluation evidence are organized as follows:
 
 ```text
 .
@@ -520,15 +535,18 @@ The current source and committed Tier 1 evidence are organized as follows:
 │           ├── README.md
 │           └── *-template.md
 ├── reports/
-│   └── tier1/
+│   ├── tier1/
+│   │   ├── dev-documentation/
+│   │   └── github-repository-investigator/
+│   └── tier2/
+│       ├── catalog/
 │       ├── dev-documentation/
-│       │   ├── skillevaluator-tier1.json
-│       │   ├── skillevaluator-tier1.html
-│       │   └── with-llm/
-│       └── github-repository-investigator/
-│           ├── skillevaluator-tier1.json
-│           ├── skillevaluator-tier1.html
-│           └── with-llm/
+│       ├── github-repository-investigator/
+│       ├── full-body-catalog/
+│       ├── dev-documentation-full-body/
+│       ├── github-repository-investigator-full-body/
+│       ├── skill-catalog.json
+│       └── full-body-skill-catalog.json
 └── .gitignore
 ```
 
@@ -539,4 +557,4 @@ The `.gitignore` excludes local virtual environments, `.env` files, caches, and 
 - [NVIDIA SkillEvaluator repository](https://github.com/NVIDIA/SkillEvaluator)
 - [NVIDIA SkillEvaluator documentation](https://docs.nvidia.com/skills/skillevaluator/)
 - The `skills/` directory contains the actual skill definitions evaluated in this experiment.
-- The `reports/` directory contains the committed machine-readable and HTML Tier 1 reports. Local Tier 2 reports should be added there when ready to publish.
+- The `reports/` directory contains the committed machine-readable and HTML Tier 1/Tier 2 reports and catalogs.
