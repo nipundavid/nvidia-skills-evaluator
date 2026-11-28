@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "skills/dev-documentation/**"
+      - "skills/github-repository-investigator/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/dev-documentation-evaluation.yml"
@@ -12,6 +13,7 @@ on:
       - main
     paths:
       - "skills/dev-documentation/**"
+      - "skills/github-repository-investigator/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/dev-documentation-evaluation.yml"
@@ -26,7 +28,7 @@ concurrency:
 
 jobs:
   tier1:
-    name: Tier 1 - static validation
+    name: Tier 1 - static validation (required gate)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -65,10 +67,13 @@ jobs:
           retention-days: 14
 
   tier2:
-    name: Tier 2 - semantic deduplication (advisory)
+    name: Tier 2 - full-body deduplication and skill overlap (advisory)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    continue-on-error: true
+    timeout-minutes: 40
+
+    # Forked PRs do not receive repository secrets. Skip Tier 2 there;
+    # never use pull_request_target to expose the API key to untrusted code.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     env:
       SKILL_EVAL_LLM_PROVIDER: openai
@@ -95,11 +100,31 @@ jobs:
       - name: Install project dependencies
         run: uv sync --locked
 
-      - name: Run Tier 2
+      - name: Verify Tier 2 credentials are configured
         run: |
-          mkdir -p artifacts/tier2
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY is not configured in GitHub Actions Secrets."
+            exit 1
+          fi
+
+      - name: Build full-body catalog (both skills)
+        run: |
+          mkdir -p artifacts/tier2/catalog artifacts/tier2/dev-documentation
+          uv run skillevaluator tier2 similarity-check ./skills \
+            --type skill \
+            --full-body \
+            --save-catalog artifacts/tier2/skill-catalog.json \
+            -r cli,json,html \
+            -o artifacts/tier2/catalog
+
+      - name: Evaluate dev-documentation against the catalog
+        run: |
           uv run skillevaluator tier2 ./skills/dev-documentation \
-            -o artifacts/tier2
+            --catalog artifacts/tier2/skill-catalog.json \
+            --full-body \
+            --threshold 0.8 \
+            --similarity-threshold 0.75 \
+            -o artifacts/tier2/dev-documentation
 
       - name: Upload Tier 2 reports
         if: always()
