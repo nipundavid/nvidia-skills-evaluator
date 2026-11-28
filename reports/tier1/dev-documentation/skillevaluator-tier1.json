@@ -1,40 +1,37 @@
 {
   "version": "1.2.1",
   "target_path": "skills/dev-documentation",
-  "overall_passed": false,
-  "overall_status": "incomplete",
-  "incomplete_scans": [
-    "skillspector",
-    "gitleaks"
-  ],
+  "overall_passed": true,
+  "overall_status": "passed",
+  "incomplete_scans": [],
   "total_validators": 13,
   "total_skipped": 0,
   "total_advisory_skipped": 0,
-  "total_errors": 1,
-  "total_warnings": 10,
+  "total_errors": 0,
+  "total_warnings": 11,
   "severity_counts": {
     "critical": 0,
     "high": 0,
-    "medium": 2,
+    "medium": 3,
     "low": 1
   },
   "finding_counts": {
-    "raw_occurrences": 6,
-    "distinct_occurrences": 6,
-    "unique_findings": 6,
+    "raw_occurrences": 7,
+    "distinct_occurrences": 7,
+    "unique_findings": 7,
     "duplicates_removed": 0,
     "occurrences_grouped": 0,
     "raw_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 2,
+      "medium": 3,
       "low": 1,
       "info": 3
     },
     "unique_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 2,
+      "medium": 3,
       "low": 1,
       "info": 3
     }
@@ -191,18 +188,44 @@
         }
       ],
       "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-fd928b9ac4e2c564a21f",
+      "category": "SECURITY",
+      "severity": "medium",
+      "check_name": "Autonomous Decision Making (EA2)",
+      "message": "Excessive Agency: without asking",
+      "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "metadata": {
+        "skillspector_confidence": 0.75,
+        "artifact_type": "skill",
+        "file_role": "agent_instruction",
+        "applicability": "agent-control-path"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-b64a8f03f7339e926243",
+          "validator": "Security Scan",
+          "file_path": "SKILL.md",
+          "line_number": 331
+        }
+      ],
+      "occurrence_count": 1
     }
   ],
   "message_counts": {
     "informational": 1,
-    "independent_errors": 1,
+    "independent_errors": 0,
     "independent_warnings": 3
   },
   "skills": [
     {
       "name": "dev-documentation",
-      "passed": false,
-      "issue_count": 6
+      "passed": true,
+      "issue_count": 7
     }
   ],
   "contributors": [
@@ -211,17 +234,27 @@
       "items": [
         {
           "name": "dev-documentation",
-          "passed": false,
-          "issue_count": 6
+          "passed": true,
+          "issue_count": 7
         }
       ],
       "total_items": 1,
-      "passed_count": 0,
-      "failed_count": 1,
-      "total_issues": 6
+      "passed_count": 1,
+      "failed_count": 0,
+      "total_issues": 7
     }
   ],
   "top_issues": [
+    {
+      "message": "Excessive Agency",
+      "severity": "medium",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "SECURITY",
+      "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state."
+    },
     {
       "message": "Description contains vague words",
       "severity": "medium",
@@ -454,7 +487,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -550,7 +583,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -562,52 +595,83 @@
     {
       "validator": "Security Scan",
       "description": "Detect security vulnerabilities and PII/secrets",
-      "passed": false,
-      "status": "incomplete",
+      "passed": true,
+      "status": "passed",
       "skipped": false,
       "skip_reason": null,
-      "incomplete_scans": [
-        "skillspector"
-      ],
+      "incomplete_scans": [],
+      "scanners": {
+        "skillspector": "2.13.6"
+      },
       "summary": {
         "files_scanned": 0,
-        "checks_performed": 0,
-        "errors": 1,
-        "warnings": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 2,
         "critical_count": 0,
         "high_count": 0,
-        "medium_count": 0,
+        "medium_count": 1,
         "low_count": 0
       },
       "finding_counts": {
-        "raw_occurrences": 0,
-        "distinct_occurrences": 0,
-        "unique_findings": 0,
+        "raw_occurrences": 1,
+        "distinct_occurrences": 1,
+        "unique_findings": 1,
         "duplicates_removed": 0,
         "occurrences_grouped": 0,
         "raw_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 0,
+          "medium": 1,
           "low": 0,
           "info": 0
         },
         "unique_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 0,
+          "medium": 1,
           "low": 0,
           "info": 0
         }
       },
-      "findings": [],
-      "success_details": [],
+      "findings": [
+        {
+          "finding_id": "SEF-fd928b9ac4e2c564a21f",
+          "occurrence_id": "SEO-b64a8f03f7339e926243",
+          "category": "SECURITY",
+          "severity": "medium",
+          "check_name": "Autonomous Decision Making (EA2)",
+          "message": "Excessive Agency: without asking",
+          "file_path": "SKILL.md",
+          "line_number": 331,
+          "line_content": "\n## Interaction behavior\n\n-   If the repository is accessible, inspect it and produce the documentation without asking the user to manually describe the codebase.\n-   If multiple repositories or folde",
+          "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+          "metadata": {
+            "skillspector_confidence": 0.75,
+            "artifact_type": "skill",
+            "file_role": "agent_instruction",
+            "applicability": "agent-control-path"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "skillspector",
+          "message": "Security scan completed - 1 advisory finding(s) (no critical/high issues)",
+          "metadata": {
+            "issue_count": 1
+          }
+        }
+      ],
       "legacy": {
-        "errors": [
-          "couldn't download SkillSpector 2.13.6 ([ssl: certificate_verify_failed] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)). Install with: uv tool install https://github.com/NVIDIA/SkillSpector/releases/download/v2.13.6/skillspector-2.13.6-py3-none-any.whl"
+        "errors": [],
+        "warnings": [
+          "SkillSpector reported 6 reference(s) to files the skill does not bundle (SKILL.md:25 [reference_resolution; reference_missing]; SKILL.md:62 [reference_resolution; reference_missing]; SKILL.md:63 [reference_resolution; reference_missing]; and 3 more); SkillSpector reported no other gap for them, and those lines name no file left out of the scan, so they do not mark the scan incomplete. Files not in the scan, including any outside the scanned path, were not inspected",
+          "[SECURITY-MEDIUM] Excessive Agency: without asking in SKILL.md:331"
         ],
-        "warnings": [],
-        "messages": []
+        "messages": [
+          "[OK] skillspector: Security scan completed - 1 advisory finding(s) (no critical/high issues)"
+        ]
       },
       "tier1_required_checks": [
         "code-integrity",
@@ -621,6 +685,15 @@
         "version"
       ],
       "tier1_unscanned_paths": [],
+      "skillspector_version": "2.13.6",
+      "skillspector_applicability": {
+        "artifact_type": "skill",
+        "kept_issues": 1,
+        "suppressed_inapplicable_issues": 0,
+        "suppressed_by_file_role": {},
+        "raw_risk_score": 7,
+        "applicable_risk_score": 7
+      },
       "gating": {
         "tier": 1,
         "blocking": true
@@ -640,7 +713,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -744,7 +817,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -843,7 +916,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -943,7 +1016,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -955,18 +1028,19 @@
     {
       "validator": "Secrets Detection",
       "description": "Detect hardcoded secrets, API keys, and credentials using Gitleaks",
-      "passed": false,
-      "status": "incomplete",
+      "passed": true,
+      "status": "passed",
       "skipped": false,
       "skip_reason": null,
-      "incomplete_scans": [
-        "gitleaks"
-      ],
+      "incomplete_scans": [],
+      "scanners": {
+        "gitleaks": "8.30.1"
+      },
       "summary": {
         "files_scanned": 0,
-        "checks_performed": 0,
+        "checks_performed": 1,
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "critical_count": 0,
         "high_count": 0,
         "medium_count": 0,
@@ -994,13 +1068,19 @@
         }
       },
       "findings": [],
-      "success_details": [],
+      "success_details": [
+        {
+          "check": "gitleaks",
+          "message": "No secrets detected by Gitleaks",
+          "metadata": null
+        }
+      ],
       "legacy": {
         "errors": [],
-        "warnings": [
-          "couldn't download Gitleaks 8.30.0 ([ssl: certificate_verify_failed] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)). Install with: brew install gitleaks or go install github.com/zricethezav/gitleaks/v8@latest"
-        ],
-        "messages": []
+        "warnings": [],
+        "messages": [
+          "[OK] gitleaks: No secrets detected by Gitleaks"
+        ]
       },
       "tier1_required_checks": [
         "code-integrity",
@@ -1033,7 +1113,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1165,7 +1245,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1259,7 +1339,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1355,7 +1435,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1550,7 +1630,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1644,7 +1724,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1809,7 +1889,7 @@
         "tier": 1,
         "stages": {
           "validation": {
-            "status": "incomplete"
+            "status": "passed"
           },
           "llm": {
             "status": "skipped",
@@ -1828,7 +1908,8 @@
     "status": "incomplete",
     "eligible": false,
     "reasons": [
-      "One or more validators reported incomplete scanner evidence."
+      "Required recognized built-in Tier 2 evidence is missing.",
+      "Tier 3 lacks publication-complete execution evidence."
     ],
     "tier3": {
       "status": "not_run",
@@ -1940,7 +2021,7 @@
     "tier": 1,
     "stages": {
       "validation": {
-        "status": "incomplete"
+        "status": "passed"
       },
       "llm": {
         "status": "skipped",
@@ -2011,5 +2092,5 @@
       }
     }
   ],
-  "generated_at": "2026-11-28T08:25:38.115862+00:00"
+  "generated_at": "2026-11-28T08:28:58.521239+00:00"
 }
