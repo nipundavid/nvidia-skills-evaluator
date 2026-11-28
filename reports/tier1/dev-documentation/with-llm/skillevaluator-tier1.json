@@ -4,36 +4,36 @@
   "overall_passed": true,
   "overall_status": "passed",
   "incomplete_scans": [],
-  "total_validators": 13,
+  "total_validators": 14,
   "total_skipped": 0,
   "total_advisory_skipped": 0,
   "total_errors": 0,
-  "total_warnings": 11,
+  "total_warnings": 20,
   "severity_counts": {
     "critical": 0,
     "high": 0,
-    "medium": 3,
-    "low": 1
+    "medium": 2,
+    "low": 10
   },
   "finding_counts": {
-    "raw_occurrences": 7,
-    "distinct_occurrences": 7,
-    "unique_findings": 7,
+    "raw_occurrences": 17,
+    "distinct_occurrences": 17,
+    "unique_findings": 17,
     "duplicates_removed": 0,
     "occurrences_grouped": 0,
     "raw_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 3,
-      "low": 1,
-      "info": 3
+      "medium": 2,
+      "low": 10,
+      "info": 5
     },
     "unique_by_severity": {
       "critical": 0,
       "high": 0,
-      "medium": 3,
-      "low": 1,
-      "info": 3
+      "medium": 2,
+      "low": 10,
+      "info": 5
     }
   },
   "finding_groups": [
@@ -64,6 +64,58 @@
       "occurrence_count": 1
     },
     {
+      "finding_id": "SEF-0468ae9f62ebf132521d",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_example_quality",
+      "message": "[7/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+      "suggestion": "Examples cover whole-repo, focused component, and unavailable-repo scenarios. They are useful, though not very varied beyond those core cases.",
+      "metadata": {
+        "score": 7,
+        "pass": true,
+        "judge_pass": true,
+        "id": "example_quality"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-385cb5a2e41ce1da50af",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-1429d9d2b7d49afc43b8",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_professional_tone",
+      "message": "[8/10] Documentation uses professional, consistent tone and formatting",
+      "suggestion": "Tone is professional and consistent, with well-structured headings and checklists. A few repetitive sections slightly reduce polish but not clarity.",
+      "metadata": {
+        "score": 8,
+        "pass": true,
+        "judge_pass": true,
+        "id": "professional_tone"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-d05c612612617ad89bf3",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
       "finding_id": "SEF-3661379ea9e5c1072875",
       "category": "HARNESS",
       "severity": "info",
@@ -83,6 +135,195 @@
         {
           "occurrence_id": "SEO-0dcfa77f2a72b5c5a0b2",
           "validator": "Harness Compatibility",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-37245df3228afc5dde36",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_documentation_completeness",
+      "message": "[10/10] All necessary information is present (purpose, scripts, parameters)",
+      "suggestion": "It includes purpose, triggers, workflow, required output structure, validation, examples, and operational constraints. The guidance is unusually comprehensive.",
+      "metadata": {
+        "score": 10,
+        "pass": true,
+        "judge_pass": true,
+        "id": "documentation_completeness"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-3faf080715c5bae6a2ff",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-43fb4ca6d18cdae202cc",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_description_clarity",
+      "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+      "suggestion": "The purpose and trigger conditions are explicit, including clear do/don't use guidance. It strongly distinguishes developer-doc tasks from general coding help.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "description_clarity"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-6ff9aed38a7341c1039c",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-581ac314dddc696437ee",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_trigger_simulation",
+      "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+      "suggestion": "The trigger language should route documentation requests correctly and avoid general coding requests. It also handles component-scoped and repository-wide requests well.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "trigger_simulation"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-eb8f1d1076827302daf8",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-5865878344f5acce37a5",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_error_handling_quality",
+      "message": "[9/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+      "suggestion": "Troubleshooting and limitations guidance is specific to repository inspection and command derivation problems. The advice is practical rather than generic.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "error_handling_quality"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-93a7c57d5c0861993013",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-5b9f1a521152ba8b64f2",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_instruction_clarity",
+      "message": "[9/10] Instructions are easy to follow with clear action steps",
+      "suggestion": "The workflow is sequenced logically with numbered steps and concrete verification guidance. Requirements and caveats are clearly called out.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "instruction_clarity"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-ed650a4289dfc8c14b90",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-76882e4212c71aa3c265",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "The skill instructs documentation output to be produced in a specific natural language locale, which can override the user's language choice. (SQP-3)",
+      "message": "Output Handling: The skill instructs documentation output to be produced in a specific natural language locale, which can override the user's language choice.",
+      "suggestion": "The required document heading is hard-coded in English: \"# [Project / Component Name] --- Developer Guide\". While this is a documentation template rather than a user-facing conversation policy, it still imposes an English output form instead of allowing the user to choose a locale. This can conflict with the user's preferred language for generated documentation. Make the heading language-neutral or explicitly state that the document may be localized to the user's preferred language when requested. If English is intentionally required, document that as an opt-in or clearly justified repository convention.",
+      "metadata": {
+        "skillspector_confidence": 0.89,
+        "artifact_type": "skill",
+        "file_role": "agent_instruction",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The finding appears to rely on a hard-coded English template, but the provided skill text does not require a specific locale for output. It only gives documentation guidance and no user-facing language restriction or override policy is present in the code shown.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-1a16547f90088932e212",
+          "validator": "Security Scan",
+          "file_path": "SKILL.md",
+          "line_number": 109
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-87f45b0a469a96064929",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_scope_definition",
+      "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+      "suggestion": "The scope is narrow enough to avoid general coding tasks but broad enough to cover developer documentation needs. It also explains how to handle ambiguous scope.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "scope_definition"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-bad08a3cb3f4f51e15a7",
+          "validator": "RUBRIC_EVAL",
           "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
           "line_number": null
         }
@@ -190,9 +431,35 @@
       "occurrence_count": 1
     },
     {
+      "finding_id": "SEF-f64e02a93a11389c19dc",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_workflow_completeness",
+      "message": "[10/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+      "suggestion": "The workflow covers scope, inspection, command derivation, drafting, validation, and final checks. It anticipates missing info and instructs how to handle gaps.",
+      "metadata": {
+        "score": 10,
+        "pass": true,
+        "judge_pass": true,
+        "id": "workflow_completeness"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-d6914cba3e9d5506a27f",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
       "finding_id": "SEF-fd928b9ac4e2c564a21f",
       "category": "SECURITY",
-      "severity": "medium",
+      "severity": "info",
       "check_name": "Autonomous Decision Making (EA2)",
       "message": "Excessive Agency: without asking",
       "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
@@ -200,7 +467,14 @@
         "skillspector_confidence": 0.75,
         "artifact_type": "skill",
         "file_role": "agent_instruction",
-        "applicability": "agent-control-path"
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "This is a documentation skill that explicitly says not to modify application code and to ask for clarification if scope is ambiguous. The cited behavior is about inspecting a repository and drafting docs, not executing destructive or high-impact operations. No real autonomous action or unsafe command execution is present.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
       },
       "validators": [
         "Security Scan"
@@ -217,7 +491,7 @@
     }
   ],
   "message_counts": {
-    "informational": 1,
+    "informational": 2,
     "independent_errors": 0,
     "independent_warnings": 3
   },
@@ -225,7 +499,7 @@
     {
       "name": "dev-documentation",
       "passed": true,
-      "issue_count": 7
+      "issue_count": 17
     }
   ],
   "contributors": [
@@ -235,26 +509,16 @@
         {
           "name": "dev-documentation",
           "passed": true,
-          "issue_count": 7
+          "issue_count": 17
         }
       ],
       "total_items": 1,
       "passed_count": 1,
       "failed_count": 0,
-      "total_issues": 7
+      "total_issues": 17
     }
   ],
   "top_issues": [
-    {
-      "message": "Excessive Agency",
-      "severity": "medium",
-      "total_count": 1,
-      "skills_affected": [
-        "dev-documentation"
-      ],
-      "category": "SECURITY",
-      "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state."
-    },
     {
       "message": "Description contains vague words",
       "severity": "medium",
@@ -286,6 +550,96 @@
       "suggestion": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
     },
     {
+      "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The purpose and trigger conditions are explicit, including clear do/don't use guidance. It strongly distinguishes developer-doc tasks from general coding help."
+    },
+    {
+      "message": "[9/10] Instructions are easy to follow with clear action steps",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The workflow is sequenced logically with numbered steps and concrete verification guidance. Requirements and caveats are clearly called out."
+    },
+    {
+      "message": "[7/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Examples cover whole-repo, focused component, and unavailable-repo scenarios. They are useful, though not very varied beyond those core cases."
+    },
+    {
+      "message": "[10/10] All necessary information is present (purpose, scripts, parameters)",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "It includes purpose, triggers, workflow, required output structure, validation, examples, and operational constraints. The guidance is unusually comprehensive."
+    },
+    {
+      "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The scope is narrow enough to avoid general coding tasks but broad enough to cover developer documentation needs. It also explains how to handle ambiguous scope."
+    },
+    {
+      "message": "[8/10] Documentation uses professional, consistent tone and formatting",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Tone is professional and consistent, with well-structured headings and checklists. A few repetitive sections slightly reduce polish but not clarity."
+    },
+    {
+      "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The trigger language should route documentation requests correctly and avoid general coding requests. It also handles component-scoped and repository-wide requests well."
+    },
+    {
+      "message": "[10/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The workflow covers scope, inspection, command derivation, drafting, validation, and final checks. It anticipates missing info and instructs how to handle gaps."
+    },
+    {
+      "message": "[9/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Troubleshooting and limitations guidance is specific to repository inspection and command derivation problems. The advice is practical rather than generic."
+    },
+    {
       "message": "Author has no email address: Nipun David",
       "severity": "info",
       "total_count": 1,
@@ -294,6 +648,26 @@
       ],
       "category": "SCHEMA",
       "suggestion": "A name is accepted as attribution unless the profile requires a contact address (such as 'registry'); then use 'Name <email@example.com>'"
+    },
+    {
+      "message": "Excessive Agency",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "SECURITY",
+      "suggestion": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation. Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state."
+    },
+    {
+      "message": "Output Handling",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "dev-documentation"
+      ],
+      "category": "SECURITY",
+      "suggestion": "The required document heading is hard-coded in English: \"# [Project / Component Name] --- Developer Guide\". While this is a documentation template rather than a user-facing conversation policy, it still imposes an English output form instead of allowing the user to choose a locale. This can conflict with the user's preferred language for generated documentation. Make the heading language-neutral or explicitly state that the document may be localized to the user's preferred language when requested. If English is intentionally required, document that as an opt-in or clearly justified repository convention."
     },
     {
       "message": "copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once.",
@@ -329,7 +703,7 @@
         "files_scanned": 0,
         "checks_performed": 10,
         "errors": 0,
-        "warnings": 2,
+        "warnings": 1,
         "critical_count": 0,
         "high_count": 0,
         "medium_count": 0,
@@ -440,8 +814,7 @@
       "legacy": {
         "errors": [],
         "warnings": [
-          "[SCHEMA-INFO] Author has no email address: Nipun David in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
-          "Workflow scope: llm skipped. No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+          "[SCHEMA-INFO] Author has no email address: Nipun David in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md"
         ],
         "messages": [
           "[OK] manifest_exists: Found skill manifest: SKILL.md",
@@ -489,9 +862,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -585,9 +960,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -605,33 +982,33 @@
       },
       "summary": {
         "files_scanned": 0,
-        "checks_performed": 1,
+        "checks_performed": 2,
         "errors": 0,
-        "warnings": 2,
+        "warnings": 3,
         "critical_count": 0,
         "high_count": 0,
-        "medium_count": 1,
+        "medium_count": 0,
         "low_count": 0
       },
       "finding_counts": {
-        "raw_occurrences": 1,
-        "distinct_occurrences": 1,
-        "unique_findings": 1,
+        "raw_occurrences": 2,
+        "distinct_occurrences": 2,
+        "unique_findings": 2,
         "duplicates_removed": 0,
         "occurrences_grouped": 0,
         "raw_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 1,
+          "medium": 0,
           "low": 0,
-          "info": 0
+          "info": 2
         },
         "unique_by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 1,
+          "medium": 0,
           "low": 0,
-          "info": 0
+          "info": 2
         }
       },
       "findings": [
@@ -639,7 +1016,7 @@
           "finding_id": "SEF-fd928b9ac4e2c564a21f",
           "occurrence_id": "SEO-b64a8f03f7339e926243",
           "category": "SECURITY",
-          "severity": "medium",
+          "severity": "info",
           "check_name": "Autonomous Decision Making (EA2)",
           "message": "Excessive Agency: without asking",
           "file_path": "SKILL.md",
@@ -650,7 +1027,39 @@
             "skillspector_confidence": 0.75,
             "artifact_type": "skill",
             "file_role": "agent_instruction",
-            "applicability": "agent-control-path"
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "This is a documentation skill that explicitly says not to modify application code and to ask for clarification if scope is ambiguous. The cited behavior is about inspecting a repository and drafting docs, not executing destructive or high-impact operations. No real autonomous action or unsafe command execution is present.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-76882e4212c71aa3c265",
+          "occurrence_id": "SEO-1a16547f90088932e212",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "The skill instructs documentation output to be produced in a specific natural language locale, which can override the user's language choice. (SQP-3)",
+          "message": "Output Handling: The skill instructs documentation output to be produced in a specific natural language locale, which can override the user's language choice.",
+          "file_path": "SKILL.md",
+          "line_number": 109,
+          "line_content": null,
+          "suggestion": "The required document heading is hard-coded in English: \"# [Project / Component Name] --- Developer Guide\". While this is a documentation template rather than a user-facing conversation policy, it still imposes an English output form instead of allowing the user to choose a locale. This can conflict with the user's preferred language for generated documentation. Make the heading language-neutral or explicitly state that the document may be localized to the user's preferred language when requested. If English is intentionally required, document that as an opt-in or clearly justified repository convention.",
+          "metadata": {
+            "skillspector_confidence": 0.89,
+            "artifact_type": "skill",
+            "file_role": "agent_instruction",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The finding appears to rely on a hard-coded English template, but the provided skill text does not require a specific locale for output. It only gives documentation guidance and no user-facing language restriction or override policy is present in the code shown.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
           }
         }
       ],
@@ -661,16 +1070,26 @@
           "metadata": {
             "issue_count": 1
           }
+        },
+        {
+          "check": "skillspector",
+          "message": "Security scan completed - 2 advisory finding(s) (no critical/high issues)",
+          "metadata": {
+            "issue_count": 2
+          }
         }
       ],
       "legacy": {
         "errors": [],
         "warnings": [
-          "SkillSpector reported 6 reference(s) to files the skill does not bundle (SKILL.md:25 [reference_resolution; reference_missing]; SKILL.md:62 [reference_resolution; reference_missing]; SKILL.md:63 [reference_resolution; reference_missing]; and 3 more); SkillSpector reported no other gap for them, and those lines name no file left out of the scan, so they do not mark the scan incomplete. Files not in the scan, including any outside the scanned path, were not inspected",
-          "[SECURITY-MEDIUM] Excessive Agency: without asking in SKILL.md:331"
+          "[SECURITY-INFO] Excessive Agency: without asking in SKILL.md:331",
+          "[SECURITY-INFO] Output Handling: The skill instructs documentation output to be produced in a specific natural language locale, which can override the user's language choice. in SKILL.md:109",
+          "SkillSpector reported 6 reference(s) to files the skill does not bundle (SKILL.md:25 [reference_resolution; reference_missing]; SKILL.md:62 [reference_resolution; reference_missing]; SKILL.md:63 [reference_resolution; reference_missing]; and 3 more); SkillSpector reported no other gap for them, and those lines name no file left out of the scan, so they do not mark the scan incomplete. Files not in the scan, including any outside the scanned path, were not inspected"
         ],
         "messages": [
-          "[OK] skillspector: Security scan completed - 1 advisory finding(s) (no critical/high issues)"
+          "[OK] skillspector: Security scan completed - 1 advisory finding(s) (no critical/high issues)",
+          "[OK] skillspector: Security scan completed - 2 advisory finding(s) (no critical/high issues)",
+          "LLM verification downgraded 2 finding(s) to INFO (false positives)"
         ]
       },
       "tier1_required_checks": [
@@ -686,6 +1105,121 @@
       ],
       "tier1_unscanned_paths": [],
       "skillspector_version": "2.13.6",
+      "skillspector_llm_provenance": {
+        "schema_version": 1,
+        "provider": {
+          "configured_adapter": "openai",
+          "resolved_adapter": "openai",
+          "effective_adapter": "openai",
+          "effective_adapters": [
+            "openai"
+          ],
+          "service": "unknown",
+          "routing": {
+            "deployment_override": null,
+            "deployment_source": "not_applicable",
+            "api_version": null,
+            "api_version_source": "not_applicable"
+          }
+        },
+        "analyzers": [
+          {
+            "analyzer_id": "mcp_tool_poisoning",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_developer_intent",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_quality_policy",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_security_discovery",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "meta_analyzer",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          }
+        ],
+        "sampling": {
+          "temperature": {
+            "requested": null,
+            "source": "provider_default",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          },
+          "seed": {
+            "requested": null,
+            "source": "unset",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          },
+          "reasoning_effort": {
+            "requested": null,
+            "source": "provider_default",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          }
+        },
+        "determinism": {
+          "classification": "nondeterministic",
+          "control_status": "provider_defaults",
+          "provider_guarantee": false,
+          "reason": "Optional controls do not guarantee identical provider output."
+        }
+      },
+      "skillspector_provider_id": "openai",
       "skillspector_applicability": {
         "artifact_type": "skill",
         "kept_issues": 1,
@@ -715,9 +1249,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -819,9 +1355,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -918,9 +1456,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1018,9 +1558,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1115,9 +1657,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1247,9 +1791,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1341,9 +1887,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1437,9 +1985,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1632,9 +2182,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1726,9 +2278,11 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
           }
         }
       }
@@ -1891,9 +2445,392 @@
           "validation": {
             "status": "passed"
           },
+          "rubric": {
+            "status": "passed"
+          },
           "llm": {
-            "status": "skipped",
-            "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "RUBRIC_EVAL",
+      "description": "LLM-as-Judge qualitative evaluation across 9 criteria (description clarity, instruction quality, trigger simulation, etc.)",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 9,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 9
+      },
+      "finding_counts": {
+        "raw_occurrences": 9,
+        "distinct_occurrences": 9,
+        "unique_findings": 9,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 9,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 9,
+          "info": 0
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-43fb4ca6d18cdae202cc",
+          "occurrence_id": "SEO-6ff9aed38a7341c1039c",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_description_clarity",
+          "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The purpose and trigger conditions are explicit, including clear do/don't use guidance. It strongly distinguishes developer-doc tasks from general coding help.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "description_clarity"
+          }
+        },
+        {
+          "finding_id": "SEF-5b9f1a521152ba8b64f2",
+          "occurrence_id": "SEO-ed650a4289dfc8c14b90",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_instruction_clarity",
+          "message": "[9/10] Instructions are easy to follow with clear action steps",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The workflow is sequenced logically with numbered steps and concrete verification guidance. Requirements and caveats are clearly called out.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "instruction_clarity"
+          }
+        },
+        {
+          "finding_id": "SEF-0468ae9f62ebf132521d",
+          "occurrence_id": "SEO-385cb5a2e41ce1da50af",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_example_quality",
+          "message": "[7/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Examples cover whole-repo, focused component, and unavailable-repo scenarios. They are useful, though not very varied beyond those core cases.",
+          "metadata": {
+            "score": 7,
+            "pass": true,
+            "judge_pass": true,
+            "id": "example_quality"
+          }
+        },
+        {
+          "finding_id": "SEF-37245df3228afc5dde36",
+          "occurrence_id": "SEO-3faf080715c5bae6a2ff",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_documentation_completeness",
+          "message": "[10/10] All necessary information is present (purpose, scripts, parameters)",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "It includes purpose, triggers, workflow, required output structure, validation, examples, and operational constraints. The guidance is unusually comprehensive.",
+          "metadata": {
+            "score": 10,
+            "pass": true,
+            "judge_pass": true,
+            "id": "documentation_completeness"
+          }
+        },
+        {
+          "finding_id": "SEF-87f45b0a469a96064929",
+          "occurrence_id": "SEO-bad08a3cb3f4f51e15a7",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_scope_definition",
+          "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The scope is narrow enough to avoid general coding tasks but broad enough to cover developer documentation needs. It also explains how to handle ambiguous scope.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "scope_definition"
+          }
+        },
+        {
+          "finding_id": "SEF-1429d9d2b7d49afc43b8",
+          "occurrence_id": "SEO-d05c612612617ad89bf3",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_professional_tone",
+          "message": "[8/10] Documentation uses professional, consistent tone and formatting",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Tone is professional and consistent, with well-structured headings and checklists. A few repetitive sections slightly reduce polish but not clarity.",
+          "metadata": {
+            "score": 8,
+            "pass": true,
+            "judge_pass": true,
+            "id": "professional_tone"
+          }
+        },
+        {
+          "finding_id": "SEF-581ac314dddc696437ee",
+          "occurrence_id": "SEO-eb8f1d1076827302daf8",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_trigger_simulation",
+          "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The trigger language should route documentation requests correctly and avoid general coding requests. It also handles component-scoped and repository-wide requests well.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "trigger_simulation"
+          }
+        },
+        {
+          "finding_id": "SEF-f64e02a93a11389c19dc",
+          "occurrence_id": "SEO-d6914cba3e9d5506a27f",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_workflow_completeness",
+          "message": "[10/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The workflow covers scope, inspection, command derivation, drafting, validation, and final checks. It anticipates missing info and instructs how to handle gaps.",
+          "metadata": {
+            "score": 10,
+            "pass": true,
+            "judge_pass": true,
+            "id": "workflow_completeness"
+          }
+        },
+        {
+          "finding_id": "SEF-5865878344f5acce37a5",
+          "occurrence_id": "SEO-93a7c57d5c0861993013",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_error_handling_quality",
+          "message": "[9/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Troubleshooting and limitations guidance is specific to repository inspection and command derivation problems. The advice is practical rather than generic.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "error_handling_quality"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "rubric_eval",
+          "message": "LLM Rubric Score: 89.1/100",
+          "metadata": {
+            "overall_score": 89.1,
+            "overall_pass": true,
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "judge_attempts": 1
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[RUBRIC_EVAL-LOW] [9/10] Description is clear, specific, and explains WHEN to use the skill in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Instructions are easy to follow with clear action steps in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [7/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [10/10] All necessary information is present (purpose, scripts, parameters) in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow) in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [8/10] Documentation uses professional, consistent tone and formatting in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives? in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [10/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance. in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate? in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/dev-documentation/SKILL.md"
+        ],
+        "messages": [
+          "[OK] rubric_eval: LLM Rubric Score: 89.1/100"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "rubric_eval": {
+        "execution_status": "succeeded",
+        "overall_score": 89.1,
+        "overall_pass": true,
+        "summary": "The skill is highly detailed, evidence-driven, and provides a strong end-to-end workflow for producing repository-grounded developer documentation. It has excellent scope definition and operational guidance, with only minor room for improvement in examples and concise usability.",
+        "judge_score": 87,
+        "judge_overall_pass": true,
+        "skill_name": "dev-documentation",
+        "checks": [
+          {
+            "id": "description_clarity",
+            "criterion": "Description is clear, specific, and explains WHEN to use the skill",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The purpose and trigger conditions are explicit, including clear do/don't use guidance. It strongly distinguishes developer-doc tasks from general coding help."
+          },
+          {
+            "id": "instruction_clarity",
+            "criterion": "Instructions are easy to follow with clear action steps",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The workflow is sequenced logically with numbered steps and concrete verification guidance. Requirements and caveats are clearly called out."
+          },
+          {
+            "id": "example_quality",
+            "criterion": "Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 7,
+            "notes": "Examples cover whole-repo, focused component, and unavailable-repo scenarios. They are useful, though not very varied beyond those core cases."
+          },
+          {
+            "id": "documentation_completeness",
+            "criterion": "All necessary information is present (purpose, scripts, parameters)",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 10,
+            "notes": "It includes purpose, triggers, workflow, required output structure, validation, examples, and operational constraints. The guidance is unusually comprehensive."
+          },
+          {
+            "id": "scope_definition",
+            "criterion": "Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The scope is narrow enough to avoid general coding tasks but broad enough to cover developer documentation needs. It also explains how to handle ambiguous scope."
+          },
+          {
+            "id": "professional_tone",
+            "criterion": "Documentation uses professional, consistent tone and formatting",
+            "importance": "low",
+            "pass": true,
+            "judge_pass": true,
+            "score": 8,
+            "notes": "Tone is professional and consistent, with well-structured headings and checklists. A few repetitive sections slightly reduce polish but not clarity."
+          },
+          {
+            "id": "trigger_simulation",
+            "criterion": "Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The trigger language should route documentation requests correctly and avoid general coding requests. It also handles component-scoped and repository-wide requests well."
+          },
+          {
+            "id": "workflow_completeness",
+            "criterion": "Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 10,
+            "notes": "The workflow covers scope, inspection, command derivation, drafting, validation, and final checks. It anticipates missing info and instructs how to handle gaps."
+          },
+          {
+            "id": "error_handling_quality",
+            "criterion": "Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "Troubleshooting and limitations guidance is specific to repository inspection and command derivation problems. The advice is practical rather than generic."
+          }
+        ],
+        "aggregation": {
+          "method": "importance_weighted_mean",
+          "importance_weights": {
+            "high": 3,
+            "medium": 2,
+            "low": 1
+          },
+          "min_score": 70,
+          "criterion_pass_score": 7,
+          "requires_all_criteria_pass": true
+        },
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "judge_attempts": 1
+      },
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "dev-documentation",
+        "skill_digest": "sha256:6ee8ebad0bff85953f2a8978a2bbdfc531d0474239ed531777ddd9cebfee3cbc",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "rubric"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
           }
         }
       }
@@ -1958,7 +2895,8 @@
           "Unicode Smuggling Detection",
           "QUALITY",
           "SCRIPT_LINT",
-          "Harness Compatibility"
+          "Harness Compatibility",
+          "RUBRIC_EVAL"
         ],
         "validator_policies": [
           {
@@ -2012,6 +2950,10 @@
           {
             "validator": "Harness Compatibility",
             "blocking": true
+          },
+          {
+            "validator": "RUBRIC_EVAL",
+            "blocking": true
           }
         ]
       }
@@ -2023,9 +2965,11 @@
       "validation": {
         "status": "passed"
       },
+      "rubric": {
+        "status": "passed"
+      },
       "llm": {
-        "status": "skipped",
-        "reason": "No LLM provider configured; set SKILL_EVAL_LLM_PROVIDER and its API key to include LLM checks."
+        "status": "enabled"
       }
     }
   },
@@ -2092,5 +3036,111 @@
       }
     }
   ],
-  "generated_at": "2026-11-28T08:32:46.974722+00:00"
+  "rubric_eval": {
+    "execution_status": "succeeded",
+    "overall_score": 89.1,
+    "overall_pass": true,
+    "summary": "The skill is highly detailed, evidence-driven, and provides a strong end-to-end workflow for producing repository-grounded developer documentation. It has excellent scope definition and operational guidance, with only minor room for improvement in examples and concise usability.",
+    "judge_score": 87,
+    "judge_overall_pass": true,
+    "skill_name": "dev-documentation",
+    "checks": [
+      {
+        "id": "description_clarity",
+        "criterion": "Description is clear, specific, and explains WHEN to use the skill",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The purpose and trigger conditions are explicit, including clear do/don't use guidance. It strongly distinguishes developer-doc tasks from general coding help."
+      },
+      {
+        "id": "instruction_clarity",
+        "criterion": "Instructions are easy to follow with clear action steps",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The workflow is sequenced logically with numbered steps and concrete verification guidance. Requirements and caveats are clearly called out."
+      },
+      {
+        "id": "example_quality",
+        "criterion": "Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 7,
+        "notes": "Examples cover whole-repo, focused component, and unavailable-repo scenarios. They are useful, though not very varied beyond those core cases."
+      },
+      {
+        "id": "documentation_completeness",
+        "criterion": "All necessary information is present (purpose, scripts, parameters)",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 10,
+        "notes": "It includes purpose, triggers, workflow, required output structure, validation, examples, and operational constraints. The guidance is unusually comprehensive."
+      },
+      {
+        "id": "scope_definition",
+        "criterion": "Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The scope is narrow enough to avoid general coding tasks but broad enough to cover developer documentation needs. It also explains how to handle ambiguous scope."
+      },
+      {
+        "id": "professional_tone",
+        "criterion": "Documentation uses professional, consistent tone and formatting",
+        "importance": "low",
+        "pass": true,
+        "judge_pass": true,
+        "score": 8,
+        "notes": "Tone is professional and consistent, with well-structured headings and checklists. A few repetitive sections slightly reduce polish but not clarity."
+      },
+      {
+        "id": "trigger_simulation",
+        "criterion": "Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The trigger language should route documentation requests correctly and avoid general coding requests. It also handles component-scoped and repository-wide requests well."
+      },
+      {
+        "id": "workflow_completeness",
+        "criterion": "Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 10,
+        "notes": "The workflow covers scope, inspection, command derivation, drafting, validation, and final checks. It anticipates missing info and instructs how to handle gaps."
+      },
+      {
+        "id": "error_handling_quality",
+        "criterion": "Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "Troubleshooting and limitations guidance is specific to repository inspection and command derivation problems. The advice is practical rather than generic."
+      }
+    ],
+    "aggregation": {
+      "method": "importance_weighted_mean",
+      "importance_weights": {
+        "high": 3,
+        "medium": 2,
+        "low": 1
+      },
+      "min_score": 70,
+      "criterion_pass_score": 7,
+      "requires_all_criteria_pass": true
+    },
+    "llm_provider": "openai",
+    "llm_model_used": "gpt-5.4-mini",
+    "judge_attempts": 1
+  },
+  "generated_at": "2026-11-28T09:01:22.780905+00:00"
 }

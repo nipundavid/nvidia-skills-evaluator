@@ -1,0 +1,3517 @@
+{
+  "version": "1.2.1",
+  "target_path": "skills/github-repository-investigator",
+  "overall_passed": true,
+  "overall_status": "passed",
+  "incomplete_scans": [],
+  "total_validators": 14,
+  "total_skipped": 0,
+  "total_advisory_skipped": 0,
+  "total_errors": 0,
+  "total_warnings": 25,
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 11
+  },
+  "finding_counts": {
+    "raw_occurrences": 23,
+    "distinct_occurrences": 23,
+    "unique_findings": 23,
+    "duplicates_removed": 0,
+    "occurrences_grouped": 0,
+    "raw_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 11,
+      "info": 11
+    },
+    "unique_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 11,
+      "info": 11
+    }
+  },
+  "finding_groups": [
+    {
+      "finding_id": "SEF-0155e6f6ff9804e326cc",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_documentation_completeness",
+      "message": "[7/10] All necessary information is present (purpose, scripts, parameters)",
+      "suggestion": "Purpose, boundaries, prerequisites, limitations, and supporting templates are included. The truncated playbook means some report/template specifics may be incomplete here, but enough is present to use the skill.",
+      "metadata": {
+        "score": 7,
+        "pass": true,
+        "judge_pass": true,
+        "id": "documentation_completeness"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-c50e1b39bf3db93f06fd",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-03e029934351881ba688",
+      "category": "HARNESS",
+      "severity": "info",
+      "check_name": "OC-RELOAD",
+      "message": "opencode: Skill list and text are cached at startup; edits need a restart.",
+      "suggestion": null,
+      "metadata": {
+        "harness": "opencode",
+        "effect": "advisory",
+        "verified_version": "1.19.5",
+        "verified_date": "2026-11-01"
+      },
+      "validators": [
+        "Harness Compatibility"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-2f69356fdcb494bea06d",
+          "validator": "Harness Compatibility",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-06d558dd0737f2c484e7",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "Manifest says the skill is read-only, but the README explicitly says it can inspect repository assets and tell users how to run scripts. (SDI-1)",
+      "message": "Excessive Agency: Manifest says the skill is read-only, but the README explicitly says it can inspect repository assets and tell users how to run scripts.",
+      "suggestion": "The README claims the skill is read-only, but it also advertises that it can inspect repository assets and tell users how to run scripts. In an agentic context, providing execution guidance can blur the line between passive analysis and actionable operational instructions, which may be misused to facilitate unsafe script execution or operational abuse. Tighten the README to clearly state that the skill only reports metadata and static observations, and must not provide instructions for executing repository scripts unless explicitly requested and safety-reviewed. Add a clear boundary for what \"inspect assets\" means, include negative examples, and remove or qualify any phrasing that implies run instructions are provided.",
+      "metadata": {
+        "skillspector_confidence": 0.86,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "This is a read-only repository investigation skill. Saying it can inspect assets and tell users how to run scripts is explanatory metadata, not an instruction to execute anything; the file also explicitly says it does not run scripts or perform write actions.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-09dbcfb71f6fc167dbe4",
+          "validator": "Security Scan",
+          "file_path": "assets/README.md",
+          "line_number": 3
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-0a2cf18d1dd5f0b5d3e5",
+      "category": "HARNESS",
+      "severity": "info",
+      "check_name": "HM-LINKED-LAYOUT",
+      "message": "hermes: 1 files outside references/, templates/, assets/ and scripts/ (README.md) are left out of the skill's file list; the model finds them only if SKILL.md names their paths.",
+      "suggestion": "Move supporting files under references/, templates/, assets/ or scripts/.",
+      "metadata": {
+        "harness": "hermes",
+        "effect": "advisory",
+        "verified_version": "main @ c419cf7c864a (binary reports 2026.9.24)",
+        "verified_date": "2026-11-01"
+      },
+      "validators": [
+        "Harness Compatibility"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-3c09355572e11542c0fa",
+          "validator": "Harness Compatibility",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-1dc3db50dde784fdf18e",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_description_clarity",
+      "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+      "suggestion": "The frontmatter and opening sections clearly state repository investigation use cases and explicitly exclude general coding and write actions. Trigger boundaries are specific and easy to route.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "description_clarity"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-17fa80f5fb3626e8b21b",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-3661379ea9e5c1072875",
+      "category": "HARNESS",
+      "severity": "info",
+      "check_name": "CP-RELOAD",
+      "message": "copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once.",
+      "suggestion": null,
+      "metadata": {
+        "harness": "copilot-cli",
+        "effect": "advisory",
+        "verified_version": "1.0.105",
+        "verified_date": "2026-11-01"
+      },
+      "validators": [
+        "Harness Compatibility"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-6ae49946bbc0ef745991",
+          "validator": "Harness Compatibility",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-38de4641b54ed3c8b19b",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_example_quality",
+      "message": "[8/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+      "suggestion": "Examples cover recent changes, single commit explanation, and dependency audit, which are the core intents. More variation around PR/CI/status and file-history questions would improve coverage.",
+      "metadata": {
+        "score": 8,
+        "pass": true,
+        "judge_pass": true,
+        "id": "example_quality"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-637578ef6e5853382d07",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-39e04fcc79b43e249846",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "The report template does not specify any concrete trigger or scope for when this dependency-report skill should be used, making activation ambiguous. (SQP-1)",
+      "message": "Trigger Abuse: The report template does not specify any concrete trigger or scope for when this dependency-report skill should be used, making activation ambiguous.",
+      "suggestion": "The file is a markdown template, so SQP-1 applies. It contains sections for reporting dependency changes but no explicit invocation criteria, trigger phrases, or boundaries describing when the skill should activate versus not activate. That makes the intended usage too open-ended for a routing or activation rule. Add a short 'When to use this template' section that names specific events or requests that should trigger the skill, and include at least one negative example or exclusion to clarify scope.",
+      "metadata": {
+        "skillspector_confidence": 0.86,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "This dependency-report file is a template, not a routing policy. Requiring explicit trigger phrases inside every template is not necessary because the actual skill files define scope and usage elsewhere.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-2dbe4cc4be3f3e14bd5f",
+          "validator": "Security Scan",
+          "file_path": "assets/dependency-report-template.md",
+          "line_number": 1
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-46d72614cccfdfbdf1fe",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_professional_tone",
+      "message": "[9/10] Documentation uses professional, consistent tone and formatting",
+      "suggestion": "Tone is consistent, professional, and operational throughout. Formatting with headings, bullets, and a troubleshooting table is clear and polished.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "professional_tone"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-83b2785863bbca708f94",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-55f76fa5ecdce1a99d0c",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_trigger_simulation",
+      "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+      "suggestion": "It should correctly trigger on commit summaries, file diffs, dependency audits, branch/PR/CI questions, and repository history analysis. It appropriately excludes general coding help, local git operations, and write actions, minimizing routing errors.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "trigger_simulation"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-0a4b4d53645de0c1156f",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-5e31b0ea302f1892e0e3",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_workflow_completeness",
+      "message": "[8/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+      "suggestion": "The workflow covers repo resolution, evidence gathering, diff inspection, attribution, and final cross-checks. Some details depend on the supporting playbook/templates, but the main end-to-end path is well covered.",
+      "metadata": {
+        "score": 8,
+        "pass": true,
+        "judge_pass": true,
+        "id": "workflow_completeness"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-c1351d057ea0f93f4703",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-637b587f8636caf71e9e",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_instruction_clarity",
+      "message": "[9/10] Instructions are easy to follow with clear action steps",
+      "suggestion": "The required investigation behavior is numbered and operationalized, with explicit sequencing from repository resolution through cross-checking. The steps are concrete and avoid ambiguity.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "instruction_clarity"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-5cb052ac03c7f18fd21d",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-67efa6e2d7313ae7fc3d",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_error_handling_quality",
+      "message": "[8/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+      "suggestion": "The troubleshooting table is practical and tied to common GitHub MCP failures like ambiguous repos, missing diffs, and absent CI status. Responses are actionable and aligned with the read-only evidence-first approach.",
+      "metadata": {
+        "score": 8,
+        "pass": true,
+        "judge_pass": true,
+        "id": "error_handling_quality"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-7eeb2943e8aca58e57cc",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-85281d40091a846aef0b",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "The playbook instructs the agent to inspect and disclose potentially sensitive repository data, including author identity, exact timestamps, canonical URLs, commit SHAs, and file history, but it does not include a corresponding user-facing warning about privacy or data exposure risks when handling these details. (SQP-2)",
+      "message": "Output Handling: The playbook instructs the agent to inspect and disclose potentially sensitive repository data, including author identity, exact timestamps, canonical URLs, commit SHAs, and file history, but it does not include a corresponding user-facing warning about privacy or data exposure risks when handling these details.",
+      "suggestion": "This markdown file directs the agent to collect and report detailed repository metadata that can reveal user, contributor, and project activity patterns. Under the markdown-specific warning rule, instructions that may affect privacy or data exposure should be accompanied by an explicit warning to the user. Add a brief safety note explaining that the investigation may surface sensitive repository metadata and that the user should avoid requesting private or personally identifying details unless they are authorized to disclose them.",
+      "metadata": {
+        "skillspector_confidence": 0.84,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The playbook discusses reporting repository metadata such as authors, timestamps, SHAs, and links, but that is expected for commit investigation and is bounded by read-only analysis. The finding is about general privacy cautioning, not a concrete leakage issue.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-5d1ae5c0910b92b3b4bd",
+          "validator": "Security Scan",
+          "file_path": "references/investigation-playbook.md",
+          "line_number": 7
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-8d14c4bbe696597fd9c7",
+      "category": "SCHEMA",
+      "severity": "info",
+      "check_name": "author_without_email",
+      "message": "Author has no email address: Nipun David",
+      "suggestion": "A name is accepted as attribution unless the profile requires a contact address (such as 'registry'); then use 'Name <email@example.com>'",
+      "metadata": {
+        "current_author": "Nipun David",
+        "profile": "default",
+        "shape_ok": false,
+        "domain_ok": false
+      },
+      "validators": [
+        "Schema & Repository Governance"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-8a61bacee7d74301ecb7",
+          "validator": "Schema & Repository Governance",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-91fb04379c245ac2776b",
+      "category": "RUBRIC_EVAL",
+      "severity": "low",
+      "check_name": "rubric_scope_definition",
+      "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+      "suggestion": "Scope is tightly centered on read-only GitHub repository investigation and clearly excludes execution and write operations. It also distinguishes allowed subcases like commits, diffs, dependency changes, and CI references.",
+      "metadata": {
+        "score": 9,
+        "pass": true,
+        "judge_pass": true,
+        "id": "scope_definition"
+      },
+      "validators": [
+        "RUBRIC_EVAL"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-e07f9a8f60b842046449",
+          "validator": "RUBRIC_EVAL",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-9612bbfb3f32d491ac5d",
+      "category": "QUALITY",
+      "severity": "low",
+      "check_name": "quality_reliability",
+      "message": "No mention of error handling or validation",
+      "suggestion": "Document expected errors and how to handle them",
+      "metadata": {
+        "dimension": "reliability",
+        "deduction": 10
+      },
+      "validators": [
+        "QUALITY"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-201ee9c4016ceb4a663f",
+          "validator": "QUALITY",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-b6533ad44b39dbc6d0d2",
+      "category": "QUALITY",
+      "severity": "low",
+      "check_name": "quality_discoverability",
+      "message": "No '## Purpose' section",
+      "suggestion": "Add purpose section to clarify use cases",
+      "metadata": {
+        "dimension": "discoverability",
+        "deduction": 5
+      },
+      "validators": [
+        "QUALITY"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-067c3a89990e645b9d57",
+          "validator": "QUALITY",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-b6d3758b75caad6e59ab",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "Trigger examples are broad enough to overlap with common repository-inspection requests, but the file does not clearly define activation scope or negative examples beyond the examples themselves. (SQP-1)",
+      "message": "Trigger Abuse: Trigger examples are broad enough to overlap with common repository-inspection requests, but the file does not clearly define activation scope or negative examples beyond the examples themselves.",
+      "suggestion": "The trigger examples include generic investigation requests like asking what changed in files or to explain a repository, which could overlap with many general-purpose repo analysis tasks. The README does not provide explicit non-trigger boundaries or a narrow activation context beyond being a GitHub repository investigator. Clarify the exact contexts in which the skill should activate and add negative examples or constraints that distinguish it from general repository browsing or code review requests.",
+      "metadata": {
+        "skillspector_confidence": 0.72,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The trigger examples are normal repository-investigation examples and the skill file already provides clear trigger/boundary language in the instructions and examples. This is not an unsafe ambiguity finding.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-c61038591f6fed0048ed",
+          "validator": "Security Scan",
+          "file_path": "assets/README.md",
+          "line_number": 17
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-b8a17f9b31d4c8e60c1b",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "For example workflows, the skill instructs the agent to interpret \u201clast week\u201d as the previous calendar week unless context indicates otherwise, which imposes a specific locale/time-convention behavior rather than letting the user choose. (SQP-3)",
+      "message": "Output Handling: For example workflows, the skill instructs the agent to interpret \u201clast week\u201d as the previous calendar week unless context indicates otherwise, which imposes a specific locale/time-convention behavior rather than letting the user choose.",
+      "suggestion": "This is a natural-language policy concern because it hard-codes a date-interpretation convention that may not match the user's intended locale or time framing. Although it is not a language requirement, it is still a prescribed natural-language convention that overrides user ambiguity handling. Allow the user to specify the desired date interpretation or explicitly state that the convention is only a default suggestion, not a mandatory rule.",
+      "metadata": {
+        "skillspector_confidence": 0.85,
+        "artifact_type": "skill",
+        "file_role": "agent_instruction",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The date-handling rule is an explicit default for interpreting ambiguous phrases like 'last week' and the playbook says to state the exact dates/timezone and adjust when context indicates otherwise. This is a normal investigation convention, not a security issue.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-8f110a4d559b8adcd57c",
+          "validator": "Security Scan",
+          "file_path": "SKILL.md",
+          "line_number": 55
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-e6bee2b3f281ff07e52f",
+      "category": "QUALITY",
+      "severity": "medium",
+      "check_name": "quality_discoverability",
+      "message": "Description contains vague words",
+      "suggestion": "Be specific about what this skill does",
+      "metadata": {
+        "dimension": "discoverability",
+        "deduction": 15
+      },
+      "validators": [
+        "QUALITY"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-ebc5e72b754d0a77fd03",
+          "validator": "QUALITY",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-e81a66597f85413c4903",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "The template gives an open-ended instruction to identify assets and label them as 'potentially unreferenced' after checking references, but it does not define a clear trigger scope or concrete criteria for when this asset-inventory skill should be used versus ordinary repository review. (SQP-1)",
+      "message": "Trigger Abuse: The template gives an open-ended instruction to identify assets and label them as 'potentially unreferenced' after checking references, but it does not define a clear trigger scope or concrete criteria for when this asset-inventory skill should be used versus ordinary repository review.",
+      "suggestion": "The wording is broad and could apply to many general repository inspection tasks, which makes the activation boundary somewhat ambiguous. Because this is a markdown template with no explicit negative examples or narrow invocation context, it risks unintended use in situations beyond the intended inventory workflow. Add explicit activation guidance that narrows when the template should be used, such as the exact user requests or repository-review scenarios it applies to, and include at least one negative example showing when it should not be used.",
+      "metadata": {
+        "skillspector_confidence": 0.77,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The asset inventory template is a generic reporting template; lacking activation scope text in a template is not a security finding. The surrounding repository has separate skill instructions that define when the workflow is used.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-82f770bd8970b97dbd73",
+          "validator": "Security Scan",
+          "file_path": "assets/asset-inventory-template.md",
+          "line_number": 15
+        }
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "finding_id": "SEF-fcd8545024a872fe6362",
+      "category": "SECURITY",
+      "severity": "info",
+      "check_name": "The template asks for a 'Detailed implementation walkthrough' and 'Behavioral impact' but does not warn that the analysis may surface sensitive code, credentials, or other private repository contents. If this template is used to generate user-facing investigations, it should caution that sharing the resulting report can expose sensitive information. (SQP-2)",
+      "message": "Output Handling: The template asks for a 'Detailed implementation walkthrough' and 'Behavioral impact' but does not warn that the analysis may surface sensitive code, credentials, or other private repository contents. If this template is used to generate user-facing investigations, it should caution that sharing the resulting report can expose sensitive information.",
+      "suggestion": "The template is intended for user-facing commit investigations, and the analysis output may include sensitive repository details such as code snippets, secrets, paths, or security-relevant metadata. Without an explicit caution, users may unknowingly share the generated report more broadly than intended, increasing the chance of leaking private information. The issue is not direct code execution or data exfiltration, but it creates a realistic disclosure risk in a repo-analysis workflow. Add a prominent warning near the report sections that the investigation may surface sensitive code, credentials, internal architecture, or other private repository contents. Recommend redacting secrets and limiting distribution of generated reports, and optionally add guidance to omit or mask highly sensitive details by default.",
+      "metadata": {
+        "skillspector_confidence": 0.89,
+        "artifact_type": "skill",
+        "file_role": "agent_reference",
+        "applicability": "agent-control-path",
+        "llm_verdict": "false_positive",
+        "llm_confidence": "high",
+        "llm_reasoning": "The commit investigation template is a reporting scaffold, and omitting a warning about sensitive details does not itself create a security flaw. The main skill instructions already warn against exposing secrets and private-key contents.",
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "downgraded": true,
+        "confidence": "low"
+      },
+      "validators": [
+        "Security Scan"
+      ],
+      "occurrences": [
+        {
+          "occurrence_id": "SEO-96be1bbf54570bc5a6f1",
+          "validator": "Security Scan",
+          "file_path": "assets/commit-investigation-template.md",
+          "line_number": 19
+        }
+      ],
+      "occurrence_count": 1
+    }
+  ],
+  "message_counts": {
+    "informational": 2,
+    "independent_errors": 0,
+    "independent_warnings": 2
+  },
+  "skills": [
+    {
+      "name": "github-repository-investigator",
+      "passed": true,
+      "issue_count": 23
+    }
+  ],
+  "contributors": [
+    {
+      "author": "Unknown",
+      "items": [
+        {
+          "name": "github-repository-investigator",
+          "passed": true,
+          "issue_count": 23
+        }
+      ],
+      "total_items": 1,
+      "passed_count": 1,
+      "failed_count": 0,
+      "total_issues": 23
+    }
+  ],
+  "top_issues": [
+    {
+      "message": "Description contains vague words",
+      "severity": "medium",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "QUALITY",
+      "suggestion": "Be specific about what this skill does"
+    },
+    {
+      "message": "No '## Purpose' section",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "QUALITY",
+      "suggestion": "Add purpose section to clarify use cases"
+    },
+    {
+      "message": "No mention of error handling or validation",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "QUALITY",
+      "suggestion": "Document expected errors and how to handle them"
+    },
+    {
+      "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The frontmatter and opening sections clearly state repository investigation use cases and explicitly exclude general coding and write actions. Trigger boundaries are specific and easy to route."
+    },
+    {
+      "message": "[9/10] Instructions are easy to follow with clear action steps",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The required investigation behavior is numbered and operationalized, with explicit sequencing from repository resolution through cross-checking. The steps are concrete and avoid ambiguity."
+    },
+    {
+      "message": "[8/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Examples cover recent changes, single commit explanation, and dependency audit, which are the core intents. More variation around PR/CI/status and file-history questions would improve coverage."
+    },
+    {
+      "message": "[7/10] All necessary information is present (purpose, scripts, parameters)",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Purpose, boundaries, prerequisites, limitations, and supporting templates are included. The truncated playbook means some report/template specifics may be incomplete here, but enough is present to use the skill."
+    },
+    {
+      "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Scope is tightly centered on read-only GitHub repository investigation and clearly excludes execution and write operations. It also distinguishes allowed subcases like commits, diffs, dependency changes, and CI references."
+    },
+    {
+      "message": "[9/10] Documentation uses professional, consistent tone and formatting",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "Tone is consistent, professional, and operational throughout. Formatting with headings, bullets, and a troubleshooting table is clear and polished."
+    },
+    {
+      "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "It should correctly trigger on commit summaries, file diffs, dependency audits, branch/PR/CI questions, and repository history analysis. It appropriately excludes general coding help, local git operations, and write actions, minimizing routing errors."
+    },
+    {
+      "message": "[8/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The workflow covers repo resolution, evidence gathering, diff inspection, attribution, and final cross-checks. Some details depend on the supporting playbook/templates, but the main end-to-end path is well covered."
+    },
+    {
+      "message": "[8/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+      "severity": "low",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "RUBRIC_EVAL",
+      "suggestion": "The troubleshooting table is practical and tied to common GitHub MCP failures like ambiguous repos, missing diffs, and absent CI status. Responses are actionable and aligned with the read-only evidence-first approach."
+    },
+    {
+      "message": "Output Handling",
+      "severity": "info",
+      "total_count": 3,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "SECURITY",
+      "suggestion": "This markdown file directs the agent to collect and report detailed repository metadata that can reveal user, contributor, and project activity patterns. Under the markdown-specific warning rule, instructions that may affect privacy or data exposure should be accompanied by an explicit warning to the user. Add a brief safety note explaining that the investigation may surface sensitive repository metadata and that the user should avoid requesting private or personally identifying details unless they are authorized to disclose them."
+    },
+    {
+      "message": "Trigger Abuse",
+      "severity": "info",
+      "total_count": 3,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "SECURITY",
+      "suggestion": "The trigger examples include generic investigation requests like asking what changed in files or to explain a repository, which could overlap with many general-purpose repo analysis tasks. The README does not provide explicit non-trigger boundaries or a narrow activation context beyond being a GitHub repository investigator. Clarify the exact contexts in which the skill should activate and add negative examples or constraints that distinguish it from general repository browsing or code review requests."
+    },
+    {
+      "message": "Author has no email address: Nipun David",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "SCHEMA",
+      "suggestion": "A name is accepted as attribution unless the profile requires a contact address (such as 'registry'); then use 'Name <email@example.com>'"
+    },
+    {
+      "message": "Excessive Agency",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "SECURITY",
+      "suggestion": "The README claims the skill is read-only, but it also advertises that it can inspect repository assets and tell users how to run scripts. In an agentic context, providing execution guidance can blur the line between passive analysis and actionable operational instructions, which may be misused to facilitate unsafe script execution or operational abuse. Tighten the README to clearly state that the skill only reports metadata and static observations, and must not provide instructions for executing repository scripts unless explicitly requested and safety-reviewed. Add a clear boundary for what \"inspect assets\" means, include negative examples, and remove or qualify any phrasing that implies run instructions are provided."
+    },
+    {
+      "message": "copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once.",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "HARNESS",
+      "suggestion": null
+    },
+    {
+      "message": "hermes: 1 files outside references/, templates/, assets/ and scripts/ (README.md) are left out of the skill's file list; the model finds them only if SKILL.md names their paths.",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "HARNESS",
+      "suggestion": "Move supporting files under references/, templates/, assets/ or scripts/."
+    },
+    {
+      "message": "opencode: Skill list and text are cached at startup; edits need a restart.",
+      "severity": "info",
+      "total_count": 1,
+      "skills_affected": [
+        "github-repository-investigator"
+      ],
+      "category": "HARNESS",
+      "suggestion": null
+    }
+  ],
+  "results": [
+    {
+      "validator": "Schema & Repository Governance",
+      "description": "Validate SKILL.md frontmatter and repository structure",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 10,
+        "errors": 0,
+        "warnings": 1,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 1,
+        "distinct_occurrences": 1,
+        "unique_findings": 1,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 1
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 1
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-8d14c4bbe696597fd9c7",
+          "occurrence_id": "SEO-8a61bacee7d74301ecb7",
+          "category": "SCHEMA",
+          "severity": "info",
+          "check_name": "author_without_email",
+          "message": "Author has no email address: Nipun David",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": "author: Nipun David",
+          "suggestion": "A name is accepted as attribution unless the profile requires a contact address (such as 'registry'); then use 'Name <email@example.com>'",
+          "metadata": {
+            "current_author": "Nipun David",
+            "profile": "default",
+            "shape_ok": false,
+            "domain_ok": false
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "manifest_exists",
+          "message": "Found skill manifest: SKILL.md",
+          "metadata": {
+            "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md"
+          }
+        },
+        {
+          "check": "frontmatter_valid",
+          "message": "Valid frontmatter for skill 'github-repository-investigator'",
+          "metadata": {
+            "description_length": 149
+          }
+        },
+        {
+          "check": "folder_hierarchy",
+          "message": "Valid general skill structure: skills/github-repository-investigator/",
+          "metadata": null
+        },
+        {
+          "check": "naming_convention",
+          "message": "Folder name 'github-repository-investigator' follows kebab-case convention",
+          "metadata": {
+            "name_length": 30
+          }
+        },
+        {
+          "check": "line_count",
+          "message": "SKILL.md within line limit (104/500)",
+          "metadata": {
+            "line_count": 104,
+            "limit": 500
+          }
+        },
+        {
+          "check": "body_heading",
+          "message": "Body contains a top-level heading",
+          "metadata": null
+        },
+        {
+          "check": "body_recommended_section",
+          "message": "Found recommended section: '## Instructions' (or '## Usage')",
+          "metadata": null
+        },
+        {
+          "check": "body_recommended_section",
+          "message": "Found recommended section: '## Examples'",
+          "metadata": null
+        },
+        {
+          "check": "optional_files",
+          "message": "Found optional supporting files: README.md, assets, references",
+          "metadata": {
+            "files_found": [
+              "README.md",
+              "assets",
+              "references"
+            ]
+          }
+        },
+        {
+          "check": "name_consistency",
+          "message": "Directory name matches frontmatter: 'github-repository-investigator'",
+          "metadata": null
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[SCHEMA-INFO] Author has no email address: Nipun David in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md"
+        ],
+        "messages": [
+          "[OK] manifest_exists: Found skill manifest: SKILL.md",
+          "[OK] frontmatter_valid: Valid frontmatter for skill 'github-repository-investigator'",
+          "[OK] folder_hierarchy: Valid general skill structure: skills/github-repository-investigator/",
+          "[OK] naming_convention: Folder name 'github-repository-investigator' follows kebab-case convention",
+          "[OK] line_count: SKILL.md within line limit (104/500)",
+          "[OK] body_heading: Body contains a top-level heading",
+          "[OK] body_recommended_section: Found recommended section: '## Instructions' (or '## Usage')",
+          "[OK] body_recommended_section: Found recommended section: '## Examples'",
+          "[OK] optional_files: Found optional supporting files: README.md, assets, references",
+          "[OK] name_consistency: Directory name matches frontmatter: 'github-repository-investigator'"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "schema"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Semantic Version Validation",
+      "description": "Validate optional metadata.version labels and require strict bumps",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "version_optional",
+          "message": "No semantic version label present; resource will use commit-hash history",
+          "metadata": {
+            "previous_version": null
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] version_optional: No semantic version label present; resource will use commit-hash history"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "version"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Security Scan",
+      "description": "Detect security vulnerabilities and PII/secrets",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "scanners": {
+        "skillspector": "2.13.6"
+      },
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 2,
+        "errors": 0,
+        "warnings": 7,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 7,
+        "distinct_occurrences": 7,
+        "unique_findings": 7,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 7
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 7
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-06d558dd0737f2c484e7",
+          "occurrence_id": "SEO-09dbcfb71f6fc167dbe4",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "Manifest says the skill is read-only, but the README explicitly says it can inspect repository assets and tell users how to run scripts. (SDI-1)",
+          "message": "Excessive Agency: Manifest says the skill is read-only, but the README explicitly says it can inspect repository assets and tell users how to run scripts.",
+          "file_path": "assets/README.md",
+          "line_number": 3,
+          "line_content": null,
+          "suggestion": "The README claims the skill is read-only, but it also advertises that it can inspect repository assets and tell users how to run scripts. In an agentic context, providing execution guidance can blur the line between passive analysis and actionable operational instructions, which may be misused to facilitate unsafe script execution or operational abuse. Tighten the README to clearly state that the skill only reports metadata and static observations, and must not provide instructions for executing repository scripts unless explicitly requested and safety-reviewed. Add a clear boundary for what \"inspect assets\" means, include negative examples, and remove or qualify any phrasing that implies run instructions are provided.",
+          "metadata": {
+            "skillspector_confidence": 0.86,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "This is a read-only repository investigation skill. Saying it can inspect assets and tell users how to run scripts is explanatory metadata, not an instruction to execute anything; the file also explicitly says it does not run scripts or perform write actions.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-85281d40091a846aef0b",
+          "occurrence_id": "SEO-5d1ae5c0910b92b3b4bd",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "The playbook instructs the agent to inspect and disclose potentially sensitive repository data, including author identity, exact timestamps, canonical URLs, commit SHAs, and file history, but it does not include a corresponding user-facing warning about privacy or data exposure risks when handling these details. (SQP-2)",
+          "message": "Output Handling: The playbook instructs the agent to inspect and disclose potentially sensitive repository data, including author identity, exact timestamps, canonical URLs, commit SHAs, and file history, but it does not include a corresponding user-facing warning about privacy or data exposure risks when handling these details.",
+          "file_path": "references/investigation-playbook.md",
+          "line_number": 7,
+          "line_content": null,
+          "suggestion": "This markdown file directs the agent to collect and report detailed repository metadata that can reveal user, contributor, and project activity patterns. Under the markdown-specific warning rule, instructions that may affect privacy or data exposure should be accompanied by an explicit warning to the user. Add a brief safety note explaining that the investigation may surface sensitive repository metadata and that the user should avoid requesting private or personally identifying details unless they are authorized to disclose them.",
+          "metadata": {
+            "skillspector_confidence": 0.84,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The playbook discusses reporting repository metadata such as authors, timestamps, SHAs, and links, but that is expected for commit investigation and is bounded by read-only analysis. The finding is about general privacy cautioning, not a concrete leakage issue.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-b8a17f9b31d4c8e60c1b",
+          "occurrence_id": "SEO-8f110a4d559b8adcd57c",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "For example workflows, the skill instructs the agent to interpret \u201clast week\u201d as the previous calendar week unless context indicates otherwise, which imposes a specific locale/time-convention behavior rather than letting the user choose. (SQP-3)",
+          "message": "Output Handling: For example workflows, the skill instructs the agent to interpret \u201clast week\u201d as the previous calendar week unless context indicates otherwise, which imposes a specific locale/time-convention behavior rather than letting the user choose.",
+          "file_path": "SKILL.md",
+          "line_number": 55,
+          "line_content": null,
+          "suggestion": "This is a natural-language policy concern because it hard-codes a date-interpretation convention that may not match the user's intended locale or time framing. Although it is not a language requirement, it is still a prescribed natural-language convention that overrides user ambiguity handling. Allow the user to specify the desired date interpretation or explicitly state that the convention is only a default suggestion, not a mandatory rule.",
+          "metadata": {
+            "skillspector_confidence": 0.85,
+            "artifact_type": "skill",
+            "file_role": "agent_instruction",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The date-handling rule is an explicit default for interpreting ambiguous phrases like 'last week' and the playbook says to state the exact dates/timezone and adjust when context indicates otherwise. This is a normal investigation convention, not a security issue.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-b6d3758b75caad6e59ab",
+          "occurrence_id": "SEO-c61038591f6fed0048ed",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "Trigger examples are broad enough to overlap with common repository-inspection requests, but the file does not clearly define activation scope or negative examples beyond the examples themselves. (SQP-1)",
+          "message": "Trigger Abuse: Trigger examples are broad enough to overlap with common repository-inspection requests, but the file does not clearly define activation scope or negative examples beyond the examples themselves.",
+          "file_path": "assets/README.md",
+          "line_number": 17,
+          "line_content": null,
+          "suggestion": "The trigger examples include generic investigation requests like asking what changed in files or to explain a repository, which could overlap with many general-purpose repo analysis tasks. The README does not provide explicit non-trigger boundaries or a narrow activation context beyond being a GitHub repository investigator. Clarify the exact contexts in which the skill should activate and add negative examples or constraints that distinguish it from general repository browsing or code review requests.",
+          "metadata": {
+            "skillspector_confidence": 0.72,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The trigger examples are normal repository-investigation examples and the skill file already provides clear trigger/boundary language in the instructions and examples. This is not an unsafe ambiguity finding.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-e81a66597f85413c4903",
+          "occurrence_id": "SEO-82f770bd8970b97dbd73",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "The template gives an open-ended instruction to identify assets and label them as 'potentially unreferenced' after checking references, but it does not define a clear trigger scope or concrete criteria for when this asset-inventory skill should be used versus ordinary repository review. (SQP-1)",
+          "message": "Trigger Abuse: The template gives an open-ended instruction to identify assets and label them as 'potentially unreferenced' after checking references, but it does not define a clear trigger scope or concrete criteria for when this asset-inventory skill should be used versus ordinary repository review.",
+          "file_path": "assets/asset-inventory-template.md",
+          "line_number": 15,
+          "line_content": null,
+          "suggestion": "The wording is broad and could apply to many general repository inspection tasks, which makes the activation boundary somewhat ambiguous. Because this is a markdown template with no explicit negative examples or narrow invocation context, it risks unintended use in situations beyond the intended inventory workflow. Add explicit activation guidance that narrows when the template should be used, such as the exact user requests or repository-review scenarios it applies to, and include at least one negative example showing when it should not be used.",
+          "metadata": {
+            "skillspector_confidence": 0.77,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The asset inventory template is a generic reporting template; lacking activation scope text in a template is not a security finding. The surrounding repository has separate skill instructions that define when the workflow is used.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-fcd8545024a872fe6362",
+          "occurrence_id": "SEO-96be1bbf54570bc5a6f1",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "The template asks for a 'Detailed implementation walkthrough' and 'Behavioral impact' but does not warn that the analysis may surface sensitive code, credentials, or other private repository contents. If this template is used to generate user-facing investigations, it should caution that sharing the resulting report can expose sensitive information. (SQP-2)",
+          "message": "Output Handling: The template asks for a 'Detailed implementation walkthrough' and 'Behavioral impact' but does not warn that the analysis may surface sensitive code, credentials, or other private repository contents. If this template is used to generate user-facing investigations, it should caution that sharing the resulting report can expose sensitive information.",
+          "file_path": "assets/commit-investigation-template.md",
+          "line_number": 19,
+          "line_content": null,
+          "suggestion": "The template is intended for user-facing commit investigations, and the analysis output may include sensitive repository details such as code snippets, secrets, paths, or security-relevant metadata. Without an explicit caution, users may unknowingly share the generated report more broadly than intended, increasing the chance of leaking private information. The issue is not direct code execution or data exfiltration, but it creates a realistic disclosure risk in a repo-analysis workflow. Add a prominent warning near the report sections that the investigation may surface sensitive code, credentials, internal architecture, or other private repository contents. Recommend redacting secrets and limiting distribution of generated reports, and optionally add guidance to omit or mask highly sensitive details by default.",
+          "metadata": {
+            "skillspector_confidence": 0.89,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "The commit investigation template is a reporting scaffold, and omitting a warning about sensitive details does not itself create a security flaw. The main skill instructions already warn against exposing secrets and private-key contents.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        },
+        {
+          "finding_id": "SEF-39e04fcc79b43e249846",
+          "occurrence_id": "SEO-2dbe4cc4be3f3e14bd5f",
+          "category": "SECURITY",
+          "severity": "info",
+          "check_name": "The report template does not specify any concrete trigger or scope for when this dependency-report skill should be used, making activation ambiguous. (SQP-1)",
+          "message": "Trigger Abuse: The report template does not specify any concrete trigger or scope for when this dependency-report skill should be used, making activation ambiguous.",
+          "file_path": "assets/dependency-report-template.md",
+          "line_number": 1,
+          "line_content": null,
+          "suggestion": "The file is a markdown template, so SQP-1 applies. It contains sections for reporting dependency changes but no explicit invocation criteria, trigger phrases, or boundaries describing when the skill should activate versus not activate. That makes the intended usage too open-ended for a routing or activation rule. Add a short 'When to use this template' section that names specific events or requests that should trigger the skill, and include at least one negative example or exclusion to clarify scope.",
+          "metadata": {
+            "skillspector_confidence": 0.86,
+            "artifact_type": "skill",
+            "file_role": "agent_reference",
+            "applicability": "agent-control-path",
+            "llm_verdict": "false_positive",
+            "llm_confidence": "high",
+            "llm_reasoning": "This dependency-report file is a template, not a routing policy. Requiring explicit trigger phrases inside every template is not necessary because the actual skill files define scope and usage elsewhere.",
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "downgraded": true,
+            "confidence": "low"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "skillspector",
+          "message": "No security vulnerabilities detected (secrets, API keys, credentials)",
+          "metadata": null
+        },
+        {
+          "check": "skillspector",
+          "message": "Security scan completed - 7 advisory finding(s) (no critical/high issues)",
+          "metadata": {
+            "issue_count": 7
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[SECURITY-INFO] Excessive Agency: Manifest says the skill is read-only, but the README explicitly says it can inspect repository assets and tell users how to run scripts. in assets/README.md:3",
+          "[SECURITY-INFO] Output Handling: The playbook instructs the agent to inspect and disclose potentially sensitive repository data, including author identity, exact timestamps, canonical URLs, commit SHAs, and file history, but it does not include a corresponding user-facing warning about privacy or data exposure risks when handling these details. in references/investigation-playbook.md:7",
+          "[SECURITY-INFO] Output Handling: For example workflows, the skill instructs the agent to interpret \u201clast week\u201d as the previous calendar week unless context indicates otherwise, which imposes a specific locale/time-convention behavior rather than letting the user choose. in SKILL.md:55",
+          "[SECURITY-INFO] Trigger Abuse: Trigger examples are broad enough to overlap with common repository-inspection requests, but the file does not clearly define activation scope or negative examples beyond the examples themselves. in assets/README.md:17",
+          "[SECURITY-INFO] Trigger Abuse: The template gives an open-ended instruction to identify assets and label them as 'potentially unreferenced' after checking references, but it does not define a clear trigger scope or concrete criteria for when this asset-inventory skill should be used versus ordinary repository review. in assets/asset-inventory-template.md:15",
+          "[SECURITY-INFO] Output Handling: The template asks for a 'Detailed implementation walkthrough' and 'Behavioral impact' but does not warn that the analysis may surface sensitive code, credentials, or other private repository contents. If this template is used to generate user-facing investigations, it should caution that sharing the resulting report can expose sensitive information. in assets/commit-investigation-template.md:19",
+          "[SECURITY-INFO] Trigger Abuse: The report template does not specify any concrete trigger or scope for when this dependency-report skill should be used, making activation ambiguous. in assets/dependency-report-template.md:1"
+        ],
+        "messages": [
+          "[OK] skillspector: No security vulnerabilities detected (secrets, API keys, credentials)",
+          "[OK] skillspector: Security scan completed - 7 advisory finding(s) (no critical/high issues)",
+          "LLM verification downgraded 7 finding(s) to INFO (false positives)"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "skillspector_version": "2.13.6",
+      "skillspector_llm_provenance": {
+        "schema_version": 1,
+        "provider": {
+          "configured_adapter": "openai",
+          "resolved_adapter": "openai",
+          "effective_adapter": "openai",
+          "effective_adapters": [
+            "openai"
+          ],
+          "service": "unknown",
+          "routing": {
+            "deployment_override": null,
+            "deployment_source": "not_applicable",
+            "api_version": null,
+            "api_version_source": "not_applicable"
+          }
+        },
+        "analyzers": [
+          {
+            "analyzer_id": "mcp_tool_poisoning",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_developer_intent",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_quality_policy",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "semantic_security_discovery",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          },
+          {
+            "analyzer_id": "meta_analyzer",
+            "model": "gpt-5.4-mini",
+            "model_source": "resolved_configuration",
+            "analyzer_revision": {
+              "value": "2.13.6",
+              "source": "skillspector_package",
+              "source_revision": {
+                "value": "e2674da339b0bddc6e565d059c0577c6d9cd25da",
+                "source": "package_vcs_metadata"
+              }
+            }
+          }
+        ],
+        "sampling": {
+          "temperature": {
+            "requested": null,
+            "source": "provider_default",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          },
+          "seed": {
+            "requested": null,
+            "source": "unset",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          },
+          "reasoning_effort": {
+            "requested": null,
+            "source": "provider_default",
+            "forwarded_to_client": null,
+            "adapter_support": true,
+            "provider_support": "unknown"
+          }
+        },
+        "determinism": {
+          "classification": "nondeterministic",
+          "control_status": "provider_defaults",
+          "provider_guarantee": false,
+          "reason": "Optional controls do not guarantee identical provider output."
+        }
+      },
+      "skillspector_provider_id": "openai",
+      "skillspector_applicability": {
+        "artifact_type": "skill",
+        "kept_issues": 0,
+        "suppressed_inapplicable_issues": 0,
+        "suppressed_by_file_role": {},
+        "raw_risk_score": 0,
+        "applicable_risk_score": 0
+      },
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "security"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "PII Scan",
+      "description": "Detect PII and local identifiers",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 8,
+        "checks_performed": 2,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "pii_scan_start",
+          "message": "Scanning 8 files for PII",
+          "metadata": {
+            "file_count": 8
+          }
+        },
+        {
+          "check": "pii_detection",
+          "message": "No PII detected in 8 files (emails, SSNs, phone numbers, paths)",
+          "metadata": {
+            "files_scanned": 8
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] pii_scan_start: Scanning 8 files for PII",
+          "[OK] pii_detection: No PII detected in 8 files (emails, SSNs, phone numbers, paths)"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "pii"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "License Compliance",
+      "description": "Validate license compliance for Skills, Rules, and Workflows",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 1,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "license_compliance",
+          "message": "License compliance scan completed (not detected)",
+          "metadata": {
+            "license_status": "not_detected"
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "No license information found - manual review required. Add a LICENSE file or 'license' field in frontmatter."
+        ],
+        "messages": [
+          "No license detected in any tier",
+          "[OK] license_compliance: License compliance scan completed (not detected)"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "license"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Code Risk Analysis",
+      "description": "Static code analysis using Bandit and packaged Semgrep rules",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "code_file_discovery",
+          "message": "No code files found - code risk analysis is not applicable",
+          "metadata": {
+            "file_counts": {
+              "py": 0,
+              "sh": 0,
+              "js": 0
+            }
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] code_file_discovery: No code files found - code risk analysis is not applicable"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "code-integrity"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Secrets Detection",
+      "description": "Detect hardcoded secrets, API keys, and credentials using Gitleaks",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "scanners": {
+        "gitleaks": "8.30.1"
+      },
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "gitleaks",
+          "message": "No secrets detected by Gitleaks",
+          "metadata": null
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] gitleaks: No secrets detected by Gitleaks"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "code-integrity"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Code Integrity & Hygiene",
+      "description": "Validate dead links, dependencies, and static Python test-file discovery",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 8,
+        "checks_performed": 5,
+        "errors": 0,
+        "warnings": 1,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "symlink_boundaries",
+          "message": "No symlinks point outside the skill directory",
+          "metadata": null
+        },
+        {
+          "check": "dead_links_scan",
+          "message": "Checking 8 markdown files for dead links",
+          "metadata": {
+            "file_count": 8
+          }
+        },
+        {
+          "check": "dead_links",
+          "message": "All relative links valid in 8 markdown file(s)",
+          "metadata": {
+            "files_checked": 8
+          }
+        },
+        {
+          "check": "dependencies",
+          "message": "No dependency files found (requirements.txt, pyproject.toml)",
+          "metadata": null
+        },
+        {
+          "check": "test_discovery",
+          "message": "No standard Python test-file candidates found; target tests were not executed and coverage was not measured. Consider adding tests.",
+          "metadata": {
+            "test_count": 0,
+            "execution_performed": false,
+            "coverage_measured": false,
+            "patterns": [
+              "test_*.py",
+              "*_test.py"
+            ]
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "No standard Python test-file candidates found; consider adding tests"
+        ],
+        "messages": [
+          "[OK] symlink_boundaries: No symlinks point outside the skill directory",
+          "[OK] dead_links_scan: Checking 8 markdown files for dead links",
+          "[OK] dead_links: All relative links valid in 8 markdown file(s)",
+          "[OK] dependencies: No dependency files found (requirements.txt, pyproject.toml)",
+          "[OK] test_discovery: No standard Python test-file candidates found; target tests were not executed and coverage was not measured. Consider adding tests."
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "code-integrity"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Dependency Vulnerability Audit",
+      "description": "Scan dependencies for CVE vulnerabilities using pip-audit and Safety",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "dependency_file_discovery",
+          "message": "No dependency files found - vulnerability audit is not applicable",
+          "metadata": null
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] dependency_file_discovery: No dependency files found - vulnerability audit is not applicable"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "dependency"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Unicode Smuggling Detection",
+      "description": "Detect invisible Unicode characters and ASCII smuggling",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 8,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "unicode_scan",
+          "message": "No invisible Unicode characters detected in 8 file(s)",
+          "metadata": {
+            "files_scanned": 8
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] unicode_scan: No invisible Unicode characters detected in 8 file(s)"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "unicode"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "QUALITY",
+      "description": "Skill quality scoring across Correctness (35%), Discoverability (25%), Reliability (25%), and Efficiency (15%)",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 3,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 1,
+        "low_count": 2
+      },
+      "finding_counts": {
+        "raw_occurrences": 3,
+        "distinct_occurrences": 3,
+        "unique_findings": 3,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 1,
+          "low": 2,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 1,
+          "low": 2,
+          "info": 0
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-e6bee2b3f281ff07e52f",
+          "occurrence_id": "SEO-ebc5e72b754d0a77fd03",
+          "category": "QUALITY",
+          "severity": "medium",
+          "check_name": "quality_discoverability",
+          "message": "Description contains vague words",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Be specific about what this skill does",
+          "metadata": {
+            "dimension": "discoverability",
+            "deduction": 15
+          }
+        },
+        {
+          "finding_id": "SEF-b6533ad44b39dbc6d0d2",
+          "occurrence_id": "SEO-067c3a89990e645b9d57",
+          "category": "QUALITY",
+          "severity": "low",
+          "check_name": "quality_discoverability",
+          "message": "No '## Purpose' section",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Add purpose section to clarify use cases",
+          "metadata": {
+            "dimension": "discoverability",
+            "deduction": 5
+          }
+        },
+        {
+          "finding_id": "SEF-9612bbfb3f32d491ac5d",
+          "occurrence_id": "SEO-201ee9c4016ceb4a663f",
+          "category": "QUALITY",
+          "severity": "low",
+          "check_name": "quality_reliability",
+          "message": "No mention of error handling or validation",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Document expected errors and how to handle them",
+          "metadata": {
+            "dimension": "reliability",
+            "deduction": 10
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "quality_score",
+          "message": "Score: 92.5/100 (Grade: A)",
+          "metadata": {
+            "overall_score": 92.5,
+            "grade": "A",
+            "skill_type": "resource-based"
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[QUALITY-MEDIUM] Description contains vague words in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[QUALITY-LOW] No '## Purpose' section in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[QUALITY-LOW] No mention of error handling or validation in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md"
+        ],
+        "messages": [
+          "[OK] quality_score: Score: 92.5/100 (Grade: A)"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "quality": {
+        "overall_score": 92.5,
+        "grade": "A",
+        "skill_type": "resource-based",
+        "skill_name": "github-repository-investigator",
+        "dimensions": {
+          "correctness": {
+            "score": 100.0,
+            "weight": 0.35,
+            "issues_count": 0,
+            "issues": []
+          },
+          "discoverability": {
+            "score": 80.0,
+            "weight": 0.25,
+            "issues_count": 2,
+            "issues": [
+              {
+                "severity": "warning",
+                "message": "Description contains vague words",
+                "suggestion": "Be specific about what this skill does",
+                "deduction": 15
+              },
+              {
+                "severity": "info",
+                "message": "No '## Purpose' section",
+                "suggestion": "Add purpose section to clarify use cases",
+                "deduction": 5
+              }
+            ]
+          },
+          "reliability": {
+            "score": 90.0,
+            "weight": 0.25,
+            "issues_count": 1,
+            "issues": [
+              {
+                "severity": "info",
+                "message": "No mention of error handling or validation",
+                "suggestion": "Document expected errors and how to handle them",
+                "deduction": 10
+              }
+            ]
+          },
+          "efficiency": {
+            "score": 100.0,
+            "weight": 0.15,
+            "issues_count": 0,
+            "issues": []
+          }
+        },
+        "metrics": {
+          "total_tokens": 1799,
+          "estimated_tokens": 1799,
+          "estimate_method": "characters/4",
+          "recommended_max_tokens": 5000,
+          "frontmatter_tokens": 81,
+          "instructions_tokens": 1716,
+          "script_count": 0,
+          "has_examples": true,
+          "has_error_handling": false,
+          "has_frontmatter": true,
+          "has_instructions": true,
+          "has_scripts": false,
+          "has_lib_module": false
+        }
+      },
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "quality"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "SCRIPT_LINT",
+      "description": "AST-based code quality checks for skill scripts",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 0,
+        "distinct_occurrences": 0,
+        "unique_findings": 0,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      },
+      "findings": [],
+      "success_details": [
+        {
+          "check": "lint",
+          "message": "No scripts/ or tools/ directory found",
+          "metadata": null
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [],
+        "messages": [
+          "[OK] lint: No scripts/ or tools/ directory found"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "lint"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "Harness Compatibility",
+      "description": "Advisory: whether each agent harness loads, degrades or drops the skill",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 3,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0
+      },
+      "finding_counts": {
+        "raw_occurrences": 3,
+        "distinct_occurrences": 3,
+        "unique_findings": 3,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 3
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 3
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-3661379ea9e5c1072875",
+          "occurrence_id": "SEO-6ae49946bbc0ef745991",
+          "category": "HARNESS",
+          "severity": "info",
+          "check_name": "CP-RELOAD",
+          "message": "copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once.",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": null,
+          "metadata": {
+            "harness": "copilot-cli",
+            "effect": "advisory",
+            "verified_version": "1.0.105",
+            "verified_date": "2026-11-01"
+          }
+        },
+        {
+          "finding_id": "SEF-0a2cf18d1dd5f0b5d3e5",
+          "occurrence_id": "SEO-3c09355572e11542c0fa",
+          "category": "HARNESS",
+          "severity": "info",
+          "check_name": "HM-LINKED-LAYOUT",
+          "message": "hermes: 1 files outside references/, templates/, assets/ and scripts/ (README.md) are left out of the skill's file list; the model finds them only if SKILL.md names their paths.",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Move supporting files under references/, templates/, assets/ or scripts/.",
+          "metadata": {
+            "harness": "hermes",
+            "effect": "advisory",
+            "verified_version": "main @ c419cf7c864a (binary reports 2026.9.24)",
+            "verified_date": "2026-11-01"
+          }
+        },
+        {
+          "finding_id": "SEF-03e029934351881ba688",
+          "occurrence_id": "SEO-2f69356fdcb494bea06d",
+          "category": "HARNESS",
+          "severity": "info",
+          "check_name": "OC-RELOAD",
+          "message": "opencode: Skill list and text are cached at startup; edits need a restart.",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": null,
+          "metadata": {
+            "harness": "opencode",
+            "effect": "advisory",
+            "verified_version": "1.19.5",
+            "verified_date": "2026-11-01"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "harness_profile_evaluation",
+          "message": "Completed 6 harness profile evaluation(s) across 1 skill(s).",
+          "metadata": {
+            "harnesses": [
+              "claude-code",
+              "codex",
+              "copilot-cli",
+              "hermes",
+              "openclaw",
+              "opencode"
+            ],
+            "profiles_evaluated": 6,
+            "skills_evaluated": 1,
+            "evaluations_performed": 6
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[HARNESS-INFO] copilot-cli: New skills appear only after `/skills reload` or a restart; edits to existing skills apply at once. in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[HARNESS-INFO] hermes: 1 files outside references/, templates/, assets/ and scripts/ (README.md) are left out of the skill's file list; the model finds them only if SKILL.md names their paths. in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[HARNESS-INFO] opencode: Skill list and text are cached at startup; edits need a restart. in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md"
+        ],
+        "messages": [
+          "[OK] harness_profile_evaluation: Completed 6 harness profile evaluation(s) across 1 skill(s)."
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "harness"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "validator": "RUBRIC_EVAL",
+      "description": "LLM-as-Judge qualitative evaluation across 9 criteria (description clarity, instruction quality, trigger simulation, etc.)",
+      "passed": true,
+      "status": "passed",
+      "skipped": false,
+      "skip_reason": null,
+      "incomplete_scans": [],
+      "summary": {
+        "files_scanned": 0,
+        "checks_performed": 1,
+        "errors": 0,
+        "warnings": 9,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 9
+      },
+      "finding_counts": {
+        "raw_occurrences": 9,
+        "distinct_occurrences": 9,
+        "unique_findings": 9,
+        "duplicates_removed": 0,
+        "occurrences_grouped": 0,
+        "raw_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 9,
+          "info": 0
+        },
+        "unique_by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 9,
+          "info": 0
+        }
+      },
+      "findings": [
+        {
+          "finding_id": "SEF-1dc3db50dde784fdf18e",
+          "occurrence_id": "SEO-17fa80f5fb3626e8b21b",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_description_clarity",
+          "message": "[9/10] Description is clear, specific, and explains WHEN to use the skill",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The frontmatter and opening sections clearly state repository investigation use cases and explicitly exclude general coding and write actions. Trigger boundaries are specific and easy to route.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "description_clarity"
+          }
+        },
+        {
+          "finding_id": "SEF-637b587f8636caf71e9e",
+          "occurrence_id": "SEO-5cb052ac03c7f18fd21d",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_instruction_clarity",
+          "message": "[9/10] Instructions are easy to follow with clear action steps",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The required investigation behavior is numbered and operationalized, with explicit sequencing from repository resolution through cross-checking. The steps are concrete and avoid ambiguity.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "instruction_clarity"
+          }
+        },
+        {
+          "finding_id": "SEF-38de4641b54ed3c8b19b",
+          "occurrence_id": "SEO-637578ef6e5853382d07",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_example_quality",
+          "message": "[8/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Examples cover recent changes, single commit explanation, and dependency audit, which are the core intents. More variation around PR/CI/status and file-history questions would improve coverage.",
+          "metadata": {
+            "score": 8,
+            "pass": true,
+            "judge_pass": true,
+            "id": "example_quality"
+          }
+        },
+        {
+          "finding_id": "SEF-0155e6f6ff9804e326cc",
+          "occurrence_id": "SEO-c50e1b39bf3db93f06fd",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_documentation_completeness",
+          "message": "[7/10] All necessary information is present (purpose, scripts, parameters)",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Purpose, boundaries, prerequisites, limitations, and supporting templates are included. The truncated playbook means some report/template specifics may be incomplete here, but enough is present to use the skill.",
+          "metadata": {
+            "score": 7,
+            "pass": true,
+            "judge_pass": true,
+            "id": "documentation_completeness"
+          }
+        },
+        {
+          "finding_id": "SEF-91fb04379c245ac2776b",
+          "occurrence_id": "SEO-e07f9a8f60b842046449",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_scope_definition",
+          "message": "[9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Scope is tightly centered on read-only GitHub repository investigation and clearly excludes execution and write operations. It also distinguishes allowed subcases like commits, diffs, dependency changes, and CI references.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "scope_definition"
+          }
+        },
+        {
+          "finding_id": "SEF-46d72614cccfdfbdf1fe",
+          "occurrence_id": "SEO-83b2785863bbca708f94",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_professional_tone",
+          "message": "[9/10] Documentation uses professional, consistent tone and formatting",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "Tone is consistent, professional, and operational throughout. Formatting with headings, bullets, and a troubleshooting table is clear and polished.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "professional_tone"
+          }
+        },
+        {
+          "finding_id": "SEF-55f76fa5ecdce1a99d0c",
+          "occurrence_id": "SEO-0a4b4d53645de0c1156f",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_trigger_simulation",
+          "message": "[9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "It should correctly trigger on commit summaries, file diffs, dependency audits, branch/PR/CI questions, and repository history analysis. It appropriately excludes general coding help, local git operations, and write actions, minimizing routing errors.",
+          "metadata": {
+            "score": 9,
+            "pass": true,
+            "judge_pass": true,
+            "id": "trigger_simulation"
+          }
+        },
+        {
+          "finding_id": "SEF-5e31b0ea302f1892e0e3",
+          "occurrence_id": "SEO-c1351d057ea0f93f4703",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_workflow_completeness",
+          "message": "[8/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The workflow covers repo resolution, evidence gathering, diff inspection, attribution, and final cross-checks. Some details depend on the supporting playbook/templates, but the main end-to-end path is well covered.",
+          "metadata": {
+            "score": 8,
+            "pass": true,
+            "judge_pass": true,
+            "id": "workflow_completeness"
+          }
+        },
+        {
+          "finding_id": "SEF-67efa6e2d7313ae7fc3d",
+          "occurrence_id": "SEO-7eeb2943e8aca58e57cc",
+          "category": "RUBRIC_EVAL",
+          "severity": "low",
+          "check_name": "rubric_error_handling_quality",
+          "message": "[8/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+          "file_path": "/Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "line_number": null,
+          "line_content": null,
+          "suggestion": "The troubleshooting table is practical and tied to common GitHub MCP failures like ambiguous repos, missing diffs, and absent CI status. Responses are actionable and aligned with the read-only evidence-first approach.",
+          "metadata": {
+            "score": 8,
+            "pass": true,
+            "judge_pass": true,
+            "id": "error_handling_quality"
+          }
+        }
+      ],
+      "success_details": [
+        {
+          "check": "rubric_eval",
+          "message": "LLM Rubric Score: 84.5/100",
+          "metadata": {
+            "overall_score": 84.5,
+            "overall_pass": true,
+            "llm_provider": "openai",
+            "llm_model_used": "gpt-5.4-mini",
+            "judge_attempts": 1
+          }
+        }
+      ],
+      "legacy": {
+        "errors": [],
+        "warnings": [
+          "[RUBRIC_EVAL-LOW] [9/10] Description is clear, specific, and explains WHEN to use the skill in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Instructions are easy to follow with clear action steps in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [8/10] Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [7/10] All necessary information is present (purpose, scripts, parameters) in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Skill scope is well-defined (clear boundaries, not too broad/narrow) in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Documentation uses professional, consistent tone and formatting in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [9/10] Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives? in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [8/10] Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance. in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md",
+          "[RUBRIC_EVAL-LOW] [8/10] Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate? in /Users/nipundavid/workspace/experiments/nvidia-skill-evaluator/skills/github-repository-investigator/SKILL.md"
+        ],
+        "messages": [
+          "[OK] rubric_eval: LLM Rubric Score: 84.5/100"
+        ]
+      },
+      "tier1_required_checks": [
+        "code-integrity",
+        "license",
+        "lint",
+        "pii",
+        "quality",
+        "schema",
+        "security",
+        "unicode",
+        "version"
+      ],
+      "tier1_unscanned_paths": [],
+      "rubric_eval": {
+        "execution_status": "succeeded",
+        "overall_score": 84.5,
+        "overall_pass": true,
+        "summary": "Strong, well-scoped read-only repository investigation skill with clear trigger boundaries, concrete workflow steps, and useful evidence requirements. Minor gaps remain in the truncated supporting material, especially around complete report structure and parameter specifics, but overall guidance is robust and actionable.",
+        "judge_score": 86,
+        "judge_overall_pass": true,
+        "skill_name": "github-repository-investigator",
+        "checks": [
+          {
+            "id": "description_clarity",
+            "criterion": "Description is clear, specific, and explains WHEN to use the skill",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The frontmatter and opening sections clearly state repository investigation use cases and explicitly exclude general coding and write actions. Trigger boundaries are specific and easy to route."
+          },
+          {
+            "id": "instruction_clarity",
+            "criterion": "Instructions are easy to follow with clear action steps",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "The required investigation behavior is numbered and operationalized, with explicit sequencing from repository resolution through cross-checking. The steps are concrete and avoid ambiguity."
+          },
+          {
+            "id": "example_quality",
+            "criterion": "Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 8,
+            "notes": "Examples cover recent changes, single commit explanation, and dependency audit, which are the core intents. More variation around PR/CI/status and file-history questions would improve coverage."
+          },
+          {
+            "id": "documentation_completeness",
+            "criterion": "All necessary information is present (purpose, scripts, parameters)",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 7,
+            "notes": "Purpose, boundaries, prerequisites, limitations, and supporting templates are included. The truncated playbook means some report/template specifics may be incomplete here, but enough is present to use the skill."
+          },
+          {
+            "id": "scope_definition",
+            "criterion": "Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "Scope is tightly centered on read-only GitHub repository investigation and clearly excludes execution and write operations. It also distinguishes allowed subcases like commits, diffs, dependency changes, and CI references."
+          },
+          {
+            "id": "professional_tone",
+            "criterion": "Documentation uses professional, consistent tone and formatting",
+            "importance": "low",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "Tone is consistent, professional, and operational throughout. Formatting with headings, bullets, and a troubleshooting table is clear and polished."
+          },
+          {
+            "id": "trigger_simulation",
+            "criterion": "Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 9,
+            "notes": "It should correctly trigger on commit summaries, file diffs, dependency audits, branch/PR/CI questions, and repository history analysis. It appropriately excludes general coding help, local git operations, and write actions, minimizing routing errors."
+          },
+          {
+            "id": "workflow_completeness",
+            "criterion": "Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+            "importance": "high",
+            "pass": true,
+            "judge_pass": true,
+            "score": 8,
+            "notes": "The workflow covers repo resolution, evidence gathering, diff inspection, attribution, and final cross-checks. Some details depend on the supporting playbook/templates, but the main end-to-end path is well covered."
+          },
+          {
+            "id": "error_handling_quality",
+            "criterion": "Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+            "importance": "medium",
+            "pass": true,
+            "judge_pass": true,
+            "score": 8,
+            "notes": "The troubleshooting table is practical and tied to common GitHub MCP failures like ambiguous repos, missing diffs, and absent CI status. Responses are actionable and aligned with the read-only evidence-first approach."
+          }
+        ],
+        "aggregation": {
+          "method": "importance_weighted_mean",
+          "importance_weights": {
+            "high": 3,
+            "medium": 2,
+            "low": 1
+          },
+          "min_score": 70,
+          "criterion_pass_score": 7,
+          "requires_all_criteria_pass": true
+        },
+        "llm_provider": "openai",
+        "llm_model_used": "gpt-5.4-mini",
+        "judge_attempts": 1
+      },
+      "gating": {
+        "tier": 1,
+        "blocking": true
+      },
+      "publication_target": {
+        "skill_name": "github-repository-investigator",
+        "skill_digest": "sha256:805ed52aaede3b5b135600960eafd8d7d7392f502c7d8ca2504695ba96938f56",
+        "skill_digest_algorithm": "skill-evaluator-source-tree/2"
+      },
+      "publication_evidence": {
+        "schema_version": 1,
+        "producer": "skillevaluator.tier1",
+        "tier": 1,
+        "check_id": "rubric"
+      },
+      "workflow": {
+        "tier": 1,
+        "stages": {
+          "validation": {
+            "status": "passed"
+          },
+          "rubric": {
+            "status": "passed"
+          },
+          "llm": {
+            "status": "enabled"
+          }
+        }
+      }
+    }
+  ],
+  "benchmark_policy": {
+    "tier2_required": true,
+    "tier3_required": true
+  },
+  "publication_status": "incomplete",
+  "publication": {
+    "status": "incomplete",
+    "eligible": false,
+    "reasons": [
+      "Required recognized built-in Tier 2 evidence is missing.",
+      "Tier 3 lacks publication-complete execution evidence."
+    ],
+    "tier3": {
+      "status": "not_run",
+      "evidence_complete": false,
+      "execution_status": "not_run",
+      "verdict": "not_run",
+      "reason": "Tier 3 lacks publication-complete execution evidence."
+    }
+  },
+  "policy": {
+    "profile": "default",
+    "audience": "all",
+    "digest": "sha256:64a069b8853f7123049a675d6853ef8d8b424792bb9a2a5157a73ec312f38ed4",
+    "author_email_regex": null,
+    "severity_overrides": {
+      "SCHEMA.author_missing": "low",
+      "SCHEMA.author_without_email": "info",
+      "SCHEMA.author_format": "high",
+      "WORKFLOWS.author_format": "high",
+      "LICENSE.*": "critical"
+    },
+    "metadata_id_requirement": "ignore",
+    "source": "/Users/nipundavid/.local/share/uv/tools/skillevaluator/lib/python3.13/site-packages/skillevaluator/config/profiles/default.yaml"
+  },
+  "quality_config": {
+    "source": "packaged",
+    "file": null,
+    "digest": "sha256:2b34707afbb1b7b88df35e84b2b59d613943c62bfda7f2f82bc31b28b44f1af0",
+    "min_score": 70
+  },
+  "evaluated_source": null,
+  "gating": {
+    "tiers": {
+      "1": {
+        "blocking": true,
+        "validators": [
+          "Schema & Repository Governance",
+          "Semantic Version Validation",
+          "Security Scan",
+          "PII Scan",
+          "License Compliance",
+          "Code Risk Analysis",
+          "Secrets Detection",
+          "Code Integrity & Hygiene",
+          "Dependency Vulnerability Audit",
+          "Unicode Smuggling Detection",
+          "QUALITY",
+          "SCRIPT_LINT",
+          "Harness Compatibility",
+          "RUBRIC_EVAL"
+        ],
+        "validator_policies": [
+          {
+            "validator": "Schema & Repository Governance",
+            "blocking": true
+          },
+          {
+            "validator": "Semantic Version Validation",
+            "blocking": true
+          },
+          {
+            "validator": "Security Scan",
+            "blocking": true
+          },
+          {
+            "validator": "PII Scan",
+            "blocking": true
+          },
+          {
+            "validator": "License Compliance",
+            "blocking": true
+          },
+          {
+            "validator": "Code Risk Analysis",
+            "blocking": true
+          },
+          {
+            "validator": "Secrets Detection",
+            "blocking": true
+          },
+          {
+            "validator": "Code Integrity & Hygiene",
+            "blocking": true
+          },
+          {
+            "validator": "Dependency Vulnerability Audit",
+            "blocking": true
+          },
+          {
+            "validator": "Unicode Smuggling Detection",
+            "blocking": true
+          },
+          {
+            "validator": "QUALITY",
+            "blocking": true
+          },
+          {
+            "validator": "SCRIPT_LINT",
+            "blocking": true
+          },
+          {
+            "validator": "Harness Compatibility",
+            "blocking": true
+          },
+          {
+            "validator": "RUBRIC_EVAL",
+            "blocking": true
+          }
+        ]
+      }
+    }
+  },
+  "workflow": {
+    "tier": 1,
+    "stages": {
+      "validation": {
+        "status": "passed"
+      },
+      "rubric": {
+        "status": "passed"
+      },
+      "llm": {
+        "status": "enabled"
+      }
+    }
+  },
+  "quality_summary": [
+    {
+      "overall_score": 92.5,
+      "grade": "A",
+      "skill_type": "resource-based",
+      "skill_name": "github-repository-investigator",
+      "dimensions": {
+        "correctness": {
+          "score": 100.0,
+          "weight": 0.35,
+          "issues_count": 0,
+          "issues": []
+        },
+        "discoverability": {
+          "score": 80.0,
+          "weight": 0.25,
+          "issues_count": 2,
+          "issues": [
+            {
+              "severity": "warning",
+              "message": "Description contains vague words",
+              "suggestion": "Be specific about what this skill does",
+              "deduction": 15
+            },
+            {
+              "severity": "info",
+              "message": "No '## Purpose' section",
+              "suggestion": "Add purpose section to clarify use cases",
+              "deduction": 5
+            }
+          ]
+        },
+        "reliability": {
+          "score": 90.0,
+          "weight": 0.25,
+          "issues_count": 1,
+          "issues": [
+            {
+              "severity": "info",
+              "message": "No mention of error handling or validation",
+              "suggestion": "Document expected errors and how to handle them",
+              "deduction": 10
+            }
+          ]
+        },
+        "efficiency": {
+          "score": 100.0,
+          "weight": 0.15,
+          "issues_count": 0,
+          "issues": []
+        }
+      },
+      "metrics": {
+        "total_tokens": 1799,
+        "estimated_tokens": 1799,
+        "estimate_method": "characters/4",
+        "recommended_max_tokens": 5000,
+        "frontmatter_tokens": 81,
+        "instructions_tokens": 1716,
+        "script_count": 0,
+        "has_examples": true,
+        "has_error_handling": false,
+        "has_frontmatter": true,
+        "has_instructions": true,
+        "has_scripts": false,
+        "has_lib_module": false
+      }
+    }
+  ],
+  "rubric_eval": {
+    "execution_status": "succeeded",
+    "overall_score": 84.5,
+    "overall_pass": true,
+    "summary": "Strong, well-scoped read-only repository investigation skill with clear trigger boundaries, concrete workflow steps, and useful evidence requirements. Minor gaps remain in the truncated supporting material, especially around complete report structure and parameter specifics, but overall guidance is robust and actionable.",
+    "judge_score": 86,
+    "judge_overall_pass": true,
+    "skill_name": "github-repository-investigator",
+    "checks": [
+      {
+        "id": "description_clarity",
+        "criterion": "Description is clear, specific, and explains WHEN to use the skill",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The frontmatter and opening sections clearly state repository investigation use cases and explicitly exclude general coding and write actions. Trigger boundaries are specific and easy to route."
+      },
+      {
+        "id": "instruction_clarity",
+        "criterion": "Instructions are easy to follow with clear action steps",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "The required investigation behavior is numbered and operationalized, with explicit sequencing from repository resolution through cross-checking. The steps are concrete and avoid ambiguity."
+      },
+      {
+        "id": "example_quality",
+        "criterion": "Examples are helpful, relevant, show proper usage, AND cover sufficient query variations for robust skill detection",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 8,
+        "notes": "Examples cover recent changes, single commit explanation, and dependency audit, which are the core intents. More variation around PR/CI/status and file-history questions would improve coverage."
+      },
+      {
+        "id": "documentation_completeness",
+        "criterion": "All necessary information is present (purpose, scripts, parameters)",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 7,
+        "notes": "Purpose, boundaries, prerequisites, limitations, and supporting templates are included. The truncated playbook means some report/template specifics may be incomplete here, but enough is present to use the skill."
+      },
+      {
+        "id": "scope_definition",
+        "criterion": "Skill scope is well-defined (clear boundaries, not too broad/narrow)",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "Scope is tightly centered on read-only GitHub repository investigation and clearly excludes execution and write operations. It also distinguishes allowed subcases like commits, diffs, dependency changes, and CI references."
+      },
+      {
+        "id": "professional_tone",
+        "criterion": "Documentation uses professional, consistent tone and formatting",
+        "importance": "low",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "Tone is consistent, professional, and operational throughout. Formatting with headings, bullets, and a troubleshooting table is clear and polished."
+      },
+      {
+        "id": "trigger_simulation",
+        "criterion": "Mentally test the skill description against 5 plausible user queries that SHOULD trigger it and 3 that should NOT. Does the description enable correct routing without false positives or false negatives?",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 9,
+        "notes": "It should correctly trigger on commit summaries, file diffs, dependency audits, branch/PR/CI questions, and repository history analysis. It appropriately excludes general coding help, local git operations, and write actions, minimizing routing errors."
+      },
+      {
+        "id": "workflow_completeness",
+        "criterion": "Do the instructions cover a complete end-to-end workflow? Identify any steps where the user or agent would need to figure out what to do next without guidance.",
+        "importance": "high",
+        "pass": true,
+        "judge_pass": true,
+        "score": 8,
+        "notes": "The workflow covers repo resolution, evidence gathering, diff inspection, attribution, and final cross-checks. Some details depend on the supporting playbook/templates, but the main end-to-end path is well covered."
+      },
+      {
+        "id": "error_handling_quality",
+        "criterion": "Are the documented error scenarios realistic and actionable? Would the solutions actually help resolve the issues, or are they generic boilerplate?",
+        "importance": "medium",
+        "pass": true,
+        "judge_pass": true,
+        "score": 8,
+        "notes": "The troubleshooting table is practical and tied to common GitHub MCP failures like ambiguous repos, missing diffs, and absent CI status. Responses are actionable and aligned with the read-only evidence-first approach."
+      }
+    ],
+    "aggregation": {
+      "method": "importance_weighted_mean",
+      "importance_weights": {
+        "high": 3,
+        "medium": 2,
+        "low": 1
+      },
+      "min_score": 70,
+      "criterion_pass_score": 7,
+      "requires_all_criteria_pass": true
+    },
+    "llm_provider": "openai",
+    "llm_model_used": "gpt-5.4-mini",
+    "judge_attempts": 1
+  },
+  "generated_at": "2026-11-28T08:59:44.695304+00:00"
+}
