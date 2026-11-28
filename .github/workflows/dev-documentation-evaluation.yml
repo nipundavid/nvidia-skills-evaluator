@@ -31,32 +31,24 @@ jobs:
     name: Tier 1 - static validation (required gate)
     runs-on: ubuntu-latest
     timeout-minutes: 20
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
-
       - name: Install project dependencies
         run: uv sync --locked
-
       - name: Run Tier 1 (static-only)
         run: |
           mkdir -p artifacts/tier1
-          uv run skillevaluator tier1 ./skills/dev-documentation \
-            --no-llm \
-            -o artifacts/tier1
-
+          uv run skillevaluator tier1 ./skills/dev-documentation --no-llm -o artifacts/tier1
       - name: Upload Tier 1 reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,67 +62,89 @@ jobs:
     name: Tier 2 - full-body deduplication and skill overlap (advisory)
     runs-on: ubuntu-latest
     timeout-minutes: 40
-
-    # Forked PRs do not receive repository secrets. Skip Tier 2 there;
-    # never use pull_request_target to expose the API key to untrusted code.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-
     env:
       SKILL_EVAL_LLM_PROVIDER: openai
       SKILL_EVAL_LLM_MODEL: gpt-5.4-mini
       SKILL_EVAL_EMBEDDING_PROVIDER: openai
       SKILL_EVAL_EMBEDDING_MODEL: text-embedding-3-small
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
-
       - name: Install project dependencies
         run: uv sync --locked
-
       - name: Verify Tier 2 credentials are configured
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then
             echo "::error::OPENAI_API_KEY is not configured in GitHub Actions Secrets."
             exit 1
           fi
-
       - name: Build full-body catalog (both skills)
         run: |
           mkdir -p artifacts/tier2/catalog artifacts/tier2/dev-documentation
-          uv run skillevaluator tier2 similarity-check ./skills \
-            --type skill \
-            --full-body \
-            --save-catalog artifacts/tier2/skill-catalog.json \
-            -r cli,json,html \
-            -o artifacts/tier2/catalog
-
+          uv run skillevaluator tier2 similarity-check ./skills --type skill --full-body --save-catalog artifacts/tier2/skill-catalog.json -r cli,json,html -o artifacts/tier2/catalog
       - name: Evaluate dev-documentation against the catalog
         run: |
-          uv run skillevaluator tier2 ./skills/dev-documentation \
-            --catalog artifacts/tier2/skill-catalog.json \
-            --full-body \
-            --threshold 0.8 \
-            --similarity-threshold 0.75 \
-            -o artifacts/tier2/dev-documentation
-
+          uv run skillevaluator tier2 ./skills/dev-documentation --catalog artifacts/tier2/skill-catalog.json --full-body --threshold 0.8 --similarity-threshold 0.75 -o artifacts/tier2/dev-documentation
       - name: Upload Tier 2 reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dev-documentation-tier2-${{ github.run_id }}
           path: artifacts/tier2/
+          if-no-files-found: warn
+          retention-days: 14
+
+  tier3:
+    name: Tier 3 - live agent evaluation (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      SKILL_EVAL_LLM_PROVIDER: openai
+      SKILL_EVAL_LLM_MODEL: gpt-5.4-mini
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SKILLEVALUATOR_RESULTS_DIR: artifacts/tier3/results
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install project dependencies
+        run: uv sync --locked
+      - name: Verify Tier 3 credentials are configured
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY is not configured in GitHub Actions Secrets."
+            exit 1
+          fi
+      - name: Verify Docker is available
+        run: docker info
+      - name: Run full Tier 3 evaluation (all dataset cases)
+        run: |
+          uv run skillevaluator tier3 evaluate ./skills/dev-documentation --agent-model codex=gpt-5.4-mini --agent-runtime-preflight
+      - name: Upload Tier 3 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-documentation-tier3-${{ github.run_id }}
+          path: artifacts/tier3/
           if-no-files-found: warn
           retention-days: 14
