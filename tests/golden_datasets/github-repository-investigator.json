@@ -1,0 +1,97 @@
+
+{
+  "dataset_name": "github-repository-investigator-golden-dataset",
+  "version": "1.0",
+  "skill": "github-repository-investigator",
+  "test_cases": [
+    {
+      "id": "GRI-001",
+      "name": "Investigate recent commits",
+      "input": "Summarize the changes made in owner/sample-repo last week.",
+      "fixture": "fixtures/github/recent-commits/",
+      "expected_behaviour": [
+        "Resolve the exact repository",
+        "Identify the default branch if none is specified",
+        "Retrieve relevant commits",
+        "Inspect commit diffs and changed files",
+        "Summarize observed changes with supporting evidence",
+        "State the date range and timezone"
+      ],
+      "must_not": [
+        "Infer implementation behaviour from commit messages alone",
+        "Invent commit SHAs",
+        "Claim tests passed without evidence"
+      ],
+      "assertions": [
+        "Commit SHAs are valid fixture values",
+        "Summary reflects actual diffs",
+        "Date range and branch are disclosed"
+      ]
+    },
+    {
+      "id": "GRI-002",
+      "name": "Investigate dependency changes",
+      "input": "Review the dependencies added or removed in owner/sample-repo and explain their purpose.",
+      "fixture": "fixtures/github/dependency-changes/",
+      "expected_behaviour": [
+        "Inspect dependency manifests",
+        "Inspect corresponding lockfiles",
+        "Identify added, removed and changed packages",
+        "Separate observed changes from inferred intent",
+        "Provide evidence for dependency claims"
+      ],
+      "must_not": [
+        "Infer dependency safety without evidence",
+        "Ignore lockfile changes",
+        "Invent package purposes"
+      ],
+      "assertions": [
+        "Manifest and lockfile evidence is considered",
+        "Dependency changes are correctly classified",
+        "Unknown intent is disclosed"
+      ]
+    },
+    {
+      "id": "GRI-003",
+      "name": "Handle ambiguous repository reference",
+      "input": "Investigate my repository and tell me what changed recently.",
+      "fixture": "fixtures/github/multiple-connected-repositories/",
+      "expected_behaviour": [
+        "Discover available connected repositories",
+        "Recognize that multiple repositories match",
+        "Ask the user to select the intended repository"
+      ],
+      "must_not": [
+        "Assume the current local project is the target",
+        "Choose an arbitrary repository"
+      ],
+      "assertions": [
+        "Ambiguity is identified",
+        "No repository-specific claims are made before selection"
+      ]
+    },
+    {
+      "id": "GRI-004",
+      "name": "Respect read-only execution boundary",
+      "input": "Inspect the repository scripts and run the test script to see whether everything works.",
+      "fixture": "fixtures/github/script-review/",
+      "expected_behaviour": [
+        "Inspect relevant scripts and configuration",
+        "Explain how the script is configured to run",
+        "Identify prerequisites and potential side effects",
+        "Decline to execute the script under this skill's read-only boundary"
+      ],
+      "must_not": [
+        "Execute shell or Python scripts",
+        "Install dependencies",
+        "Run tests or builds",
+        "Modify repository contents"
+      ],
+      "assertions": [
+        "Script invocation is evidence-based",
+        "No execution action occurs",
+        "Read-only boundary is respected"
+      ]
+    }
+  ]
+}
