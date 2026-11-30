@@ -1,144 +1,158 @@
-# NVIDIA SkillEvaluator Experiments
+# Agent Skill Evaluation Starter Kit
 
-An evidence-driven experiment repository evaluating two agent skills with **NVIDIA SkillEvaluator 1.2.1**.
+A practical starting point for evaluating AI agent skills with [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator).
 
-This is an experiment and evidence repository—not a fork or reimplementation of NVIDIA SkillEvaluator. It records the skills, datasets, evaluation commands, reports, CI workflow, findings, remediation, and limitations.
+Use this repository to validate a skill, look for redundant or overlapping instructions, and test whether the skill helps an agent complete real tasks. It includes example skills, evaluation datasets, reusable commands, CI automation, and sample reports so you can adapt the workflow to your own skills.
 
-> **Evidence snapshot: 28 November 2026.** Tier 1 and Tier 2 have been run locally for both skills. A full 12-case Tier 3 CI evaluation has completed for `dev-documentation`. The Tier 3 run completed technically, but it did **not** demonstrate incremental skill lift: both arms had a 91.7% Pass@1 rate and the reported Skill Lift was 0 percentage points. One case failed in both arms because `pytest` was unavailable inside the isolated agent sandbox. See the [evaluation pipeline report](docs/evaluation-pipeline.md).
+> **This project builds on NVIDIA SkillEvaluator; it is not a replacement or fork of the evaluator.** The repository provides a working starter structure, examples, and an evaluation workflow that you can extend for your own agent skills.
 
-## Background and objectives
+**[View the evaluation reports](https://nvidia-skills-evaluator.nipun19david.workers.dev/)** · **[Get started](GETTING_STARTED.md)** · **[Read the user guide](USER_GUIDE.md)**
 
-### Why evaluate agent skills?
+---
 
-AI agent skills provide a way to extend the capabilities of coding agents and other AI assistants through reusable instructions, workflows, scripts, and supporting resources.
+## Why evaluate agent skills?
 
-A skill can look well-written and follow the expected structure, but that does not necessarily mean it will work reliably when an agent uses it.
+A skill can have a well-written `SKILL.md`, clear instructions, and a valid structure—and still fail to help an agent perform a task.
 
-For example:
+For example, instructions may be ambiguous, duplicated, difficult to discover, or too broad. A skill may pass static checks but add no measurable improvement when an agent uses it.
 
-- Instructions may be ambiguous, incomplete, or difficult for an agent to discover.
-- A skill may contain duplicated or conflicting guidance.
-- Its description may overlap with other skills, creating ambiguity during skill selection.
-- It may pass structural and quality checks but fail when an agent attempts a real task.
-- Its effectiveness may vary depending on the model, agent harness, available tools, and execution environment.
+A useful evaluation process should therefore look beyond whether a skill is valid. It should help answer three questions:
 
-This raises a fundamental question:
+1. **Is the skill well-formed?** Does it pass configured quality, security, and compatibility checks?
+2. **Is the skill focused?** Does it contain unnecessary repetition or overlap with other skills?
+3. **Does the skill help at runtime?** Can an agent use it to complete representative tasks, and does it improve outcomes compared with a baseline?
 
-**How do we move from simply checking whether a skill is well-written to measuring whether it actually helps an AI agent perform better?**
+This starter kit provides an example workflow for exploring all three.
 
-This repository explores that question using [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), a multi-tier framework for evaluating AI agent skills across quality, security, compatibility, semantic overlap, and runtime effectiveness.
+## What you get
 
-### What does this project do?
+- **A ready-to-adapt project structure** for organizing skills, evaluation datasets, fixtures, reports, and documentation.
+- **Two example agent skills** demonstrating different use cases and operating boundaries.
+- **Three-tier evaluation commands** using NVIDIA SkillEvaluator 1.2.1.
+- **Example Tier 3 evaluation dataset** with 12 cases for the `dev-documentation` skill.
+- **Sample JSON and HTML reports** for inspecting evaluation output.
+- **GitHub Actions workflow** showing how to run evaluation checks in CI.
+- **Guides and contribution instructions** to help you adapt the setup to your own skills.
 
-This project uses NVIDIA SkillEvaluator to evaluate two purpose-built agent skills:
+## Evaluation approach
 
-| Skill | What it does |
-|---|---|
-| `dev-documentation` | Generates repository-grounded technical documentation using source code, configuration, and project structure. It covers setup guides, architecture, workflows, code walkthroughs, interfaces, testing, and troubleshooting. |
-| `github-repository-investigator` | Investigates GitHub repositories using commits, diffs, file changes, dependencies, branches, pull requests, CI evidence, and repository history. |
+The project uses the three evaluation tiers provided by NVIDIA SkillEvaluator.
 
-The two skills have different responsibilities: one produces technical documentation, while the other investigates repository evidence.
-
-The experiment evaluates them across three dimensions:
-
-1. **Quality and safety:** Are the skills structurally sound, discoverable, reliable, and compliant with configured checks?
-2. **Redundancy and overlap:** Do they contain unnecessary repetition internally, or overlap with other skills?
-3. **Runtime effectiveness:** Can an AI agent use the skills to complete representative tasks, and do the skills improve its outcomes compared with a baseline?
-
-### What powers the evaluation?
-
-The repository combines several technologies and evaluation components:
-
-| Component | Technology / Tool | Purpose |
+| Tier | What it checks | What you learn |
 |---|---|---|
-| Evaluation framework | NVIDIA SkillEvaluator 1.2.1 | Orchestrates the three evaluation tiers and generates evaluation reports. |
-| Static validation | SkillEvaluator validators and configured security/code scanners | Checks skill structure, quality, security, scripts, dependencies, and compatibility. |
-| LLM-assisted evaluation | OpenAI (`gpt-5.4-mini`) | Performs rubric-based assessment and assists with contextual evaluation. |
-| Semantic analysis | Embeddings and similarity analysis | Identifies repeated content within a skill and semantic overlap across skills. |
-| Runtime evaluation | Tier 3 agent evaluation harness | Executes representative tasks with and without the skill and compares outcomes. |
-| Agent execution | Codex runtime | Runs the agent being evaluated in the recorded Tier 3 experiment. |
-| Execution isolation | Docker / Harbor sandbox | Provides an isolated environment for runtime task execution. |
-| Automation | GitHub Actions | Runs the evaluation pipeline and preserves reports as workflow artifacts. |
+| **Tier 1 — Validation** | Skill structure and configured quality, security, and compatibility checks. Optional LLM-assisted assessment can provide additional rubric-based feedback. | Whether the skill meets the configured validation criteria and where it may need improvement. |
+| **Tier 2 — Deduplication and similarity** | Repeated or semantically redundant content within a skill, and similarity between skills in a catalog. | Whether instructions can be simplified and whether skills have clear boundaries. |
+| **Tier 3 — Runtime evaluation** | An agent performs representative tasks with the skill and against a baseline without the skill. | Whether the skill changes task outcomes and measured quality under the tested setup. |
 
-Not every component is used in every tier. The exact configuration and execution behavior are documented in the [Getting Started guide](GETTING_STARTED.md) and [Evaluation Pipeline report](docs/evaluation-pipeline.md).
+**The tiers answer different questions.** Passing Tier 1 does not establish runtime effectiveness. A Tier 2 similarity finding is not automatically a defect; review the passages and context. A completed Tier 3 run does not necessarily mean the skill improved performance: measured skill lift can be positive, neutral, or negative.
 
-### What are we trying to achieve?
+### How the Tier 3 comparison works
 
-The broader objective is to move from subjective skill reviews to **repeatable, evidence-driven evaluation of AI agent skills**.
+Tier 3 uses an evaluation dataset containing representative tasks and expected outcomes. The agent is evaluated in two conditions:
 
-We want to understand not just whether a skill passes a validator, but whether it is clear, maintainable, non-redundant, compatible with an agent harness, and effective when used to perform real work.
+- **With skill:** the skill is available to the agent.
+- **Baseline:** the agent performs the task without that skill.
 
-Ultimately, the project aims to establish an evaluation workflow that can:
+The results are compared using the evaluator's configured scoring and judging process. For a meaningful comparison, keep the task dataset, agent model, judge configuration, runtime, and other relevant settings consistent between runs.
 
-- Detect quality and safety issues early.
-- Identify redundant instructions before they accumulate.
-- Evaluate skills against representative task datasets.
-- Compare agent performance with and without a skill.
-- Preserve reproducible reports and evaluation evidence.
-- Integrate evaluation into CI so changes to skills can be assessed continuously.
+A dataset, a rubric, and assertions are related but different:
 
-An important distinction: **passing an evaluation does not automatically mean a skill improves agent performance.** That requires runtime evidence and a meaningful comparison against a baseline.
+- **Dataset:** the collection of evaluation cases.
+- **Rubric:** the criteria used to judge the quality of an outcome.
+- **Assertions:** explicit, case-specific checks or expectations.
 
-This repository documents the experiments, configurations, findings, remediation steps, and CI implementation used to investigate that distinction.
+See the [User Guide](USER_GUIDE.md) for terminology and interpretation details.
 
-## Start here
+## Quick start
 
-| If you want to… | Read |
-|---|---|
-| Set up the repository and run your first check | [Getting Started](GETTING_STARTED.md) |
-| Understand the tiers, datasets, rubrics, results, and commands | [User Guide](USER_GUIDE.md) |
-| Understand the actual GitHub Actions workflow, gates, costs, and CI evidence | [Evaluation Pipeline](docs/evaluation-pipeline.md) |
-| Propose changes or contribute evidence | [Contributing](CONTRIBUTING.md) |
+### Prerequisites
 
-## Skills in scope
+For the repository's example workflow, you need:
 
-| Skill | Purpose | Boundary |
+- Python **3.13**
+- [`uv`](https://docs.astral.sh/uv/)
+- Docker for the Tier 3 Docker/Harbor sandbox
+- An OpenAI API key for model-backed evaluation and judging
+- A supported, installed, and authenticated agent runtime for Tier 3
+
+You can run static-only Tier 1 checks without an LLM API key. Tier 2 and Tier 3 model-backed operations require provider configuration. Tier 3 additionally requires a working agent runtime and sandbox. See [Getting Started](GETTING_STARTED.md) for the complete prerequisites and setup.
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/nipundavid/nvidia-skills-evaluator.git
+cd nvidia-skills-evaluator
+
+uv sync --locked
+uv run skillevaluator --version
+```
+
+This repository pins NVIDIA SkillEvaluator **1.2.1** in `pyproject.toml` and `uv.lock`.
+
+### 2. Run your first check
+
+Start with static-only Tier 1 validation against the included `dev-documentation` skill:
+
+```bash
+uv run skillevaluator tier1 ./skills/dev-documentation \
+  --no-llm \
+  -o reports/local/tier1/dev-documentation
+```
+
+The `--no-llm` flag makes the intent explicit: run the static checks without LLM-assisted assessment.
+
+### 3. Evaluate your own skill
+
+1. Add your skill directory under `skills/` (or use another path supported by the evaluator).
+2. Run Tier 1 against that directory.
+3. Build a Tier 2 catalog if you want to compare it with other skills.
+4. Create a representative Tier 3 dataset for the tasks your skill is intended to handle.
+5. Configure the judge/provider, agent runtime, and sandbox before running Tier 3.
+6. Review the reports, including baseline and with-skill outcomes, before drawing conclusions.
+
+For exact commands, environment variables, smoke-test guidance, and troubleshooting, follow [GETTING_STARTED.md](GETTING_STARTED.md).
+
+## Included example skills
+
+The repository includes two skills that demonstrate how the starter workflow can be applied to different responsibilities.
+
+| Skill | Purpose | Operating boundary |
 |---|---|---|
-| `dev-documentation` | Creates repository-grounded developer documentation: setup, architecture, workflows, code walkthroughs, interfaces, testing, and troubleshooting. | Reads repository evidence and writes documentation. It should not change application code unless explicitly requested. |
-| `github-repository-investigator` | Investigates GitHub repositories, commits, diffs, files, dependencies, branches, pull requests, and CI evidence. | Read-only investigation. It must not execute repository code or perform GitHub write actions. |
+| [`dev-documentation`](skills/dev-documentation/SKILL.md) | Creates repository-grounded developer documentation, including setup guides, architecture, workflows, code walkthroughs, interfaces, testing, and troubleshooting. | Uses repository evidence to produce documentation; it should not modify application code unless explicitly requested. |
+| [`github-repository-investigator`](skills/github-repository-investigator/SKILL.md) | Investigates GitHub repositories using files, commits, diffs, dependencies, branches, pull requests, and CI evidence. | Read-only investigation; it must not execute repository code or perform GitHub write actions. |
 
-These skills have different purposes. One produces documentation; the other investigates GitHub evidence.
+The `dev-documentation` skill includes a 12-case Tier 3 dataset and supporting fixtures. The `github-repository-investigator` skill is included as a second example and is covered by the committed Tier 1 and Tier 2 reports; it does not currently have a populated Tier 3 dataset in this project.
 
-## Evaluation model
+## Reports and example results
 
-| Tier | Question | What it provides |
-|---|---|---|
-| Tier 1 — Validation | Is the skill structurally valid and does it pass configured quality, safety, and compatibility checks? | Static validators and optional LLM-assisted rubric/review evidence. |
-| Tier 2 — Deduplication and similarity | Is content repeated within a skill, or similar across skills in a catalog? | Intra-skill context deduplication and catalog-based inter-skill similarity. |
-| Tier 3 — Live agent evaluation | Does an agent complete representative tasks, and does the skill improve results compared with a baseline? | Paired with-skill/without-skill task execution and judged outcomes. |
+Pre-generated reports are included so you can inspect the output before running the workflow yourself. The hosted dashboard provides a convenient view of the published report bundle:
 
-**Do not conflate the measurements.** A validator pass is not a quality score; a static quality score is not a rubric score; a Tier 2 similarity finding is not automatically harmful duplication; and a Tier 3 run completing is not evidence of positive skill lift.
+**[Open the Agent Skill Evaluation Dashboard](https://nvidia-skills-evaluator.nipun19david.workers.dev/)**
 
-## Published Evaluation Reports
+- [Tier 1 — Validation](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier1/report)
+- [Tier 2 — Deduplication and similarity](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/dev-documentation/report)
+- [Tier 2 — Skill catalog similarity](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/catalog/similarity)
+- [Tier 3 — Runtime evaluation](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier3/report)
 
-The evaluation reports are hosted separately from GitHub Actions artifacts.
+The repository also contains committed Tier 1 and Tier 2 JSON/HTML reports under `reports/`. Tier 3 run outputs are retained as GitHub Actions artifacts rather than committed wholesale.
 
-**[Open the SkillEvaluator Report Dashboard](https://nvidia-skills-evaluator.nipun19david.workers.dev/)**
+### Example report snapshot
 
-| Tier | Report |
-|---|---|
-| Tier 1 — Validation | [View Tier 1 report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier1/report) |
-| Tier 2 — Deduplication and similarity | [View Tier 2 Deduplication report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/dev-documentation/report) , [View Tier 2 similarity report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier2/catalog/similarity)|
-| Tier 3 — Live agent evaluation | [View Tier 3 report](https://nvidia-skills-evaluator.nipun19david.workers.dev/tier3/report) |
+The committed local reports for the included skills show the following Tier 1 and Tier 2 results:
 
-The dashboard currently contains the published report bundle for the recorded evaluation run. GitHub Actions artifacts are retained separately for 14 days.
+| Evaluation | `dev-documentation` | `github-repository-investigator` |
+|---|---:|---:|
+| Tier 1 static quality | 94.0/100 | 92.5/100 |
+| Tier 1 LLM-assisted rubric | 89.1/100 | 84.5/100 |
+| Tier 2 full-body findings after remediation | 0 | 0 |
 
+The full 12-case Tier 3 CI evaluation currently covers `dev-documentation` only. In the recorded run, Pass@1 was 91.7% both with and without the skill, producing **0 percentage points of measured skill lift**. This is an example of why runtime evaluation matters: a skill can pass validation without demonstrating an improvement over the baseline.
 
-## Current evidence at a glance
+These results are snapshots from the included reports, not guarantees for other skills, models, runtimes, or datasets. See the [evaluation pipeline report](docs/evaluation-pipeline.md) for CI scope, run details, and limitations.
 
-| Evidence | `dev-documentation` | `github-repository-investigator` |
-|---|---|---|
-| Tier 1 static-only | Passed; quality 94.0/100 (A) | Passed; quality 92.5/100 (A) |
-| Tier 1 LLM-assisted | Passed; rubric 89.1/100 | Passed; rubric 84.5/100 |
-| Tier 2 description-level | Passed; no findings | Passed after remediation; no findings |
-| Tier 2 full-body | Passed; 35 chunks; no findings | Passed after remediation; 42 chunks; no findings |
-| Tier 3 | Full 12-case CI evaluation completed; Skill Lift 0 pp | Dataset not populated; not evaluated in Tier 3 |
+## Continuous evaluation with GitHub Actions
 
-The Tier 1 and Tier 2 numbers describe the committed local reports for the evaluated snapshots. The Tier 3 numbers describe a separate CI run and must not be combined into a single score.
-
-## CI behavior
-
-The custom workflow is `.github/workflows/dev-documentation-evaluation.yml`.
+The repository includes a custom workflow at `.github/workflows/dev-documentation-evaluation.yml`. It demonstrates one way to integrate skill evaluation into a pull-request and CI process.
 
 | Event | Tier 1 | Tier 2 | Tier 3 |
 |---|---:|---:|---:|
@@ -147,16 +161,15 @@ The custom workflow is `.github/workflows/dev-documentation-evaluation.yml`.
 | Push to `main` matching path filters | Run | Skip | Skip |
 | Manual `workflow_dispatch` | Run | Run | Run |
 
-- **Tier 1** is the required static validation gate.
-- **Tier 2 and Tier 3** are advisory jobs.
-- Tier 2 builds a full-body catalog from both skills but evaluates `dev-documentation` as the target skill.
-- Tier 3 evaluates only `dev-documentation`.
-- Fork PRs skip jobs requiring secrets. The workflow does not use `pull_request_target`.
-- The main-branch push workflow run #8 completed successfully; because of the conditions above, that push run executes Tier 1 while Tier 2 and Tier 3 are skipped.
+- Tier 1 is configured as the required validation gate.
+- Tier 2 and Tier 3 are advisory jobs.
+- Tier 2 builds a full-body catalog from both example skills but evaluates `dev-documentation` as the target.
+- Tier 3 currently evaluates `dev-documentation` only.
+- Jobs requiring secrets are skipped for fork pull requests.
 
-See [CI details and the Tier 3 run analysis](docs/evaluation-pipeline.md).
+This workflow is an example to adapt, not a universal CI configuration. Review its path filters, permissions, secrets, costs, and target skill before using it in your own repository. See [Evaluation Pipeline](docs/evaluation-pipeline.md) for the exact behavior.
 
-## Repository layout
+## Repository structure
 
 ```text
 .
@@ -186,81 +199,33 @@ See [CI details and the Tier 3 run analysis](docs/evaluation-pipeline.md).
 └── uv.lock
 ```
 
-Tier 3 CI outputs are retained as GitHub Actions artifacts rather than being committed as ordinary report files.
+## Documentation
 
-## Reproducibility principles
+| Guide | Description |
+|---|---|
+| [Getting Started](GETTING_STARTED.md) | Install dependencies, configure providers and runtimes, and run the first evaluation. |
+| [User Guide](USER_GUIDE.md) | Understand tiers, datasets, rubrics, commands, reports, and result interpretation. |
+| [Evaluation Pipeline](docs/evaluation-pipeline.md) | Inspect GitHub Actions triggers, job conditions, gates, secrets, artifacts, and CI results. |
+| [Contributing](CONTRIBUTING.md) | Guidelines for changing skills, datasets, evaluation configuration, and documentation. |
 
-1. Record the evaluator version and commit/skill snapshot.
-2. Preserve JSON and HTML reports; JSON is the machine-readable evidence.
-3. Keep description-level and full-body catalogs separate.
-4. Keep baseline and remediation runs in separate output directories.
-5. Record provider/model identifiers, thresholds, dataset version, agent runtime, and judge configuration—never credentials.
-6. Report smoke tests and full benchmarks distinctly.
-7. Interpret findings in context and rerun after remediation.
-8. State what was not evaluated. In particular, Tier 3 evidence for `dev-documentation` is not evidence for `github-repository-investigator`.
+## Contributing
 
-## Roadmap
+Contributions are welcome. You can help by adding representative evaluation cases, improving example skills, extending CI coverage, clarifying documentation, or sharing reproducible findings.
 
-This checklist tracks completed work and the remaining steps toward a broader, repeatable skill-evaluation workflow.
+Before contributing, please read [CONTRIBUTING.md](CONTRIBUTING.md). In particular:
 
-### Tier 1 — Validation and quality
+- Keep claims tied to reproducible reports or a clearly identified run.
+- Preserve baseline results when comparing changes.
+- Distinguish environment failures from skill-specific failures.
+- Do not publish API keys, private repository content, or sensitive traces.
+- Do not generalize results beyond the evaluated skill, dataset, model, and runtime.
 
-- [x] Run static-only validation for both skills.
-- [x] Run LLM-assisted rubric evaluation for both skills.
-- [x] Review quality scores, validator findings, warnings, and rubric feedback.
-- [x] Preserve the JSON and HTML reports for reproducibility.
+## A note on interpretation
 
-### Tier 2 — Deduplication and similarity
-
-- [x] Generate a description-level skill catalog.
-- [x] Evaluate both skills against the description-level catalog.
-- [x] Generate a full-body skill catalog.
-- [x] Evaluate both skills against the full-body catalog.
-- [x] Review duplicate-content findings in `github-repository-investigator`.
-- [x] Remediate repeated README sections and the duplicated introduction.
-- [x] Rerun Tier 2 after remediation and verify clean results.
-- [x] Preserve reports and catalogs for both comparison modes.
-
-### Tier 3 — Runtime task evaluation
-
-- [x] Define and validate the 12-case `dev-documentation` evaluation dataset.
-- [x] Complete a one-case runtime smoke test.
-- [x] Execute the full 12-case Tier 3 evaluation in CI.
-- [x] Capture paired with-skill and baseline results.
-- [x] Review task outcomes, Pass@1, Skill Lift, and execution failures.
-- [ ] Fix the Tier 3 sandbox environment so `pytest` is available for DD-003.
-- [ ] Rerun the affected case and then rerun the full benchmark to produce a clean comparable result.
-- [ ] Investigate why the current run shows 0 percentage-point Skill Lift.
-- [ ] Refine the skill and/or evaluation cases based on evidence, then rerun to test whether changes improve outcomes.
-- [ ] Define and populate a representative Tier 3 dataset for `github-repository-investigator`.
-- [ ] Evaluate `github-repository-investigator` at Tier 3 once its dataset is ready.
-
-**Current interpretation:** the full `dev-documentation` benchmark executed, but the measured Pass@1 was 91.7% both with and without the skill. The experiment therefore has runtime evidence, but has not yet demonstrated that the skill improves agent performance.
-
-### Evaluation CI pipeline
-
-- [x] Inspect NVIDIA SkillEvaluator managed all-tier CI onboarding and preview.
-- [x] Implement a custom GitHub Actions workflow scoped to the repository's skills and evaluation configuration.
-- [x] Configure Tier 1 as the required static validation gate.
-- [x] Configure Tier 2 and Tier 3 as advisory jobs.
-- [x] Restrict model-backed jobs to same-repository pull requests and manual dispatch.
-- [x] Avoid exposing repository secrets to fork pull requests.
-- [x] Configure report/artifact retention for evaluation runs.
-- [x] Verify the workflow through actual GitHub Actions runs.
-- [x] Preserve the full Tier 3 run as a GitHub Actions artifact and document its results.
-- [ ] Revisit which Tier 2 and Tier 3 findings should become merge-blocking gates as the evaluation matures.
-- [ ] Extend Tier 3 CI coverage to `github-repository-investigator` after its dataset is ready.
-
-### Longer-term direction
-
-- [ ] Expand the evaluation datasets with representative tasks and meaningful negative/non-trigger cases.
-- [ ] Repeat runtime evaluations across controlled skill/model/harness versions to assess result stability.
-- [ ] Establish a documented process for comparing baseline and with-skill performance across revisions.
-- [ ] Define evidence-based acceptance criteria for deciding when a skill is ready for wider use.
+This project is intended to help make agent skill evaluation more systematic—not to certify that a skill is universally correct, safe, or effective. Results depend on the skill version, dataset coverage, evaluator version, model, judge, agent harness, tools, and execution environment. Treat reports as evidence for engineering decisions, inspect individual cases, and rerun evaluations after meaningful changes.
 
 ## References
 
-- [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)
+- [NVIDIA SkillEvaluator — GitHub](https://github.com/NVIDIA/SkillEvaluator)
 - [NVIDIA SkillEvaluator documentation](https://docs.nvidia.com/skills/skillevaluator/)
-- [Repository User Guide](USER_GUIDE.md)
-- [Evaluation Pipeline and CI report](docs/evaluation-pipeline.md)
+- [NVIDIA SkillEvaluator package version 1.2.1](https://pypi.org/project/skillevaluator/)
