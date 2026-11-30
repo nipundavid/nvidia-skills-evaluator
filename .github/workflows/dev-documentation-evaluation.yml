@@ -4,24 +4,13 @@ on:
   pull_request:
     paths:
       - "skills/dev-documentation/**"
-      - "skills/github-repository-investigator/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/dev-documentation-evaluation.yml"
+
   push:
     branches:
       - main
     paths:
       - "skills/dev-documentation/**"
-      - "skills/github-repository-investigator/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/dev-documentation-evaluation.yml"
-      - "README.md"
-      - "GETTING_STARTED.md"
-      - "USER_GUIDE.md"
-      - "CONTRIBUTING.md"
-      - "docs/**"
+
   workflow_dispatch:
 
 permissions:
