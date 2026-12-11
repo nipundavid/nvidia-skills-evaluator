@@ -6,7 +6,7 @@ Use this repository to validate a skill, look for redundant or overlapping instr
 
 > **This project builds on NVIDIA SkillEvaluator; it is not a replacement or fork of the evaluator.** The repository provides a working starter structure, examples, and an evaluation workflow that you can extend for your own agent skills.
 
-**[View the evaluation reports](https://nvidia-skills-evaluator.nipun19david.workers.dev/)** · **[Get started](GETTING_STARTED.md)** · **[Read the user guide](USER_GUIDE.md)**
+**[Motivation](https://www.linkedin.com/pulse/how-evaluate-agent-skills-yours-passes-every-check-does-nipun-david-elu2c)** · **[View the evaluation reports](https://nvidia-skills-evaluator.nipun19david.workers.dev/)** · **[Get started](GETTING_STARTED.md)** · **[Read the user guide](USER_GUIDE.md)**
 
 ---
 
